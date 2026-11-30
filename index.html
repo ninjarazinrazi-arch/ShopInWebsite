@@ -1476,58 +1476,11 @@
         </div>
       </section>
 
-      <!-- 5 capability -->
-      <section class="sa-sec">
-        <div class="sa-wrap">
-          <div class="sa-center sa-r" data-sa>
-            <div class="sa-kick"><b>03</b><i></i><span>Inside an account</span></div>
-            <h2 class="sa-h2">What we actually do, every week.</h2>
-            <p class="sa-p" style="margin-top:16px">Pick an area to see the work and a sample report.</p>
-          </div>
-          <div class="hm-cap sa-r" data-sa data-cap>
-            <div class="hm-cap-nav" role="tablist" aria-label="Capabilities">
-              <sc-for list="{{ hCapTabs }}" as="t" hint-placeholder-count="6">
-                <button type="button" role="tab" aria-selected="{{ t.sel }}" class="hm-cap-tab {{ t.cls }}" onClick="{{ t.pick }}"><span class="hm-cap-n">{{ t.n }}</span>{{ t.label }}<i class="hm-cap-timer"></i></button>
-              </sc-for>
-            </div>
-            <div class="hm-cap-panel" key="{{ activeCap.key }}">
-              <div class="hm-cap-copy">
-                <span class="hm-tag" style="background:var(--acs);color:var(--acd)">{{ activeCap.kind }}</span>
-                <h3>{{ activeCap.title }}</h3>
-                <p>{{ activeCap.desc }}</p>
-                <div class="hm-chips"><sc-for list="{{ activeCap.chips }}" as="c"><span>{{ c }}</span></sc-for></div>
-              </div>
-              <div class="hm-report">
-                <div class="hm-report-h"><span><i></i><i></i><i></i></span><small>Sample report</small></div>
-                <div class="hm-report-k"><small>{{ activeCap.metric }}</small><b class="sa-num">{{ activeCap.value }}</b></div>
-                <div class="hm-report-bars"><sc-for list="{{ hCapBars }}" as="b"><i style="height:{{ b.h }};animation-delay:{{ b.d }}"></i></sc-for></div>
-                <div class="hm-report-f"><span>Week 1</span><span>Week 4</span><span>Week 8</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 6 why -->
-      <section class="sa-sec sa-blue">
-        <div class="sa-wrap">
-          <div class="sa-center sa-r" data-sa>
-            <div class="sa-kick"><b>04</b><i></i><span>Why Shopinecom</span></div>
-            <h2 class="sa-h2">The whole account, not one lever.</h2>
-          </div>
-          <div class="sa-tiles hm-why sa-stag" data-sa>
-            <sc-for list="{{ homeWhy }}" as="w" hint-placeholder-count="6">
-              <div class="sa-tile"><span class="sa-lic">{{ w.ico }}</span><div class="sa-tile-t">{{ w.t }}</div><p class="sa-tile-d">{{ w.d }}</p></div>
-            </sc-for>
-          </div>
-        </div>
-      </section>
-
       <!-- 7 process -->
       <section class="sa-sec sa-tint">
         <div class="sa-wrap">
           <div class="sa-center sa-r" data-sa>
-            <div class="sa-kick"><b>05</b><i></i><span>How we start</span></div>
+            <div class="sa-kick"><b>03</b><i></i><span>How we start</span></div>
             <h2 class="sa-h2">From first call to compounding growth.</h2>
             <p class="sa-p" style="margin-top:16px">Seven steps. Tap any step, or let it play.</p>
           </div>
@@ -1562,7 +1515,7 @@
       <section class="sa-sec sa-ink">
         <div class="sa-wrap">
           <div class="sa-center sa-r" data-sa>
-            <div class="sa-kick"><b>06</b><i></i><span>Brand owners, unscripted</span></div>
+            <div class="sa-kick"><b>04</b><i></i><span>Brand owners, unscripted</span></div>
             <h2 class="sa-h2">In their own words.</h2>
           </div>
           <div class="hm-voice">
@@ -1585,27 +1538,6 @@
                 </a>
               </sc-for>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 9 free audit -->
-      <section class="sa-sec sa-tint">
-        <div class="sa-wrap">
-          <div class="sa-center sa-r" data-sa>
-            <div class="sa-kick"><b>07</b><i></i><span>Your free audit</span></div>
-            <h2 class="sa-h2">We find the leaks. You keep the margin.</h2>
-            <p class="sa-p" style="margin-top:16px">Ten areas we check in every free audit. Pick one.</p>
-          </div>
-          <div class="se-eq hm-leaks sa-r" data-sa style="--c:5;--ct:5;--cm:2;--g:8px">
-            <sc-for list="{{ hLeaks }}" as="a" hint-placeholder-count="10"><button type="button" aria-pressed="{{ a.sel }}" class="hm-leak {{ a.cls }}" onClick="{{ a.set }}">{{ a.label }}</button></sc-for>
-          </div>
-          <div class="hm-audit sa-r" data-sa key="au{{ activeAudit.label }}">
-            <div class="hm-au"><span class="hm-au-i" style="background:#E6EEFF;color:#1D5FE0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><div><small>What we check</small><p>{{ activeAudit.what }}</p></div></div>
-            <span class="hm-au-arrow" aria-hidden="true"></span>
-            <div class="hm-au"><span class="hm-au-i" style="background:#FFF3DD;color:#A35F00"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg></span><div><small>Why it matters</small><p>{{ activeAudit.why }}</p></div></div>
-            <span class="hm-au-arrow" aria-hidden="true"></span>
-            <div class="hm-au hm-au-do"><span class="hm-au-i" style="background:#E3F7EC;color:#0F7B4D"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span><div><small>What we do</small><p>{{ activeAudit.action }}</p></div></div>
           </div>
         </div>
       </section>
