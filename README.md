@@ -154,14 +154,18 @@ Per-service content lives in `details()` and `servicesData()`. Structure:
 - **Process, outcomes (`outcomes[]`), FAQ (`faqs[]`), related case studies (3), and a final CTA.**
 
 ### Service detail — automation (Walmart / eBay)
-Data in `autoData()`. Adds:
-- **3-step ownership ribbon:** Step 1 "You — Hand over the store" (brand gradient), Step 2 "Us — We run it all, 24/7" (purple), Step 3 "You — Collect the profit" (green). Each: 44px gradient icon tile + eyebrow + bold label.
-- **Deliverables grid:** `included[]` (Walmart 10, eBay 6). `repeat(auto-fit, minmax(230px,1fr))`. Each card: white, `border-radius:16px`, a filled brand-gradient 46px icon tile with a **distinct icon per step** (from the item's `ic` key: search, supplier, inventory, ship, wfs, fbm, listing, orders, support, scale), a faint step number top-right, bold title. Hover: `translateY(-4px)` + deeper shadow.
-- **Gradient CTA bar** to close the section ("Ready to hand it over? → Start automation").
-- **Investment / ROI block:** two figures rendered on single lines each (e.g. Walmart "$5,000" setup and "15 to 55%" ROI) with labels beneath; keep numbers non-wrapping.
-- **Proof:** real videos + screenshots. Walmart: `assets/walmart-proof-1..3.jpeg` + `assets/walmart-proof-video.mp4`. eBay: `assets/ebay-proof-1..3.jpeg` + `assets/ebay-proof-video-1..3.mp4`. Keep each screenshot presented on one "page"/card, not split.
+Data in `autoData()`; content comes from the ShopIn Ecom eBay and Walmart Partner Onboarding Guides (wholesale partnership: client funds inventory, our team runs the store, 50/50 profit share only once the store is in profit). Styles use the `sa-` class prefix; accent colours are passed in as CSS variables (`--ac`, `--acd`, `--ac2`, `--acs`). Sections, in order:
+1. **Hero**: headline, onboarding-call CTA, an animated "approved profit sheet" card (real top-store numbers, labelled as not typical) and key figure tiles.
+2. **Why partner**: "We only earn when you earn" feature card with count-up company stats, plus 8 benefit cards (swipe carousel on mobile).
+3. **How it works**: You / Our team / Together ribbon and the 12-step journey in two phases with a timeline that draws on scroll.
+4. **How the money works**: the real top-store profit sheet as an animated ledger (bars scaled to sales), net profit count-up and an animated 50/50 split ring. Keep the "best store, not typical" disclaimer.
+5. **At a glance**: essentials, what you need, what you pay for, what you never pay, and an eBay/Walmart cross-sell.
+6. **Team**: account manager hub plus department cards (carousel on mobile).
+7. **ERP and client portal**: interactive portal mock (tabs auto-cycle every 5s until tapped), ERP feature cards, invoicing and monthly rhythm.
+8. **Seller dashboards**: real proof screenshots and videos.
+9. **FAQ** and 10. **Final CTA** with next steps, phone, and the full margin disclaimer.
 
-Automation copy — badges: Walmart "Done-for-you Walmart wholesale", eBay "Done-for-you eBay wholesale". Hero titles: Walmart "Walmart Marketplace, run end to end.", eBay "A managed eBay store that sells while you sleep."
+Figures: Walmart $3,000 initial, $10,000 capital available, LLC 6+ months, 18 to 25% typical margin (9 to 12.5% take-home). eBay $3,000 initial, personal account OK, 15 to 20% margin (7.5 to 10% take-home). Never state ROI ranges or "profit from day one".
 
 ### Case Studies library + detail
 `caseData()` holds six studies, each: `slug, market, cat, brand, title, metric, metricLabel, sub, challenge, audit, [work], result, quote, quoteName`. Library = filterable card grid (metric chip, market/category tags, "Read story"). Detail page = challenge → audit → work → result narrative with the pull quote and metric callouts. Representative results (all framed as verified brand-owner outcomes; keep the "results vary" disclaimer, and give that disclaimer adequate contrast):
