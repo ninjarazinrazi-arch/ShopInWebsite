@@ -69,7 +69,7 @@ function audit() {
           }
           if (isGrid && first >= 2 && last === 1) {
             const it = rs[rs.length - 1].items[0];
-            if (it.r.width < el.getBoundingClientRect().width * 0.9) out.push({ type: 'orphan', where: label(el), detail: rs.map(r => r.items.length).join('+') + ' items per row' });
+            if (it.r.width < (el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) * 0.9) out.push({ type: 'orphan', where: label(el), detail: rs.map(r => r.items.length).join('+') + ' items per row' });
           }
         }
         rs.forEach(r => {
