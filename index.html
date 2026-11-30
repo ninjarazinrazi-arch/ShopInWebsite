@@ -1096,6 +1096,82 @@
   .pg-hero{position:relative;overflow:hidden;background:radial-gradient(900px 520px at 80% 30%,#0F4FB0 0%,rgba(15,79,176,0) 62%),linear-gradient(160deg,#061636 0%,#0A2558 55%,#0B2F6E 100%)!important}
   .pg-hero>*:not(.hx-glow):not(.hx-grid){position:relative;z-index:1}
   @media (max-width:960px){.cs-metric{justify-self:start}}
+  /* ===== Money: where the sales went (mw-) ===== */
+  .mw{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;align-items:stretch}
+  .mw-main,.mw-split{border-radius:22px;padding:clamp(22px,3vw,32px);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
+  .mw-top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+  .mw-top small,.mw-split>small{display:block;font-size:12.5px;color:rgba(255,255,255,.62);margin-bottom:6px}
+  .mw-top>div>b{font-size:clamp(2rem,3.6vw,2.7rem);color:#fff}
+  .mw-per{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.3)}
+  .mw-per>b{font-size:1.7rem;color:#34D399}
+  .mw-per>span{font-size:12.5px;line-height:1.35;color:rgba(255,255,255,.78)}
+  .mw-bar{display:flex;gap:3px;height:56px;margin:24px 0 8px;border-radius:12px;overflow:hidden;background:rgba(255,255,255,.04)}
+  .mw-bar>i{display:block;height:100%;flex:0 0 0;transition:flex-basis .9s cubic-bezier(.2,.7,.2,1)}
+  .mw.is-in .mw-bar>i{flex-basis:var(--w)}
+  .mw-bar>i.pf{position:relative;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+  .mw-bar>i.pf::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);background-size:200% 100%;animation:mwShine 3.5s ease-in-out 2.6s infinite}
+  @keyframes mwShine{0%{background-position:150% 0}40%,100%{background-position:-50% 0}}
+  .mw-legend{margin-top:18px;border-top:1px solid rgba(255,255,255,.1)}
+  .mw-row{display:grid;grid-template-columns:12px minmax(0,1fr) 64px 112px;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.08);opacity:0;transform:translateY(6px);transition:opacity .5s ease,transform .6s cubic-bezier(.16,1,.3,1)}
+  .mw.is-in .mw-row{opacity:1;transform:none}
+  .mw-row:last-child{border-bottom:0}
+  .mw-dot{width:12px;height:12px;border-radius:4px}
+  .mw-name>b{display:block;font-size:15px;font-weight:600;color:#fff}
+  .mw-name>small{display:block;font-size:12.5px;color:rgba(255,255,255,.55);margin-top:2px;line-height:1.4}
+  .mw-pct{font-size:13px;font-weight:600;color:rgba(255,255,255,.62);text-align:right}
+  .mw-amt{font-size:15px;font-weight:700;color:#fff;text-align:right;white-space:nowrap}
+  .mw-row.pf{margin-top:6px;padding:14px 14px;border-radius:14px;border:0;background:rgba(52,211,153,.1);grid-template-columns:12px minmax(0,1fr) 64px 98px}
+  .mw-row.pf .mw-name>b,.mw-row.pf .mw-amt{color:#34D399}
+  .mw-note{margin:14px 0 0;font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.6)}
+  .mw-split{display:flex;flex-direction:column}
+  .mw-net{display:block;font-size:clamp(2.4rem,4vw,3.1rem);color:#34D399}
+  .mw-halves{display:flex;gap:0;height:12px;margin:22px 0 14px;transition:gap .8s cubic-bezier(.2,.7,.2,1) 1.8s}
+  .mw-halves>i{flex:1;border-radius:6px;background:#34D399;transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.2,.7,.2,1) 1.2s,background .6s ease 1.9s}
+  .mw.is-in .mw-halves{gap:8px}
+  .mw.is-in .mw-halves>i{transform:none}
+  .mw.is-in .mw-halves>i:last-child{background:var(--ac2)}
+  .mw-cards{display:grid;grid-template-columns:1fr;gap:10px}
+  .mw-card{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'l v' 'l s';align-items:center;column-gap:12px;padding:18px 20px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);opacity:0;transform:translateY(8px);transition:opacity .5s ease 2.1s,transform .6s cubic-bezier(.16,1,.3,1) 2.1s}
+  .mw-us{transition-delay:2.25s}
+  .mw.is-in .mw-card{opacity:1;transform:none}
+  .mw-card small{grid-area:l;font-size:14px;font-weight:600;color:#fff}
+  .mw-card b{grid-area:v;font-size:1.9rem;color:#fff;text-align:right;line-height:1.1}
+  .mw-card>span{grid-area:s}
+  .mw-you b{color:#34D399}.mw-us b{color:var(--ac2)}
+  .mw-you{border-left:4px solid #34D399}.mw-us{border-left:4px solid var(--ac2)}
+  .mw-card>span{font-size:12.5px;color:rgba(255,255,255,.55);text-align:right}
+  .mw-typ{margin-top:auto;padding-top:20px;border-top:1px solid rgba(255,255,255,.1)}
+  .mw-typ small{display:block;font-size:12.5px;color:rgba(255,255,255,.62);margin-bottom:10px}
+  .mw-typ>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .mw-typ>div>span{font-size:12.5px;color:rgba(255,255,255,.6)}
+  .mw-typ>div>span>b{display:block;font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:1.35rem;color:#fff;margin-bottom:2px}
+  .mw-split{margin-top:0}
+  .sa-ink .mw-split{padding-top:clamp(22px,3vw,32px)}
+  @media (max-width:960px){.mw{grid-template-columns:1fr}.mw-typ{margin-top:20px}}
+  @media (max-width:520px){.mw-row,.mw-row.pf{grid-template-columns:12px minmax(0,1fr) 92px;gap:10px}.mw-pct{display:none}.mw-bar{height:44px}.mw-per{width:100%}}
+  @media (prefers-reduced-motion: reduce){.mw-bar>i,.mw-row,.mw-halves,.mw-halves>i,.mw-card{transition:none!important}.mw-bar>i{flex-basis:var(--w)!important}.mw-row,.mw-card{opacity:1!important;transform:none!important}.mw-halves>i{transform:none!important}.mw-bar>i.pf::after{animation:none!important}}
+  .mw-bar>i{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .mw-bar>i>em{font-style:normal;font-size:13px;font-weight:800;color:rgba(6,22,54,.85);opacity:0;transition:opacity .4s ease 1.6s;white-space:nowrap}
+  .mw.is-in .mw-bar>i>em{opacity:1}
+  .mw-bar>i,.mw-row{transition-property:flex-basis,opacity,transform,filter,background-color}
+  .mw.hl .mw-bar>i:not(.on){filter:saturate(.3) brightness(.55)}
+  .mw.hl .mw-row:not(.on){opacity:.45}
+  .mw-row{cursor:default;border-radius:12px}
+  .mw-row.on{background:rgba(255,255,255,.05)}
+  .mw.hl .mw-row,.mw.hl .mw-bar>i{transition-delay:0s!important;transition-duration:.25s}
+  .mw-waf{margin-top:22px;padding:18px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+  .mw-waf-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px}
+  .mw-waf-h b{font-size:14px;color:#fff}.mw-waf-h small{font-size:12px;color:rgba(255,255,255,.55)}
+  .mw-grid{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px}
+  .mw-grid>i{display:block;aspect-ratio:1;border-radius:3px;opacity:0;transform:scale(.3);transition:opacity .25s ease,transform .35s cubic-bezier(.34,1.56,.64,1)}
+  .mw.is-in .mw-grid>i{opacity:1;transform:none}
+  .mw-waf-k{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:8px 10px;margin-top:12px;font-size:12.5px;color:rgba(255,255,255,.7)}
+  @media (max-width:380px){.mw-waf-k{grid-template-columns:1fr}}
+  .mw-waf-k>span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+  @media (max-width:520px){.mw-waf-k{font-size:11.5px;gap:8px 6px}}
+  .mw-waf-k i{width:9px;height:9px;border-radius:2px;display:block}
+  .mw-waf-k b{color:#fff}
+  @media (prefers-reduced-motion: reduce){.mw-grid>i{opacity:1!important;transform:none!important;transition:none!important}}
   :root{--ink:#0A1B3D;--ink-2:#0F2552;--purple:#1D5FE0;--purple-d:#1648B8;--lav:#7DB4FF;--lav-2:#E6EEFF;--mist:#F3F7FD;--paper:#FFFFFF;--line:#E2E9F5;--muted:#5F6B85;--ink-soft:#334155;--amber:#F5A623}
 </style>
 <script type="application/ld+json">
@@ -1738,40 +1814,52 @@
         </div>
       </section>
 
-      <!-- 04 money: waterfall -->
+      <!-- 04 money: where the sales went -->
       <section id="sa-money" class="sa-sec sa-ink" style="scroll-margin-top:72px">
         <div class="sa-wrap">
-          <div class="sa-r" data-sa style="max-width:760px;margin-bottom:clamp(40px,5vw,60px)">
+          <div class="sa-r" data-sa style="max-width:760px;margin-bottom:clamp(36px,5vw,56px)">
             <div class="sa-kick"><b>04</b><i></i><span>How the money works</span></div>
             <h2 class="sa-h2">{{ auto.result.title }}</h2>
             <p class="sa-p" style="margin-top:16px">{{ auto.result.short }}</p>
           </div>
-          <div class="sa-stmt">
-            <div class="sa-wf" data-sa>
-              <sc-for list="{{ auto.wf }}" as="w" hint-placeholder-count="10">
-                <div class="sa-wfr"><div class="sa-wfr-l" title="{{ w.n }}">{{ w.l }}</div><div class="sa-wfr-b"><i class="{{ w.dir }}" style="left:{{ w.left }};width:{{ w.width }};background:{{ w.bg }};transition-delay:{{ w.delay }}"></i></div><div class="sa-wfr-v {{ w.cls }}">{{ w.v }}</div></div>
-              </sc-for>
-              <div class="sa-wfr net"><div class="sa-wfr-l">Net profit</div><div class="sa-wfr-b"><i style="left:0;width:{{ auto.wfNet }};background:linear-gradient(90deg,#3FBF85,#6FE0A8);transition-delay:{{ auto.wfNetDelay }}"></i></div><div class="sa-wfr-v sa-pos">{{ auto.result.netLabel }}</div></div>
-            </div>
-            <div class="sa-side sa-r" data-sa style="top:100px">
-              <div class="sa-panel">
-                <div class="sa-xs">Net profit, {{ auto.result.margin }} margin</div>
-                <div class="sa-num" style="font-size:clamp(2.4rem,4vw,3rem);margin-top:8px" data-count="{{ auto.result.net }}" data-prefix="$" data-comma="1" data-dec="2">{{ auto.result.netLabel }}</div>
-                <div class="sa-splitbar"><i style="background:#6FE0A8"></i><i style="background:var(--ac2)"></i></div>
-                <div style="display:grid;gap:12px">
-                  <div style="display:flex;justify-content:space-between;gap:10px;font-size:14px"><span style="display:flex;align-items:center;gap:8px;color:var(--fg2)"><i style="width:8px;height:8px;border-radius:2px;background:#6FE0A8;display:block"></i>Store owner, 50%</span><b>{{ auto.result.owner }}</b></div>
-                  <div style="display:flex;justify-content:space-between;gap:10px;font-size:14px"><span style="display:flex;align-items:center;gap:8px;color:var(--fg2)"><i style="width:8px;height:8px;border-radius:2px;background:var(--ac2);display:block"></i>ShopIn Ecom, 50%</span><b>{{ auto.result.us }}</b></div>
-                </div>
-                <hr class="sa-rule" style="margin:22px 0"/>
-                <div class="sa-xs">Typical {{ auto.name }} store</div>
-                <div style="display:flex;gap:28px;margin-top:10px">
-                  <div><div class="sa-num" style="font-size:1.5rem">{{ auto.marginRange }}</div><div class="sa-xs" style="margin-top:4px">margin on sales</div></div>
-                  <div><div class="sa-num" style="font-size:1.5rem">{{ auto.takeRange }}</div><div class="sa-xs" style="margin-top:4px">your est. take-home</div></div>
-                </div>
+          <div class="mw" data-sa>
+            <div class="mw-main">
+              <div class="mw-top">
+                <div><small>{{ auto.mw.baseLabel }}</small><b class="sa-num">{{ auto.mw.baseV }}</b></div>
+                <div class="mw-per"><b class="sa-num">{{ auto.mw.per100 }}</b><span>of every $100 in sales<br/>was profit</span></div>
               </div>
-              <p class="sa-xs" style="margin-top:16px">{{ auto.result.disc }}</p>
+              <div class="mw-bar" role="img" aria-label="{{ auto.mw.aria }}">
+                <sc-for list="{{ auto.mw.segs }}" as="g" hint-placeholder-count="5"><i class="{{ g.cls }}" data-seg="{{ g.t }}" style="--w:{{ g.w }};background:{{ g.col }};transition-delay:{{ g.delay }}"><em>{{ g.lab }}</em></i></sc-for>
+              </div>
+              <div class="mw-legend">
+                <sc-for list="{{ auto.mw.segs }}" as="g" hint-placeholder-count="5">
+                  <div class="mw-row {{ g.cls }}" data-seg="{{ g.t }}" style="transition-delay:{{ g.delay }}">
+                    <span class="mw-dot" style="background:{{ g.col }}"></span>
+                    <div class="mw-name"><b>{{ g.t }}</b><small>{{ g.detail }}</small></div>
+                    <span class="mw-pct">{{ g.pct }}</span>
+                    <b class="mw-amt">{{ g.v }}</b>
+                  </div>
+                </sc-for>
+              </div>
+              <sc-if value="{{ auto.mw.extra }}"><p class="mw-note">{{ auto.mw.extra }}</p></sc-if>
+            </div>
+            <div class="mw-split">
+              <small>Net profit, {{ auto.result.margin }} of sales</small>
+              <b class="sa-num mw-net" data-count="{{ auto.result.net }}" data-prefix="$" data-comma="1" data-dec="2">{{ auto.result.netLabel }}</b>
+              <div class="mw-halves"><i></i><i></i></div>
+              <div class="mw-cards">
+                <div class="mw-card mw-you"><small>Store owner keeps</small><b class="sa-num">{{ auto.result.owner }}</b><span>50% of profit</span></div>
+                <div class="mw-card mw-us"><small>ShopIn Ecom earns</small><b class="sa-num">{{ auto.result.us }}</b><span>50% of profit</span></div>
+              </div>
+              <div class="mw-waf">
+                <div class="mw-waf-h"><b>Every $100 in sales</b><small>Each square is $1</small></div>
+                <div class="mw-grid" aria-hidden="true"><sc-for list="{{ auto.mw.dots }}" as="d" hint-placeholder-count="100"><i style="background:{{ d.c }};transition-delay:{{ d.d }}"></i></sc-for></div>
+                <div class="mw-waf-k"><sc-for list="{{ auto.mw.keys }}" as="k" hint-placeholder-count="4"><span><i style="background:{{ k.c }}"></i>{{ k.t }} <b>{{ k.n }}</b></span></sc-for></div>
+              </div>
+              <div class="mw-typ"><small>Typical {{ auto.name }} store</small><div><span><b>{{ auto.marginRange }}</b>margin on sales</span><span><b>{{ auto.takeRange }}</b>your est. take-home</span></div></div>
             </div>
           </div>
+          <p class="sa-xs" style="margin-top:22px;max-width:860px">{{ auto.result.disc }}</p>
         </div>
       </section>
 
@@ -2724,7 +2812,17 @@ class Component extends DCLogic {
     };
     document.addEventListener('click', this._onLink, true);
     this._onVid = (e) => { const w = e.target && e.target.closest ? e.target.closest('.sa-vid') : null; if (w) w.classList.toggle('playing', e.type === 'play'); };
-    document.addEventListener('play', this._onVid, true); document.addEventListener('pause', this._onVid, true);
+    document.addEventListener('play', this._onVid, true);
+    this._onSeg = (e) => {
+      const t = e.target && e.target.closest ? e.target.closest('[data-seg]') : null;
+      const mw = e.target && e.target.closest ? e.target.closest('.mw') : null;
+      if (!mw) return;
+      const k = t ? t.getAttribute('data-seg') : null;
+      mw.classList.toggle('hl', !!k);
+      mw.querySelectorAll('[data-seg]').forEach(n => n.classList.toggle('on', !!k && n.getAttribute('data-seg') === k));
+    };
+    document.addEventListener('pointerover', this._onSeg);
+    document.addEventListener('pointerout', (e) => { const mw = e.target && e.target.closest ? e.target.closest('.mw') : null; if (mw && !(e.relatedTarget && mw.contains(e.relatedTarget))) { mw.classList.remove('hl'); mw.querySelectorAll('.on[data-seg]').forEach(n => n.classList.remove('on')); } }); document.addEventListener('pause', this._onVid, true);
     this._onScroll = () => {
       const s = window.scrollY > 12;
       if (s !== this.state.scrolled) this.setState({ scrolled: s });
@@ -3710,6 +3808,7 @@ class Component extends DCLogic {
             {t:'Profit share and reinvesting',d:'Once your store is in profit, we invoice our 50%. You set next month’s budget to keep growing.'}
           ]}
         ],
+        groups:[['Product cost','#5B8DEF',['Product cost']],['Walmart fees, net of reimbursements','#A78BFA',['Walmart commission','WFS fulfilment fees','WFS storage and inbound fees','Walmart reimbursements']],['Customer refunds','#EC6A7A',['Customer refunds (33)']],['Other costs','#8A9BB8',['Warehouse prep (3PL)','Payment processing','Small adjustments']]],
         result:{
           title:'Six real weeks at our top Walmart store.',
           intro:'Three consecutive Walmart payouts, 8 August to 18 September 2026, from the store’s approved profit sheets (store name withheld). Every sale and every cost is recorded, then the profit is split 50/50.',
@@ -3836,6 +3935,7 @@ class Component extends DCLogic {
             {t:'Profit share and reinvesting',d:'Once your store is in profit, we invoice our 50%. You set next month’s budget to keep growing.'}
           ]}
         ],
+        groups:[['Product cost','#5B8DEF',['Product cost']],['eBay fees and ads','#A78BFA',['eBay selling fees','Promoted listing ads']],['Shipping labels','#EC6A7A',['Shipping labels']],['Other costs','#8A9BB8',['Refunds (3 returned orders)','Warehouse fees','Payment processing','VPS (remote desktop)']]],
         result:{
           title:'A real month at our top eBay store.',
           intro:'August 2026, from the store’s approved profit sheet (store name withheld). Every sale and every cost is recorded, then the profit is split 50/50.',
@@ -4131,6 +4231,27 @@ class Component extends DCLogic {
           const rows = keep.map(l => ({ l: l.l, a: l.a }));
           if (rest.length) rows.push({ l: 'Other costs (' + rest.length + ' lines)', a: other });
           return rows.map((r, i) => ({ ...r, i, v: (i > 0 && r.a > 0 ? '+' : '') + money(r.a), cls: i === 0 ? 'ss-in' : (r.a >= 0 ? 'ss-pos' : 'ss-neg'), w: Math.max(2, Math.abs(r.a) / sales * 100).toFixed(1) + '%', bg: i === 0 ? 'var(--ac)' : (r.a >= 0 ? '#22B573' : '#F08A93') }));
+        })(),
+        mw: (() => {
+          const L = A.result.lines; const sales = L[0].a;
+          const grouped = [].concat(...(A.groups || []).map(g => g[2])); const income = L.filter((l, i) => i > 0 && l.a > 0 && grouped.indexOf(l.l) < 0); const extraIn = income.reduce((t, l) => t + l.a, 0);
+          const base = sales + extraIn;
+          const fm = (v) => '$' + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+          const short = (n) => n.replace(/ \(.*\)$/, '');
+          const segs = (A.groups || []).map(g => { const items = L.filter(l => g[2].indexOf(l.l) > -1); const v = -items.reduce((t, l) => t + l.a, 0); return { t: g[0], col: g[1], v, detail: items.length > 1 ? items.map(l => (l.a > 0 ? 'less ' : '') + short(l.l).replace(/^Walmart reimbursements$/, 'reimbursements') + ' ' + fm(l.a)).join(' · ') : ((items[0] && items[0].n) || 'returned to customers') }; });
+          segs.push({ t: 'Net profit', col: '#34D399', v: A.result.net, detail: 'Split 50/50 between you and ShopIn Ecom', cls: 'pf' });
+          const raw = segs.map(g => g.v / base * 1000); const fl = raw.map(Math.floor); let left = 1000 - fl.reduce((t, x) => t + x, 0);
+          raw.map((x, i) => [x - fl[i], i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (left > 0) { fl[i]++; left--; } });
+          const out = segs.map((g, i) => ({ ...g, cls: g.cls || '', v: fm(g.v), pct: (fl[i] / 10).toFixed(1) + '%', lab: (g.v / base * 100) >= 9 ? Math.round(g.v / base * 100) + '%' : '', w: (g.v / base * 100).toFixed(2) + '%', delay: (0.15 + i * 0.22).toFixed(2) + 's' }));
+          const units = fl.map(x => x); let tot = 0; const cnt = units.map(x => Math.floor(x / 10)); let rem = 100 - cnt.reduce((t, x) => t + x, 0);
+          units.map((x, i) => [x % 10, i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (rem > 0) { cnt[i]++; rem--; } });
+          const dots = []; const pIdx = segs.length - 1; const half = Math.floor(cnt[pIdx] / 2);
+          segs.forEach((g, i) => { for (let k = 0; k < cnt[i]; k++) { const c = i === pIdx ? (k < cnt[pIdx] - half ? '#34D399' : 'var(--ac2)') : g.col; dots.push({ c }); } });
+          dots.forEach((d, i) => { d.d = (0.9 + i * 0.012).toFixed(3) + 's'; });
+          const keys = [{ t: 'Costs', n: '$' + (100 - cnt[pIdx]), c: 'linear-gradient(135deg,' + segs.slice(0, pIdx).map(g => g.col).join(',') + ')' }, { t: 'You', n: '$' + (cnt[pIdx] - half), c: '#34D399' }, { t: 'ShopIn Ecom', n: '$' + half, c: 'var(--ac2)' }];
+          return { dots, keys, baseLabel: extraIn ? 'Money in: sales plus reimbursements' : 'Total sales', baseV: fm(base), per100: fm(A.result.net / sales * 100), segs: out,
+            extra: extraIn ? ('Money in is ' + fm(sales) + ' in sales plus ' + fm(extraIn) + ' in Walmart reimbursements for lost or damaged stock. Shares are of money in; profit was ' + A.result.margin + ' of sales.') : '',
+            aria: 'Of ' + fm(base) + ', ' + out.map(g => g.t + ' ' + g.v).join(', ') };
         })(),
         sheetIco: saIc('report', 18),
         ringDash: (parseFloat(A.result.margin) / 100 * 113.1).toFixed(1),
