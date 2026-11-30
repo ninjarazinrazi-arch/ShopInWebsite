@@ -1445,6 +1445,55 @@
   .sv2-fix-top>span:last-child{font-family:'Cabinet Grotesk',sans-serif;font-size:1.05rem;color:var(--acd)}
   .sv2-led.done .sv2-live,.sv2-fix.done .sv2-live{animation:none;background:#22B573}
   .sv2-st-b{display:none;color:#15724A}.sv2-fix.done .sv2-st-a{display:none}.sv2-fix.done .sv2-st-b{display:inline}
+  /* ===== Live ledger (lv-) ===== */
+  .lv{position:relative;overflow:hidden;background:var(--ink);color:#fff;padding:clamp(80px,10vw,128px) 0}
+  .lv-glow{position:absolute;right:-10%;top:-20%;width:60%;height:120%;background:radial-gradient(closest-side,var(--acs),transparent);pointer-events:none;animation:lvGlow 10s ease-in-out infinite}
+  @keyframes lvGlow{50%{transform:translate(-40px,30px) scale(1.06)}}
+  .lv-wrap{position:relative;max-width:1160px;margin:0 auto;padding:0 clamp(20px,4vw,48px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,64px);align-items:center}
+  .lv-eye{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#7CF0B6;margin-bottom:16px}
+  .lv-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22C47F;box-shadow:0 0 0 0 rgba(34,196,127,.6);animation:lvPing 1.6s ease-out infinite}
+  @keyframes lvPing{70%,100%{box-shadow:0 0 0 9px rgba(34,196,127,0)}}
+  .lv-h2{font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:clamp(2.1rem,4vw,3.2rem);line-height:1.02;letter-spacing:-.03em;margin:0}
+  .lv-sub{margin:18px 0 0;font-size:1.06rem;line-height:1.6;color:rgba(255,255,255,.72);max-width:430px}
+  .lv-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:32px}
+  .lv-kpis>div{padding:16px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+  .lv-kpis small{display:block;font-size:12px;color:rgba(255,255,255,.6)}
+  .lv-kpis b{display:block;margin-top:6px;font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:clamp(1.3rem,2.2vw,1.7rem);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .lv-card{position:relative;border-radius:22px;background:#fff;color:#16112A;box-shadow:0 50px 100px -40px rgba(0,0,0,.75);overflow:hidden;font-variant-numeric:tabular-nums}
+  .lv-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid #ECEAF3}
+  .lv-title{display:flex;align-items:center;gap:10px;min-width:0}
+  .lv-title b{font-family:'Cabinet Grotesk',sans-serif;font-size:1.05rem}
+  .lv-title small{font-size:12.5px;color:#6B6880;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lv-clock{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;font-weight:600;color:#16112A;background:#F3F2F8;padding:6px 10px;border-radius:8px}
+  .lv-cols,.lv-row{display:grid;grid-template-columns:74px minmax(0,1.6fr) minmax(0,.9fr) 92px;gap:12px;align-items:center;padding:0 22px}
+  .lv-cols{height:36px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8F8CA3;background:#FAFAFD;border-bottom:1px solid #ECEAF3}
+  .lv-cols>span:last-child,.lv-a{text-align:right}
+  .lv-rows{height:300px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}
+  .lv-row{height:50px;border-bottom:1px dashed #ECEAF3;font-size:13.5px;overflow:hidden}
+  .lv-row.enter{animation:lvIn .7s cubic-bezier(.16,1,.3,1) both}
+  .lv-row.enter.pos{background:linear-gradient(90deg,rgba(34,196,127,.14),transparent 70%);animation:lvIn .7s cubic-bezier(.16,1,.3,1) both,lvFlashP 1.8s ease .2s forwards}
+  .lv-row.enter.neg{background:linear-gradient(90deg,rgba(229,72,77,.1),transparent 70%);animation:lvIn .7s cubic-bezier(.16,1,.3,1) both,lvFlashN 1.8s ease .2s forwards}
+  @keyframes lvIn{from{height:0;opacity:0;transform:translateY(-12px)}to{height:50px;opacity:1;transform:none}}
+  @keyframes lvFlashP{to{background-color:transparent;background-image:none}}
+  @keyframes lvFlashN{to{background-color:transparent;background-image:none}}
+  .lv-t{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#8F8CA3}
+  .lv-e{display:flex;align-items:center;gap:9px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lv-e>i{flex-shrink:0;width:8px;height:8px;border-radius:2px}
+  .lv-lb{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .lv-c{font-size:12.5px;color:#6B6880;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lv-a{font-weight:700;white-space:nowrap}
+  .lv-row.pos .lv-a{color:#15724A}.lv-row.neg .lv-a{color:#C2283C}
+  .lv-foot{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;padding:16px 22px;background:#F7F6FB;border-top:1px solid #ECEAF3}
+  .lv-foot small{display:block;font-size:12px;color:#6B6880}
+  .lv-foot b{display:block;margin-top:4px;font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:1.6rem;color:#15724A;white-space:nowrap}
+  .lv-spark{width:100%;height:56px;display:block;overflow:visible}
+  .lv-line{fill:none;stroke:#22B573;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;transition:d .6s ease}
+  .lv-area{fill:rgba(34,181,115,.12);stroke:none;transition:d .6s ease}
+  .lv-pt{fill:#fff;stroke:#22B573;stroke-width:3;transition:cx .6s ease,cy .6s ease}
+  .lv-note{margin:0;padding:10px 22px 14px;font-size:11.5px;color:#8F8CA3;background:#F7F6FB}
+  @media (max-width:960px){.lv-wrap{grid-template-columns:1fr}}
+  @media (max-width:640px){.lv-cols,.lv-row{grid-template-columns:62px minmax(0,1fr) 84px;padding:0 16px;gap:10px}.lv-cols>span:nth-child(3),.lv-c{display:none}.lv-head,.lv-foot{padding-left:16px;padding-right:16px}.lv-note{padding-left:16px;padding-right:16px}.lv-kpis{gap:8px}.lv-kpis>div{padding:12px}.lv-title small{display:none}}
+  @media (prefers-reduced-motion: reduce){.lv-glow,.lv-dot,.lv-row.enter{animation:none!important}}
   :root{--ink:#0A1B3D;--ink-2:#0F2552;--purple:#1D5FE0;--purple-d:#1648B8;--lav:#7DB4FF;--lav-2:#E6EEFF;--mist:#F3F7FD;--paper:#FFFFFF;--line:#E2E9F5;--muted:#5F6B85;--ink-soft:#334155;--amber:#F5A623}
 </style>
 <script type="application/ld+json">
@@ -1797,6 +1846,36 @@
               </div>
               <div class="oh-mk-out"><b>{{ activeMkt.outcome.value }}</b><span>{{ activeMkt.outcome.label }}</span></div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- live ledger -->
+      <section class="lv" style="--ac:#7C78D8;--acs:rgba(124,120,216,.16)">
+        <span class="lv-glow" aria-hidden="true"></span>
+        <div class="lv-wrap">
+          <div class="lv-copy" data-reveal>
+            <span class="lv-eye"><i class="lv-dot"></i>Live</span>
+            <h2 class="lv-h2">Every channel, one live ledger.</h2>
+            <p class="lv-sub">Every order, fee and ad dollar across your marketplaces lands in one place, so you always know where the profit is.</p>
+            <div class="lv-kpis">
+              <div><small>Orders today</small><b data-lv="orders">0</b></div>
+              <div><small>Sales today</small><b data-lv="sales">$0</b></div>
+              <div><small>Net margin</small><b data-lv="margin">0%</b></div>
+            </div>
+          </div>
+          <div class="lv-card" data-live data-channel="home">
+            <div class="lv-head">
+              <span class="lv-title"><i class="lv-dot"></i><b>Live ledger</b><small>All marketplaces</small></span>
+              <span class="lv-clock" data-lv="clock">00:00:00</span>
+            </div>
+            <div class="lv-cols"><span>Time</span><span>Event</span><span>Channel</span><span>Amount</span></div>
+            <div class="lv-rows" aria-live="off"></div>
+            <div class="lv-foot">
+              <div><small>Net profit today</small><b data-lv="net">$0.00</b></div>
+              <svg class="lv-spark" viewBox="0 0 220 56" preserveAspectRatio="none" aria-hidden="true"><path class="lv-area" d="M0 56 L220 56 Z"/><path class="lv-line" d="M0 56 L220 56"/><circle class="lv-pt" cx="220" cy="56" r="4"/></svg>
+            </div>
+            <p class="lv-note">Illustrative feed showing how we track an account. Not live client data.</p>
           </div>
         </div>
       </section>
@@ -2705,6 +2784,36 @@
             </div>
           </div>
           <p data-reveal style="font-size:13px;color:var(--muted);margin:18px 0 0;display:inline-flex;align-items:center;gap:7px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>Tap any capability to see how we run it.</p>
+        </div>
+      </section>
+
+      <!-- live ledger -->
+      <section class="lv" style="--ac:{{ activeService.accent }};--acs:{{ activeService.accentSoft }}">
+        <span class="lv-glow" aria-hidden="true"></span>
+        <div class="lv-wrap">
+          <div class="lv-copy" data-reveal>
+            <span class="lv-eye"><i class="lv-dot"></i>Live</span>
+            <h2 class="lv-h2">Your account, in real time.</h2>
+            <p class="lv-sub">Every order, fee and ad dollar lands in one ledger, reviewed by our team every day.</p>
+            <div class="lv-kpis">
+              <div><small>Orders today</small><b data-lv="orders">0</b></div>
+              <div><small>Sales today</small><b data-lv="sales">$0</b></div>
+              <div><small>Net margin</small><b data-lv="margin">0%</b></div>
+            </div>
+          </div>
+          <div class="lv-card" data-live data-channel="{{ svLiveKey }}">
+            <div class="lv-head">
+              <span class="lv-title"><i class="lv-dot"></i><b>Live ledger</b><small>{{ svLiveName }}</small></span>
+              <span class="lv-clock" data-lv="clock">00:00:00</span>
+            </div>
+            <div class="lv-cols"><span>Time</span><span>Event</span><span>Channel</span><span>Amount</span></div>
+            <div class="lv-rows" aria-live="off"></div>
+            <div class="lv-foot">
+              <div><small>Net profit today</small><b data-lv="net">$0.00</b></div>
+              <svg class="lv-spark" viewBox="0 0 220 56" preserveAspectRatio="none" aria-hidden="true"><path class="lv-area" d="M0 56 L220 56 Z"/><path class="lv-line" d="M0 56 L220 56"/><circle class="lv-pt" cx="220" cy="56" r="4"/></svg>
+            </div>
+            <p class="lv-note">Illustrative feed showing how we track an account. Not live client data.</p>
+          </div>
         </div>
       </section>
 
@@ -3707,6 +3816,7 @@ class Component extends DCLogic {
     if (this._io) this._io.disconnect();
     clearInterval(this._portalTimer);
     clearInterval(this._stepTimer);
+    (this._lvT || []).forEach(clearInterval);
     clearInterval(this._homeTimer);
   }
 
@@ -3886,8 +3996,83 @@ class Component extends DCLogic {
     });
   }
 
+  initLive(reduce) {
+    (this._lvT || []).forEach(clearInterval); this._lvT = [];
+    if (this._lvIo) { this._lvIo.disconnect(); this._lvIo = null; }
+    if (!this._root) return;
+    const C = { amz:'#FF9900', tt:'#FE2C55', wm:'#0071DC', eb:'#E53238', sh:'#95BF47', de:'#FFCE00', uk:'#3B6FD8', fr:'#2F56C9', it:'#22A05B', es:'#E2483D', us:'#7C78D8' };
+    const FEED = {
+      home: [['s','Order · Wireless earbuds','Amazon',39.99,C.amz],['c','Sponsored Products','Amazon',-1.84,C.amz],['s','Order via creator video','TikTok Shop',24.90,C.tt],['s','Order · Throw blanket','Walmart',32.50,C.wm],['c','Fulfilment fee','Amazon',-5.12,C.amz],['s','Order · Car phone mount','eBay',18.99,C.eb],['s','Order · Serum set','Shopify',54.00,C.sh],['c','Affiliate commission','TikTok Shop',-3.74,C.tt],['s','Order · Yoga mat','Amazon',29.95,C.amz],['c','Refund · Desk lamp','Walmart',-22.99,C.wm],['s','Order · Kitchen set','Amazon',64.00,C.amz],['c','GMV Max ads','TikTok Shop',-2.10,C.tt]],
+      amazon: [['s','Order · Wireless earbuds','Amazon US',39.99,C.amz],['c','Sponsored Products','Amazon US',-1.84,C.amz],['c','FBA fulfilment fee','Amazon US',-5.12,C.amz],['s','Order · Yoga mat','Amazon US',29.95,C.amz],['c','Sponsored Brands','Amazon US',-2.36,C.amz],['s','Order · Kitchen knife set','Amazon US',64.00,C.amz],['c','Referral fee','Amazon US',-9.60,C.amz],['s','Order · Protein shaker','Amazon US',17.49,C.amz],['c','Refund · Phone case','Amazon US',-14.99,C.amz],['s','Order · Desk organizer','Amazon US',26.90,C.amz]],
+      tiktok: [['s','Order via creator video','TikTok Shop',24.90,C.tt],['c','Affiliate commission','TikTok Shop',-3.74,C.tt],['s','Order during live stream','TikTok Shop',32.00,C.tt],['c','GMV Max ads','TikTok Shop',-2.10,C.tt],['s','Order · Shop page','TikTok Shop',19.99,C.tt],['c','Sample sent to creator','TikTok Shop',-8.50,C.tt],['s','Order via creator video','TikTok Shop',27.40,C.tt],['c','Platform fee','TikTok Shop',-2.45,C.tt]],
+      intl: [['s','Order','Amazon DE',37.60,C.de],['s','Order','Amazon UK',34.20,C.uk],['c','Pan-EU fulfilment fee','Amazon DE',-4.80,C.de],['s','Order','Amazon FR',21.50,C.fr],['s','Order','Amazon IT',28.70,C.it],['c','Localised ads','Amazon DE',-2.20,C.de],['s','Order','Amazon ES',24.30,C.es],['s','Order','Amazon US',45.00,C.us],['c','VAT reserve','Amazon UK',-5.70,C.uk]]
+    };
+    const pad = (n) => (n < 10 ? '0' : '') + n;
+    const hms = (d) => pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+    const money = (v) => (v < 0 ? '−$' : '$') + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const cards = [...this._root.querySelectorAll('[data-live]')];
+    cards.forEach(card => {
+      const sec = card.closest('section') || card;
+      const q = (k) => sec.querySelector('[data-lv="' + k + '"]');
+      const rowsEl = card.querySelector('.lv-rows');
+      const evs = FEED[card.getAttribute('data-channel')] || FEED.home;
+      const st = { orders: 186, sales: 7842.4, net: 2431.1, hist: [], i: 0, shown: {} };
+      const tween = (key, el, to, fmt) => {
+        if (!el) return; const from = st.shown[key] == null ? to : st.shown[key]; st.shown[key] = to;
+        if (reduce) { el.textContent = fmt(to); return; }
+        const t0 = performance.now(); const step = (t) => { const p = Math.min(1, (t - t0) / 650); const e = 1 - Math.pow(1 - p, 3); el.textContent = fmt(from + (to - from) * e); if (p < 1) requestAnimationFrame(step); }; requestAnimationFrame(step);
+      };
+      const spark = () => {
+        const h = st.hist.slice(-28); if (h.length < 2) return;
+        const mn = Math.min(...h), mx = Math.max(...h), rg = (mx - mn) || 1;
+        const pts = h.map((v, i) => [(i / (h.length - 1)) * 220, 50 - ((v - mn) / rg) * 42]);
+        const d = 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L');
+        const line = card.querySelector('.lv-line'), area = card.querySelector('.lv-area'), pt = card.querySelector('.lv-pt');
+        if (line) line.setAttribute('d', d);
+        if (area) area.setAttribute('d', d + ' L220 56 L0 56 Z');
+        if (pt) { pt.setAttribute('cx', pts[pts.length - 1][0].toFixed(1)); pt.setAttribute('cy', pts[pts.length - 1][1].toFixed(1)); }
+      };
+      const kpis = () => {
+        tween('orders', q('orders'), st.orders, v => Math.round(v).toLocaleString('en-US'));
+        tween('sales', q('sales'), st.sales, v => '$' + Math.round(v).toLocaleString('en-US'));
+        tween('margin', q('margin'), st.net / st.sales * 100, v => v.toFixed(1) + '%');
+        tween('net', q('net'), st.net, money);
+        spark();
+      };
+      const row = (when, animate) => {
+        const e = evs[st.i++ % evs.length];
+        const amt = Math.round(e[3] * (0.9 + ((st.i * 37) % 21) / 100) * 100) / 100;
+        if (e[0] === 's') { st.orders += 1; st.sales += amt; st.net += amt * 0.34; } else { st.net += amt; }
+        st.hist.push(st.net);
+        const r = document.createElement('div'); r.className = 'lv-row ' + (e[0] === 's' ? 'pos' : 'neg') + (animate ? ' enter' : '');
+        const t = document.createElement('span'); t.className = 'lv-t'; t.textContent = hms(when);
+        const ev = document.createElement('span'); ev.className = 'lv-e'; const dot = document.createElement('i'); dot.style.background = e[4]; ev.appendChild(dot); const lb = document.createElement('span'); lb.className = 'lv-lb'; lb.textContent = e[1]; ev.appendChild(lb);
+        const ch = document.createElement('span'); ch.className = 'lv-c'; ch.textContent = e[2];
+        const a = document.createElement('span'); a.className = 'lv-a'; a.textContent = (amt > 0 ? '+' : '') + money(amt);
+        r.appendChild(t); r.appendChild(ev); r.appendChild(ch); r.appendChild(a);
+        rowsEl.insertBefore(r, rowsEl.firstChild);
+        while (rowsEl.children.length > 9) rowsEl.removeChild(rowsEl.lastChild);
+      };
+      rowsEl.textContent = '';
+      const now = Date.now();
+      for (let k = 6; k >= 1; k--) row(new Date(now - k * 9000 - (k * 1300) % 5000), false);
+      for (let k = 0; k < 10; k++) st.hist.unshift(st.net - (k + 1) * 14.2);
+      kpis();
+      const clock = q('clock'); const tick = () => { if (clock) clock.textContent = hms(new Date()); }; tick();
+      this._lvT.push(setInterval(tick, 1000));
+      if (reduce) return;
+      card._lvOn = false;
+      this._lvT.push(setInterval(() => { if (!card._lvOn || document.hidden) return; row(new Date(), true); kpis(); }, 1700));
+    });
+    if (typeof IntersectionObserver !== 'undefined' && cards.length) {
+      this._lvIo = new IntersectionObserver(es => es.forEach(e => { e.target._lvOn = e.isIntersecting; }), { threshold: 0.15 });
+      cards.forEach(c => this._lvIo.observe(c));
+    } else cards.forEach(c => { c._lvOn = true; });
+  }
+
   initSa(reduce) {
     if (!this._root) return;
+    try { this.initLive(reduce); } catch (e) {}
     try { this._root.querySelectorAll('.sv2-led, .sv2-fix').forEach(box => {
       const cnt = box.querySelector('.sv2-cnt'); if (!cnt) return;
       const total = +cnt.dataset.total || 0, step = +cnt.dataset.step || .4, start = +cnt.dataset.start || 1;
@@ -5287,6 +5472,8 @@ class Component extends DCLogic {
       capCols: this.state.isMobile ? '1fr' : '0.82fr 1.18fr', capPreviewDisplay: this.state.isMobile ? 'none' : 'flex',
       svcCaps: svcCap5.map((m, i) => { const active = i === Math.min(this.state.capIdx || 0, svcCap5.length - 1); return { ...m, active, cls: active ? ('on' + (this.state.capTouched ? '' : ' auto')) : '', onSelect: this.pickSvcCap(i), rowBg: active ? activeService.accentDeep : '#fff', rowFg: active ? '#fff' : 'var(--ink)', rowBorder: active ? activeService.accentDeep : 'var(--line)', rowIcoBg: active ? 'rgba(255,255,255,.2)' : activeService.accentSoft, rowIcoFg: active ? '#fff' : activeService.accent, rowNumFg: active ? 'rgba(255,255,255,.9)' : 'var(--muted)', mobileOpen: active && this.state.isMobile }; }),
       svcCapTotal: svcCap5.length,
+      svLiveKey: ({ 'amazon-account-management':'amazon', 'tiktok-shop-management':'tiktok', 'global-expansion':'intl' })[r.slug] || 'home',
+      svLiveName: ({ 'amazon-account-management':'Amazon US account', 'tiktok-shop-management':'TikTok Shop account', 'global-expansion':'US, UK and EU stores' })[r.slug] || 'All marketplaces',
       svIndA: activeService ? (activeService.industryList || []).concat(activeService.industryList || []) : [],
       svIndB: activeService ? (activeService.industryList || []).slice().reverse().concat((activeService.industryList || []).slice().reverse()) : [],
       svWho: activeService ? (activeService.who || []).map((t, i) => ({ t, d: i })) : [],
