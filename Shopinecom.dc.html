@@ -1317,7 +1317,6 @@
   /* testimonial marquee */
   .oh-tq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
   .oh-tq-t{display:flex;gap:18px;width:max-content;padding:6px 0;animation:hmMq 55s linear infinite}
-  .oh-tq:hover .oh-tq-t{animation-play-state:paused}
   .oh-q{margin:0;width:400px;flex-shrink:0;display:flex;flex-direction:column;padding:28px;border-radius:22px;background:linear-gradient(160deg,rgba(90,86,165,.3),rgba(255,255,255,.03));border:1px solid rgba(139,136,201,.3)}
   .oh-stars{color:var(--amber);letter-spacing:3px;font-size:15px}
   .oh-q blockquote{flex:1;margin:14px 0 22px;font-family:'Cabinet Grotesk',sans-serif;font-weight:500;font-size:1.18rem;line-height:1.45;color:#fff}
@@ -1347,6 +1346,105 @@
   .oh-ob-d i{width:7px;height:7px;border-radius:50%;background:#22B573}
   .oh-ob .sa-st.on .oh-ob-d{opacity:1;transform:none}
   @media (prefers-reduced-motion: reduce){.oh-ob-d{opacity:1!important;transform:none!important}}
+  /* ===== Service capabilities: 5 points, animated ===== */
+  .se-cap-row{position:relative;overflow:hidden;transition:background .35s ease,color .35s ease,border-color .35s ease,transform .45s cubic-bezier(.16,1,.3,1),box-shadow .35s ease!important}
+  .se-cap-row.on{transform:translateX(8px);box-shadow:0 18px 36px -22px rgba(22,17,42,.55)}
+  .se-cap-row:not(.on):hover{transform:translateX(4px)}
+  .se-cap-row.on .se-cap-row-ico{animation:capWiggle .6s cubic-bezier(.34,1.56,.64,1)}
+  .se-cap-row::after{content:'';position:absolute;left:0;bottom:0;height:3px;width:0;background:rgba(255,255,255,.75);border-radius:0 2px 2px 0}
+  .se-cap-row.on.auto::after{animation:saFill 4.5s linear forwards}
+  .se-cap-list:hover .se-cap-row.on.auto::after{animation:none}
+  @keyframes capWiggle{0%{transform:scale(.7) rotate(-14deg)}60%{transform:scale(1.12) rotate(6deg)}100%{transform:none}}
+  .cap-ico{display:flex;animation:capPop .7s cubic-bezier(.34,1.56,.64,1) both}
+  @keyframes capPop{0%{opacity:0;transform:scale(.3) rotate(-90deg)}100%{opacity:1;transform:none}}
+  .cap-t{animation:capRise .6s cubic-bezier(.16,1,.3,1) both .08s}
+  .cap-d{animation:capRise .6s cubic-bezier(.16,1,.3,1) both .18s}
+  @keyframes capRise{from{opacity:0;transform:translateY(18px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+  .cap-ticks>span{animation:capRise .5s cubic-bezier(.16,1,.3,1) both}
+  .cap-ticks>span:nth-child(1){animation-delay:.3s}.cap-ticks>span:nth-child(2){animation-delay:.42s}.cap-ticks>span:nth-child(3){animation-delay:.54s}
+  .cap-card{transition:transform .5s cubic-bezier(.16,1,.3,1),box-shadow .5s}
+  .cap-card::before{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.07) 50%,transparent 65%);background-size:250% 100%;animation:capSheen 6s ease-in-out infinite;pointer-events:none}
+  @keyframes capSheen{0%{background-position:120% 0}40%,100%{background-position:-60% 0}}
+  .se-cap-list.sa-stag>*{transform:translateX(-24px)}
+  .se-cap-list.sa-stag.is-in>*{transform:none}
+  @media (prefers-reduced-motion: reduce){.se-cap-row.on .se-cap-row-ico,.cap-ico,.cap-t,.cap-d,.cap-ticks>span,.cap-card::before,.se-cap-row.on.auto::after{animation:none!important}}
+  /* ===== Service page sections v2 (sv2-) ===== */
+  .sv2{padding:clamp(80px,10vw,128px) 0;background:#fff;color:var(--ink);overflow:hidden}
+  .sv2-mist{background:var(--mist)}
+  .sv2-wrap{max-width:1100px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+  .sv2-head{text-align:center;max-width:720px;margin:0 auto clamp(40px,5vw,60px)}
+  .sv2-eye{display:inline-block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--acd);margin-bottom:14px}
+  .sv2-h2{font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:clamp(2rem,4vw,3.1rem);line-height:1.04;letter-spacing:-.03em;margin:0}
+  .sv2-lead{margin:18px 0 0;font-size:1.08rem;line-height:1.6;color:var(--muted);max-width:440px}
+  /* categories marquee */
+  .sv2-mq{display:grid;gap:14px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+  .sv2-mq-t{display:flex;gap:14px;width:max-content;animation:hmMq 38s linear infinite}
+  .sv2-rev{animation-direction:reverse;animation-duration:44s}
+  .sv2-pill{display:inline-flex;align-items:center;gap:12px;height:64px;padding:0 26px 0 10px;border-radius:100px;background:#fff;border:1px solid var(--line);font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:1.05rem;white-space:nowrap;color:var(--ink);box-shadow:0 10px 24px -20px rgba(22,17,42,.4)}
+  .sv2-pill-i{width:44px;height:44px;border-radius:50%;background:var(--acs);color:var(--ac);display:flex;align-items:center;justify-content:center}
+  .sv2-foot{text-align:center;margin:36px 0 0;font-size:14.5px;color:var(--muted)}
+  .sv2-foot a{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--acd);text-decoration:none}
+  /* fit-check ledger */
+  .sv2-split{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,6vw,80px);align-items:center}
+  .sv2-led{position:relative;border-radius:22px;background:#fff;border:1px solid var(--line);box-shadow:0 40px 80px -50px rgba(22,17,42,.5);padding:8px 28px 22px;font-variant-numeric:tabular-nums}
+  .sv2-led-h{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0;border-bottom:2px solid var(--ink)}
+  .sv2-led-h b{display:block;font-family:'Cabinet Grotesk',sans-serif;font-size:1.15rem}
+  .sv2-led-h small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+  .sv2-led-n{font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:1.1rem;color:var(--acd)}
+  .sv2-led-r{display:grid;grid-template-columns:auto minmax(16px,1fr) auto;gap:12px;align-items:center;min-height:58px;border-bottom:1px dashed var(--line);clip-path:inset(0 100% 0 0);transition:clip-path .8s cubic-bezier(.65,0,.35,1) calc(.3s + var(--d) * .45s)}
+  .sv2-led.is-in .sv2-led-r{clip-path:inset(0 0 0 0)}
+  .sv2-led-t{font-size:15px;font-weight:600;color:var(--ink)}
+  .sv2-dots{height:2px;background-image:radial-gradient(circle,#C9C6D6 1px,transparent 1.5px);background-size:8px 2px;background-repeat:repeat-x}
+  .sv2-led-ok{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:100px;background:#E3F7EC;color:#15724A;font-size:12.5px;font-weight:700;opacity:0;transform:scale(.6);transition:opacity .3s ease calc(1s + var(--d) * .45s),transform .45s cubic-bezier(.34,1.56,.64,1) calc(1s + var(--d) * .45s)}
+  .sv2-led.is-in .sv2-led-ok{opacity:1;transform:none}
+  .sv2-led-f{display:flex;justify-content:space-between;align-items:center;padding-top:18px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .sv2-stamp{padding:8px 14px;border:2px solid var(--ac);border-radius:8px;color:var(--ac);font-family:'Cabinet Grotesk',sans-serif;font-size:1rem;letter-spacing:.04em;opacity:0;transform:rotate(-6deg) scale(1.8);transition:opacity .25s ease 2.4s,transform .5s cubic-bezier(.34,1.56,.64,1) 2.4s}
+  .sv2-led.is-in .sv2-stamp{opacity:1;transform:rotate(-6deg)}
+  /* 90 days */
+  .sv2-road{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+  .sv2-road-l{position:absolute;left:0;right:0;top:7px;height:2px;background:var(--line)}
+  .sv2-road-l i{display:block;height:100%;background:var(--ac);transform:scaleX(0);transform-origin:left;transition:transform 2s cubic-bezier(.65,0,.35,1) .2s}
+  .sv2-road.is-in .sv2-road-l i{transform:none}
+  .sv2-ph{position:relative;padding-top:34px;opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .7s cubic-bezier(.16,1,.3,1)}
+  .sv2-road.is-in .sv2-ph{opacity:1;transform:none}
+  .sv2-road.is-in .sv2-ph:nth-child(2){transition-delay:.3s}.sv2-road.is-in .sv2-ph:nth-child(3){transition-delay:.95s}.sv2-road.is-in .sv2-ph:nth-child(4){transition-delay:1.6s}
+  .sv2-dot{position:absolute;top:0;left:0;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid var(--line);transition:background .4s,border-color .4s,box-shadow .4s}
+  .sv2-road.is-in .sv2-dot{background:var(--ac);border-color:var(--ac);box-shadow:0 0 0 6px var(--acs)}
+  .sv2-road.is-in .sv2-ph:nth-child(2) .sv2-dot{transition-delay:.3s}.sv2-road.is-in .sv2-ph:nth-child(3) .sv2-dot{transition-delay:.95s}.sv2-road.is-in .sv2-ph:nth-child(4) .sv2-dot{transition-delay:1.6s}
+  .sv2-ph small{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--acd)}
+  .sv2-ph h3{font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:1.45rem;letter-spacing:-.02em;margin:10px 0 8px}
+  .sv2-ph p{margin:0;font-size:15px;line-height:1.6;color:var(--muted)}
+  /* problems -> fixes */
+  .sv2-fix{max-width:980px;margin:0 auto}
+  .sv2-fix-h{border-top:2px solid var(--ink)}
+  .sv2-fix-h,.sv2-fix-r{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1.3fr);gap:16px;align-items:center}
+  .sv2-fix-h{padding:14px 0;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line)}
+  .sv2-fix-r{min-height:84px;padding:18px 0;border-bottom:1px solid var(--line)}
+  .sv2-fix-p>span{font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:1.12rem;color:var(--ink);background-image:linear-gradient(#C2283C,#C2283C);background-repeat:no-repeat;background-position:0 55%;background-size:0 2px;transition:background-size .6s ease calc(.3s + var(--d) * .35s),color .4s ease calc(.6s + var(--d) * .35s)}
+  .sv2-fix.is-in .sv2-fix-p>span{background-size:100% 2px;color:#A9A6B8}
+  .sv2-fix-a{width:32px;height:32px;border-radius:50%;background:var(--acs);color:var(--ac);display:flex;align-items:center;justify-content:center;opacity:0;transform:translateX(-8px);transition:opacity .4s ease calc(.7s + var(--d) * .35s),transform .5s ease calc(.7s + var(--d) * .35s)}
+  .sv2-fix-s{font-size:15.5px;line-height:1.55;color:var(--ink);opacity:0;transform:translateX(-12px);transition:opacity .5s ease calc(.85s + var(--d) * .35s),transform .6s cubic-bezier(.16,1,.3,1) calc(.85s + var(--d) * .35s)}
+  .sv2-fix.is-in .sv2-fix-a,.sv2-fix.is-in .sv2-fix-s{opacity:1;transform:none}
+  /* video marquee */
+  .sv2-vmq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+  .sv2-vmq-t{display:flex;gap:18px;width:max-content;padding:4px 0 12px;animation:hmMq 50s linear infinite}
+  .sv2-vmq-t>.se-vid{flex:0 0 auto;width:288px!important}
+  @media (max-width:900px){.sv2-split{grid-template-columns:1fr}.sv2-road{grid-template-columns:1fr;gap:30px;padding-left:28px}.sv2-road-l{left:7px;right:auto;top:0;bottom:0;width:2px;height:auto}.sv2-road-l i{transform:scaleY(0);transform-origin:top}.sv2-road.is-in .sv2-road-l i{transform:none}.sv2-ph{padding-top:0}.sv2-dot{left:-28px;top:4px}}
+  @media (max-width:640px){.sv2-fix-h{display:none}.sv2-fix-r{grid-template-columns:1fr;gap:8px}.sv2-fix-a{display:none}.sv2-led{padding:6px 18px 18px}.sv2-led-r{grid-template-columns:1fr auto;padding:10px 0}.sv2-dots{display:none}.sv2-pill{height:54px;font-size:.95rem}.sv2-pill-i{width:36px;height:36px}}
+  @media (prefers-reduced-motion: reduce){.sv2-mq-t,.sv2-vmq-t{animation:none!important}.sv2-led-r{clip-path:none!important}.sv2-led-ok,.sv2-stamp,.sv2-ph,.sv2-fix-a,.sv2-fix-s{opacity:1!important;transform:none!important;transition:none!important}.sv2-road-l i{transform:none!important}}
+  .sv2-pmq{overflow:hidden;margin:0 calc(50% - 50vw);padding:0 0 4px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+  .sv2-pmq-t{display:flex;gap:16px;width:max-content;padding:4px 0 10px;animation:hmMq 60s linear infinite}
+  .sv2-pmq-t>*{flex:0 0 auto}
+  @media (prefers-reduced-motion: reduce){.sv2-pmq-t{animation:none!important}}
+  .sv2-live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22B573;margin-right:8px;vertical-align:middle;animation:ssPing 1.8s ease-out infinite}
+  .sv2-cnt{display:inline-block;min-width:.7em;text-align:right;font-variant-numeric:tabular-nums}
+  .sv2-cnt.bump{animation:cntBump .35s cubic-bezier(.34,1.56,.64,1)}
+  @keyframes cntBump{50%{transform:translateY(-4px) scale(1.25)}}
+  .sv2-led-n{display:inline-flex;align-items:center}
+  .sv2-fix-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 0 14px;font-size:13px;font-weight:700;color:var(--muted)}
+  .sv2-fix-top>span:last-child{font-family:'Cabinet Grotesk',sans-serif;font-size:1.05rem;color:var(--acd)}
+  .sv2-led.done .sv2-live,.sv2-fix.done .sv2-live{animation:none;background:#22B573}
+  .sv2-st-b{display:none;color:#15724A}.sv2-fix.done .sv2-st-a{display:none}.sv2-fix.done .sv2-st-b{display:inline}
   :root{--ink:#0A1B3D;--ink-2:#0F2552;--purple:#1D5FE0;--purple-d:#1648B8;--lav:#7DB4FF;--lav-2:#E6EEFF;--mist:#F3F7FD;--paper:#FFFFFF;--line:#E2E9F5;--muted:#5F6B85;--ink-soft:#334155;--amber:#F5A623}
 </style>
 <script type="application/ld+json">
@@ -2518,7 +2616,6 @@
             <button onClick="{{ svcJump.manage }}" class="se-subnav-link" style="flex-shrink:0;font:inherit;font-weight:600;font-size:14px;color:{{ svcNav.manage.c }};background:{{ svcNav.manage.bg }};border:0;cursor:pointer;padding:9px 13px;border-radius:9px;white-space:nowrap;transition:background .25s,color .25s">What we manage</button>
             <button onClick="{{ svcJump.process }}" class="se-subnav-link" style="flex-shrink:0;font:inherit;font-weight:600;font-size:14px;color:{{ svcNav.process.c }};background:{{ svcNav.process.bg }};border:0;cursor:pointer;padding:9px 13px;border-radius:9px;white-space:nowrap;transition:background .25s,color .25s">Process</button>
             <button onClick="{{ svcJump.results }}" class="se-subnav-link" style="flex-shrink:0;font:inherit;font-weight:600;font-size:14px;color:{{ svcNav.results.c }};background:{{ svcNav.results.bg }};border:0;cursor:pointer;padding:9px 13px;border-radius:9px;white-space:nowrap;transition:background .25s,color .25s">Results</button>
-            <button onClick="{{ svcJump.faqs }}" class="se-subnav-link" style="flex-shrink:0;font:inherit;font-weight:600;font-size:14px;color:{{ svcNav.faqs.c }};background:{{ svcNav.faqs.bg }};border:0;cursor:pointer;padding:9px 13px;border-radius:9px;white-space:nowrap;transition:background .25s,color .25s">FAQs</button>
           </div>
           <a href="/contact" onClick="{{ go }}" class="se-press se-shine se-subnav-cta" style="flex-shrink:0;display:inline-flex;align-items:center;gap:7px;background:var(--purple);color:#fff;font-weight:700;font-size:13.5px;text-decoration:none;padding:9px 16px;border-radius:10px;box-shadow:0 8px 20px -10px rgba(90,86,165,.9)">Free Audit <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 8h9m0 0L8.5 4.5M12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
@@ -2573,15 +2670,15 @@
               <p style="font-size:1.05rem;line-height:1.6;color:var(--ink-soft);margin:0">One team owns every lever below, so nothing falls between freelancers.</p>
             </div>
             <div style="display:inline-flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 20px;box-shadow:0 8px 22px -16px rgba(22,17,42,.4)">
-              <span style="font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:2rem;letter-spacing:-.03em;line-height:1;color:{{ activeService.accentDeep }}">{{ activeService.manageCount }}</span>
-              <span style="font-size:12.5px;line-height:1.3;color:var(--muted);font-weight:600;max-width:110px">capabilities under one roof</span>
+              <span style="font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:2rem;letter-spacing:-.03em;line-height:1;color:{{ activeService.accentDeep }}" data-count="{{ svcCapTotal }}">{{ svcCapTotal }}</span>
+              <span style="font-size:12.5px;line-height:1.3;color:var(--muted);font-weight:600;max-width:110px">core capabilities, one team</span>
             </div>
           </div>
           <div style="display:grid;grid-template-columns:{{ capCols }};gap:clamp(14px,2vw,22px);align-items:start">
-            <div style="display:flex;flex-direction:column;gap:8px">
+            <div class="se-cap-list sa-stag" data-sa style="display:flex;flex-direction:column;gap:8px">
               <sc-for list="{{ svcCaps }}" as="m" hint-placeholder-count="8">
                 <div>
-                <button onClick="{{ m.onSelect }}" class="se-cap-row" style="width:100%;text-align:left;font:inherit;cursor:pointer;display:flex;align-items:center;gap:13px;background:{{ m.rowBg }};color:{{ m.rowFg }};border:1px solid {{ m.rowBorder }};border-radius:14px;padding:12px 15px;transition:background .25s,color .25s,border-color .25s,transform .25s;box-shadow:0 3px 14px -12px rgba(22,17,42,.4)">
+                <button onClick="{{ m.onSelect }}" class="se-cap-row {{ m.cls }}" style="width:100%;text-align:left;font:inherit;cursor:pointer;display:flex;align-items:center;gap:13px;background:{{ m.rowBg }};color:{{ m.rowFg }};border:1px solid {{ m.rowBorder }};border-radius:14px;padding:12px 15px;transition:background .25s,color .25s,border-color .25s,transform .25s;box-shadow:0 3px 14px -12px rgba(22,17,42,.4)">
                   <span class="se-cap-row-ico" style="flex-shrink:0;width:40px;height:40px;border-radius:11px;background:{{ m.rowIcoBg }};color:{{ m.rowIcoFg }};display:flex;align-items:center;justify-content:center;transition:background .25s,color .25s,transform .3s cubic-bezier(.34,1.56,.64,1)">{{ m.iconEl }}</span>
                   <span style="flex:1;font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:14.5px;line-height:1.25">{{ m.label }}</span>
                   <span style="flex-shrink:0;font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:12px;color:{{ m.rowNumFg }};transition:color .25s">{{ m.n }}</span>
@@ -2590,17 +2687,17 @@
                 </div>
               </sc-for>
             </div>
-            <div class="se-tilt" style="position:sticky;top:132px;overflow:hidden;background:var(--ink);color:#fff;border-radius:22px;padding:clamp(26px,3.4vw,40px);display:{{ capPreviewDisplay }};flex-direction:column;min-height:320px;box-shadow:0 30px 70px -40px rgba(22,17,42,.7)">
+            <div class="se-tilt cap-card" style="position:sticky;top:132px;overflow:hidden;background:var(--ink);color:#fff;border-radius:22px;padding:clamp(26px,3.4vw,40px);display:{{ capPreviewDisplay }};flex-direction:column;min-height:320px;box-shadow:0 30px 70px -40px rgba(22,17,42,.7)">
               <div style="position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,{{ activeService.accent }},{{ activeService.accent2 }})"></div>
               <div style="position:absolute;top:-90px;right:-70px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,{{ activeService.accentSoft }},transparent 70%);pointer-events:none;opacity:.55"></div>
               <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:22px 22px;opacity:.5;pointer-events:none;mask-image:linear-gradient(180deg,#000,transparent 90%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 90%)"></div>
               <div style="position:relative;display:flex;align-items:center;justify-content:space-between;margin-bottom:22px">
-                <span style="width:60px;height:60px;border-radius:17px;background:linear-gradient(140deg,{{ activeService.accent }},{{ activeService.accent2 }});color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 16px 34px -14px {{ activeService.accent }}">{{ svcCapActive.iconEl }}</span>
-                <span style="font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:1rem;letter-spacing:.04em;color:rgba(255,255,255,.42)">{{ svcCapActive.pos }} / {{ activeService.manageCount }}</span>
+                <span style="width:60px;height:60px;border-radius:17px;background:linear-gradient(140deg,{{ activeService.accent }},{{ activeService.accent2 }});color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 16px 34px -14px {{ activeService.accent }}"><span class="cap-ico" key="i{{ svcCapActive.k }}">{{ svcCapActive.iconEl }}</span></span>
+                <span style="font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:1rem;letter-spacing:.04em;color:rgba(255,255,255,.42)">{{ svcCapActive.pos }} / 0{{ svcCapTotal }}</span>
               </div>
-              <h3 style="position:relative;font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:clamp(1.4rem,2.8vw,2rem);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px">{{ svcCapActive.label }}</h3>
-              <p style="position:relative;font-size:clamp(1rem,1.5vw,1.12rem);line-height:1.6;color:#C6C4DE;margin:0 0 24px;max-width:520px">{{ svcCapActive.desc }}</p>
-              <div style="position:relative;margin-top:auto;display:flex;flex-wrap:wrap;gap:10px 22px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12)">
+              <h3 class="cap-t" key="t{{ svcCapActive.k }}" style="position:relative;font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:clamp(1.4rem,2.8vw,2rem);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px">{{ svcCapActive.label }}</h3>
+              <p class="cap-d" key="d{{ svcCapActive.k }}" style="position:relative;font-size:clamp(1rem,1.5vw,1.12rem);line-height:1.6;color:#C6C4DE;margin:0 0 24px;max-width:520px">{{ svcCapActive.desc }}</p>
+              <div class="cap-ticks" key="k{{ svcCapActive.k }}" style="position:relative;margin-top:auto;display:flex;flex-wrap:wrap;gap:10px 22px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12)">
                 <span style="display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:#E9E8F4"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#7CF0B6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Owned by one team</span>
                 <span style="display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:#E9E8F4"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#7CF0B6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Reported to profit</span>
                 <span style="display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:#E9E8F4"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#7CF0B6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>No long-term lock-in</span>
@@ -2612,177 +2709,59 @@
       </section>
 
       <!-- industries -->
-      <section style="background-color:var(--mist);background-image:radial-gradient(circle at 90% -80px,{{ activeService.accentSoft }},transparent 55%),radial-gradient(rgba(90,86,165,.06) 1px,transparent 1px);background-size:auto,22px 22px;padding:0 0 clamp(60px,8vw,104px)">
-        <div style="max-width:1100px;margin:0 auto;padding:0 clamp(20px,4vw,48px)">
-          <div data-reveal style="margin-bottom:28px">
-            <div style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--purple);font-weight:600;margin-bottom:12px">Categories we grow</div>
-            <h3 style="font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.1;letter-spacing:-.02em;margin:0;max-width:560px">Deep experience across the verticals that move on this channel.</h3>
-          </div>
-          <div class="se-ind-grid">
-            <sc-for list="{{ activeService.industryList }}" as="ind" hint-placeholder-count="8">
-              <div data-reveal class="se-tilt se-cat" style="--cap-accent:{{ activeService.accent }};position:relative;overflow:hidden;display:flex;align-items:center;gap:13px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 17px;box-shadow:0 3px 14px -11px rgba(22,17,42,.4)">
-                <span class="se-cat-ico" style="flex-shrink:0;width:38px;height:38px;border-radius:11px;background:{{ activeService.accent }};background-image:linear-gradient(140deg,rgba(255,255,255,.34),rgba(255,255,255,0));display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 8px 18px -9px {{ activeService.accent }}">{{ ind.iconEl }}</span>
-                <span style="font-family:'Cabinet Grotesk',sans-serif;font-size:14px;font-weight:700;color:var(--ink);line-height:1.2">{{ ind.label }}</span>
-              </div>
-            </sc-for>
-          </div>
-          <p data-reveal style="font-size:13.5px;color:var(--muted);margin:22px 0 0">Don’t see your category? We work across most consumer-product verticals. <a href="/contact" onClick="{{ go }}" style="color:var(--purple);font-weight:600;text-decoration:none">Ask about yours &#8594;</a></p>
+      <section class="sv2 sv2-mist" style="--ac:{{ activeService.accent }};--acd:{{ activeService.accentDeep }};--acs:{{ activeService.accentSoft }}">
+        <div class="sv2-wrap">
+          <div class="sv2-head" data-reveal><span class="sv2-eye">Categories we grow</span><h2 class="sv2-h2">The categories we grow.</h2></div>
         </div>
+        <div class="sv2-mq" data-audit-skip>
+          <div class="sv2-mq-t"><sc-for list="{{ svIndA }}" as="ind" hint-placeholder-count="16"><span class="sv2-pill"><span class="sv2-pill-i">{{ ind.iconEl }}</span>{{ ind.label }}</span></sc-for></div>
+          <div class="sv2-mq-t sv2-rev"><sc-for list="{{ svIndB }}" as="ind" hint-placeholder-count="16"><span class="sv2-pill"><span class="sv2-pill-i">{{ ind.iconEl }}</span>{{ ind.label }}</span></sc-for></div>
+        </div>
+        <div class="sv2-wrap"><p class="sv2-foot">Don't see your category? <a href="/contact" onClick="{{ go }}">Ask about yours <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h9m0 0L8.5 4.5M12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p></div>
       </section>
 
       <!-- who it's for -->
-      <section style="background:#fff;padding:clamp(60px,8vw,104px) 0;position:relative;overflow:hidden">
-        <div style="position:absolute;top:8%;left:-140px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,{{ activeService.accentSoft }},transparent 68%);pointer-events:none"></div>
-        <div style="position:relative;max-width:1100px;margin:0 auto;padding:0 clamp(20px,4vw,48px);display:grid;grid-template-columns:{{ detailCols }};gap:clamp(32px,4.5vw,64px);align-items:center">
+      <section class="sv2" style="--ac:{{ activeService.accent }};--acd:{{ activeService.accentDeep }};--acs:{{ activeService.accentSoft }}">
+        <div class="sv2-wrap sv2-split">
           <div data-reveal>
-            <div style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--purple);font-weight:600;margin-bottom:16px">Who this is for</div>
-            <h2 style="font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:clamp(1.7rem,3.2vw,2.6rem);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px">Built for brands that are past the hobby stage.</h2>
-            <p style="font-size:1.05rem;line-height:1.6;color:var(--ink-soft);margin:0 0 26px">If growth has stalled, margins are foggy, or the channel simply has no owner, this engagement is designed for you.</p>
-            <div style="display:flex;flex-direction:column;gap:9px">
-              <sc-for list="{{ activeService.who }}" as="w" hint-placeholder-count="4">
-                <div class="se-tilt" style="display:flex;align-items:center;gap:12px;background:var(--mist);border:1px solid var(--line);border-radius:13px;padding:13px 16px">
-                  <span style="flex-shrink:0;width:30px;height:30px;border-radius:9px;background:{{ activeService.accentSoft }};display:flex;align-items:center;justify-content:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="{{ activeService.accentDeep }}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7L9 18l-5-5"/></svg></span>
-                  <span style="font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.35">{{ w }}</span>
-                </div>
-              </sc-for>
-            </div>
+            <span class="sv2-eye">Who this is for</span>
+            <h2 class="sv2-h2">Built for brands past the hobby stage.</h2>
+            <p class="sv2-lead">If growth has stalled, margins are foggy or the channel has no owner, this is for you.</p>
           </div>
-          <div data-reveal style="position:relative">
-            <div style="position:absolute;inset:-22px -14px;background:radial-gradient(circle at 74% 6%,{{ activeService.accentSoft }},transparent 60%);pointer-events:none"></div>
-            <div class="se-tilt" style="position:relative;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 46px 92px -50px rgba(22,17,42,.6);overflow:hidden">
-              <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--mist),#fff)">
-                <div style="display:flex;align-items:center;gap:11px">
-                  <span style="width:34px;height:34px;border-radius:10px;background:linear-gradient(140deg,{{ activeService.accent }},{{ activeService.accent2 }});display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px -8px {{ activeService.accent }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l3-3 3 2 5-6"/></svg></span>
-                  <div><div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:13.5px;color:var(--ink);line-height:1.15">Growth dashboard</div><div style="font-size:11px;color:var(--muted)">{{ activeService.channelShort }} · representative view</div></div>
-                </div>
-                <span style="display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:800;letter-spacing:.05em;color:#15724A;background:rgba(31,138,91,.1);padding:5px 9px;border-radius:100px"><span style="position:relative;width:6px;height:6px"><span style="position:absolute;inset:0;border-radius:50%;background:#15724A"></span><span class="se-anim" style="position:absolute;inset:0;border-radius:50%;background:#15724A;animation:sePing 2s ease-out infinite"></span></span>LIVE</span>
-              </div>
-              <div style="padding:18px">
-                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:16px">
-                  <div style="background:var(--mist);border:1px solid var(--line);border-radius:12px;padding:12px 12px 11px">
-                    <div style="font-size:10.5px;color:var(--muted);font-weight:600;margin-bottom:6px">Revenue</div>
-                    <div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:1.3rem;letter-spacing:-.03em;color:var(--ink);line-height:1">$212K</div>
-                    <div style="display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:700;color:#15724A;margin-top:6px"><svg width="10" height="10" viewBox="0 0 16 16" fill="none"><path d="M8 13V3m0 0L4 7m4-4l4 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>42%</div>
-                  </div>
-                  <div style="background:var(--mist);border:1px solid var(--line);border-radius:12px;padding:12px 12px 11px">
-                    <div style="font-size:10.5px;color:var(--muted);font-weight:600;margin-bottom:6px">Ad ROAS</div>
-                    <div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:1.3rem;letter-spacing:-.03em;color:var(--ink);line-height:1">5.8&times;</div>
-                    <div style="display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:700;color:#15724A;margin-top:6px"><svg width="10" height="10" viewBox="0 0 16 16" fill="none"><path d="M8 13V3m0 0L4 7m4-4l4 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>26%</div>
-                  </div>
-                  <div style="background:var(--mist);border:1px solid var(--line);border-radius:12px;padding:12px 12px 11px">
-                    <div style="font-size:10.5px;color:var(--muted);font-weight:600;margin-bottom:6px">Conversion</div>
-                    <div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:1.3rem;letter-spacing:-.03em;color:var(--ink);line-height:1">12.4%</div>
-                    <div style="display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:700;color:#15724A;margin-top:6px"><svg width="10" height="10" viewBox="0 0 16 16" fill="none"><path d="M8 13V3m0 0L4 7m4-4l4 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>3.1pt</div>
-                  </div>
-                </div>
-                <div style="background:var(--mist);border:1px solid var(--line);border-radius:14px;padding:15px 16px 13px">
-                  <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px">
-                    <span style="font-size:11px;color:var(--ink-soft);font-weight:700">Monthly revenue</span>
-                    <span style="display:inline-flex;align-items:center;gap:4px;font-size:10.5px;color:{{ activeService.accentDeep }};font-weight:700"><svg width="11" height="11" viewBox="0 0 16 16" fill="none"><path d="M2 11l4-4 3 2 5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Under management</span>
-                  </div>
-                  <div class="se-bars" style="display:flex;align-items:flex-end;gap:6px;height:84px">
-                    <div style="flex:1;height:30%;background:var(--lav-2);border-radius:5px 5px 0 0"></div>
-                    <div style="flex:1;height:38%;background:var(--lav-2);border-radius:5px 5px 0 0"></div>
-                    <div style="flex:1;height:33%;background:var(--lav-2);border-radius:5px 5px 0 0"></div>
-                    <div style="flex:1;height:52%;background:linear-gradient(180deg,{{ activeService.accent }},{{ activeService.accent2 }});border-radius:5px 5px 0 0"></div>
-                    <div style="flex:1;height:60%;background:linear-gradient(180deg,{{ activeService.accent }},{{ activeService.accent2 }});border-radius:5px 5px 0 0"></div>
-                    <div style="flex:1;height:71%;background:linear-gradient(180deg,{{ activeService.accent }},{{ activeService.accent2 }});border-radius:5px 5px 0 0"></div>
-                    <div style="flex:1;height:82%;background:linear-gradient(180deg,{{ activeService.accent }},{{ activeService.accent2 }});border-radius:5px 5px 0 0"></div>
-                    <div style="position:relative;flex:1;height:97%;background:linear-gradient(180deg,{{ activeService.accent }},{{ activeService.accent2 }});border-radius:5px 5px 0 0;box-shadow:0 0 0 3px #fff,0 10px 20px -8px {{ activeService.accent }}"><span style="position:absolute;top:-9px;left:50%;transform:translateX(-50%);width:8px;height:8px;border-radius:50%;background:#fff;border:2.5px solid {{ activeService.accent }}"></span></div>
-                  </div>
-                  <div style="display:flex;gap:6px;margin-top:9px">
-                    <span style="flex:1;text-align:center;font-size:9.5px;color:var(--muted);font-weight:600">F</span><span style="flex:1;text-align:center;font-size:9.5px;color:var(--muted);font-weight:600">M</span><span style="flex:1;text-align:center;font-size:9.5px;color:var(--muted);font-weight:600">A</span><span style="flex:1;text-align:center;font-size:9.5px;color:var(--muted);font-weight:600">M</span><span style="flex:1;text-align:center;font-size:9.5px;color:var(--muted);font-weight:600">J</span><span style="flex:1;text-align:center;font-size:9.5px;color:var(--muted);font-weight:600">J</span><span style="flex:1;text-align:center;font-size:9.5px;color:var(--muted);font-weight:600">A</span><span style="flex:1;text-align:center;font-size:9.5px;color:var(--ink);font-weight:800">S</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="se-float-b" style="position:absolute;bottom:-16px;left:-16px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:0 22px 44px -22px rgba(22,17,42,.55);display:flex;align-items:center;gap:10px">
-              <span style="display:flex;gap:1px;color:var(--amber)"><svg width="12" height="12" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.1l1-5.8L1.5 7.2l5.9-.9z"/></svg><svg width="12" height="12" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.1l1-5.8L1.5 7.2l5.9-.9z"/></svg><svg width="12" height="12" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.1l1-5.8L1.5 7.2l5.9-.9z"/></svg><svg width="12" height="12" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.1l1-5.8L1.5 7.2l5.9-.9z"/></svg><svg width="12" height="12" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.1l1-5.8L1.5 7.2l5.9-.9z"/></svg></span>
-              <div><div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:14px;color:var(--ink);line-height:1">4.8</div><div style="font-size:9.5px;color:var(--muted)">avg rating</div></div>
-            </div>
+          <div class="sv2-led" data-sa>
+            <div class="sv2-led-h"><span><b>Fit check</b><small>{{ activeService.channelShort }} management</small></span><span class="sv2-led-n"><i class="sv2-live"></i><b class="sv2-cnt" data-total="{{ svWhoCount }}" data-step=".45" data-start="1.05">0</b> / {{ svWhoCount }}</span></div>
+            <sc-for list="{{ svWho }}" as="w" hint-placeholder-count="4">
+              <div class="sv2-led-r" style="--d:{{ w.d }}"><span class="sv2-led-t">{{ w.t }}</span><i class="sv2-dots"></i><span class="sv2-led-ok"><svg width="11" height="11" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Match</span></div>
+            </sc-for>
+            <div class="sv2-led-f"><span>Result</span><span class="sv2-stamp">Built for you</span></div>
           </div>
         </div>
       </section>
 
       <!-- 90-day roadmap -->
-      <section id="svc-process" style="background:var(--ink);color:#fff;padding:clamp(60px,8vw,104px) 0;position:relative;overflow:hidden;scroll-margin-top:130px">
-        <div class="se-anim" aria-hidden="true" style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);background-size:200% 100%;animation:seGradShift 8s ease infinite;z-index:1"></div>
-        <div data-parallax="0.06" style="position:absolute;top:-120px;right:-100px;width:420px;height:420px;border-radius:46% 54% 60% 40%/52% 44% 56% 48%;background:radial-gradient(circle at 40% 40%,{{ activeService.accent }},transparent 72%);opacity:.22;pointer-events:none"></div>
-        <div style="position:relative;max-width:1100px;margin:0 auto;padding:0 clamp(20px,4vw,48px)">
-          <div data-reveal style="max-width:600px;margin-bottom:34px">
-            <div style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--lav);font-weight:600;margin-bottom:16px">Your first 90 days</div>
-            <h2 style="font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:clamp(1.8rem,3.6vw,2.8rem);line-height:1.02;letter-spacing:-.03em;margin:0 0 12px">A clear plan from day one.</h2>
-            <p style="font-size:1.05rem;line-height:1.6;color:#C2C0DE;margin:0">No vague onboarding. Here's exactly what happens once we start.</p>
-          </div>
-          <div style="position:relative;display:flex;flex-direction:column;gap:14px">
-            <div data-reveal="left" class="se-tilt se-glass" style="display:flex;flex-wrap:wrap;gap:clamp(14px,2.5vw,28px);align-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:clamp(22px,3vw,32px)">
-              <div style="flex:0 0 auto;display:flex;align-items:center;gap:14px;min-width:180px">
-                <span style="flex-shrink:0;width:54px;height:54px;border-radius:15px;background:linear-gradient(140deg,{{ activeService.accent }},rgba(0,0,0,.25));display:flex;align-items:center;justify-content:center;font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:1.3rem;color:#fff;box-shadow:0 12px 26px -12px rgba(0,0,0,.6)">01</span>
-                <div><div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--lav);font-weight:700">Days 1 to 14</div><div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:1.2rem;color:#fff">Onboard &amp; audit</div></div>
-              </div>
-              <p style="flex:1;min-width:240px;font-size:14.5px;line-height:1.55;color:#C2C0DE;margin:0">Full account access, a deep teardown of ads, listings and health, and a prioritized list of the fastest, most profitable wins.</p>
-            </div>
-            <div data-reveal="right" class="se-tilt se-glass" style="display:flex;flex-wrap:wrap;gap:clamp(14px,2.5vw,28px);align-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:clamp(22px,3vw,32px)">
-              <div style="flex:0 0 auto;display:flex;align-items:center;gap:14px;min-width:180px">
-                <span style="flex-shrink:0;width:54px;height:54px;border-radius:15px;background:linear-gradient(140deg,{{ activeService.accent }},rgba(0,0,0,.25));display:flex;align-items:center;justify-content:center;font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:1.3rem;color:#fff;box-shadow:0 12px 26px -12px rgba(0,0,0,.6)">02</span>
-                <div><div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--lav);font-weight:700">Days 15 to 45</div><div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:1.2rem;color:#fff">Rebuild &amp; launch</div></div>
-              </div>
-              <p style="flex:1;min-width:240px;font-size:14.5px;line-height:1.55;color:#C2C0DE;margin:0">Campaigns restructured around margin, listings and creative rebuilt to convert, and the new strategy goes live with weekly reporting.</p>
-            </div>
-            <div data-reveal class="se-tilt se-glass" style="display:flex;flex-wrap:wrap;gap:clamp(14px,2.5vw,28px);align-items:center;background:linear-gradient(135deg,rgba(90,86,165,.35),rgba(255,255,255,.05));border:1px solid rgba(139,136,201,.4);border-radius:20px;padding:clamp(22px,3vw,32px)">
-              <div style="flex:0 0 auto;display:flex;align-items:center;gap:14px;min-width:180px">
-                <span style="flex-shrink:0;width:54px;height:54px;border-radius:15px;background:linear-gradient(140deg,#7CF0B6,#15724A);display:flex;align-items:center;justify-content:center;font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:1.3rem;color:#06281A;box-shadow:0 12px 26px -12px rgba(31,138,91,.7)">03</span>
-                <div><div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#7CF0B6;font-weight:700">Days 46 to 90</div><div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:1.2rem;color:#fff">Optimize &amp; scale</div></div>
-              </div>
-              <p style="flex:1;min-width:240px;font-size:14.5px;line-height:1.55;color:#E9E8F4;margin:0">Continuous testing compounds the wins, spend scales into what works, and we review profit and rank with you every week.</p>
-            </div>
+      <section class="sv2 sv2-mist" style="--ac:{{ activeService.accent }};--acd:{{ activeService.accentDeep }};--acs:{{ activeService.accentSoft }}">
+        <div class="sv2-wrap">
+          <div class="sv2-head" data-reveal><span class="sv2-eye">Your first 90 days</span><h2 class="sv2-h2">A clear plan from day one.</h2></div>
+          <div class="sv2-road" data-sa>
+            <span class="sv2-road-l"><i></i></span>
+            <div class="sv2-ph"><span class="sv2-dot"></span><small>Days 1 to 14</small><h3>Onboard &amp; audit</h3><p>Full access, a deep teardown and a list of the fastest wins.</p></div>
+            <div class="sv2-ph"><span class="sv2-dot"></span><small>Days 15 to 45</small><h3>Rebuild &amp; launch</h3><p>Campaigns, listings and creative rebuilt, and the new strategy goes live.</p></div>
+            <div class="sv2-ph"><span class="sv2-dot"></span><small>Days 46 to 90</small><h3>Optimize &amp; scale</h3><p>Testing compounds the wins and spend scales into what works.</p></div>
           </div>
         </div>
       </section>
 
       <!-- problems / solutions -->
-      <section style="background:#fff;padding:clamp(60px,8vw,104px) 0">
-        <div style="max-width:1100px;margin:0 auto;padding:0 clamp(20px,4vw,48px)">
-          <div data-reveal style="margin-bottom:34px">
-            <div style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--purple);font-weight:600;margin-bottom:16px">Problems → solutions</div>
-            <h2 style="font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:clamp(1.7rem,3.2vw,2.6rem);line-height:1.1;letter-spacing:-.02em;margin:0">How we fix what's holding you back.</h2>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:16px">
-            <sc-for list="{{ activeService.psList }}" as="x" hint-placeholder-count="4">
-              <div data-reveal class="se-ps se-tilt" style="position:relative;display:grid;grid-template-columns:{{ detailCols }};gap:0;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 6px 22px -16px rgba(22,17,42,.4)">
-                <div style="position:relative;padding:clamp(22px,3vw,32px);background:linear-gradient(160deg,#FEF4F4,#fff)">
-                  <span style="position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#E0736F,#B23A66)"></span>
-                  <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
-                    <span style="display:inline-flex;align-items:center;gap:7px;font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:11.5px;color:#B23A66;background:#FCEDED;border:1px solid rgba(194,85,122,.2);padding:5px 10px;border-radius:100px;letter-spacing:.06em"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>PROBLEM</span>
-                    <span style="font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:1.1rem;color:rgba(194,85,122,.22);letter-spacing:-.03em">{{ x.n }}</span>
-                  </div>
-                  <p style="font-size:1.08rem;line-height:1.45;margin:0;font-weight:700;color:var(--ink);letter-spacing:-.01em">{{ x.p }}</p>
-                </div>
-                <div class="se-ps-sol" style="position:relative;padding:clamp(22px,3vw,32px);border-left:1px solid var(--line)">
-                  <span class="se-ps-arrow2" style="position:absolute;left:-18px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:{{ activeService.accent }};display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px -6px {{ activeService.accent }};z-index:2;border:3px solid #fff"><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3 8h9m0 0L8.5 4.5M12 8l-3.5 3.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                  <div style="display:inline-flex;align-items:center;gap:7px;font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:11.5px;color:#15724A;background:rgba(31,138,91,.1);border:1px solid rgba(31,138,91,.2);padding:5px 10px;border-radius:100px;letter-spacing:.06em;margin-bottom:14px"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3 3L13 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>SOLVED</div>
-                  <p style="font-size:1.02rem;line-height:1.5;margin:0;color:var(--ink-soft)">{{ x.s }}</p>
-                </div>
-              </div>
+      <section class="sv2" style="--ac:{{ activeService.accent }};--acd:{{ activeService.accentDeep }};--acs:{{ activeService.accentSoft }}">
+        <div class="sv2-wrap">
+          <div class="sv2-head" data-reveal><span class="sv2-eye">Problems we fix</span><h2 class="sv2-h2">How we fix what's holding you back.</h2></div>
+          <div class="sv2-fix" data-sa>
+            <div class="sv2-fix-top"><span><i class="sv2-live"></i><span class="sv2-st-a">Fixing in progress</span><span class="sv2-st-b">All fixed</span></span><span>Fixed <b class="sv2-cnt" data-total="{{ svFixCount }}" data-step=".35" data-start=".95">0</b> / {{ svFixCount }}</span></div>
+            <div class="sv2-fix-h"><span>The problem</span><span></span><span>What we do</span></div>
+            <sc-for list="{{ svFix }}" as="x" hint-placeholder-count="4">
+              <div class="sv2-fix-r" style="--d:{{ x.d }}"><span class="sv2-fix-p"><span>{{ x.p }}</span></span><span class="sv2-fix-a"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h9m0 0L8.5 4.5M12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="sv2-fix-s">{{ x.s }}</span></div>
             </sc-for>
           </div>
-        </div>
-      </section>
-
-      <!-- service testimonial -->
-      <section style="background:var(--mist);padding:clamp(60px,8vw,100px) 0">
-        <div style="max-width:920px;margin:0 auto;padding:0 clamp(20px,4vw,48px)">
-          <figure data-reveal="scale" class="se-tilt" style="margin:0;background:#fff;border:1px solid var(--line);border-radius:24px;padding:clamp(28px,4.5vw,48px);position:relative;overflow:hidden;box-shadow:0 30px 70px -40px rgba(22,17,42,.4)">
-            <div aria-hidden="true" style="position:absolute;top:18px;right:34px;font-family:'Cabinet Grotesk',sans-serif;font-size:8rem;line-height:1;color:{{ activeService.accentSoft }};pointer-events:none">”</div>
-            <div style="position:relative;display:flex;gap:3px;color:var(--amber);margin-bottom:20px">
-              <svg width="19" height="19" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.1l1-5.8L1.5 7.2l5.9-.9z"/></svg><svg width="19" height="19" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.1l1-5.8L1.5 7.2l5.9-.9z"/></svg><svg width="19" height="19" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.1l1-5.8L1.5 7.2l5.9-.9z"/></svg><svg width="19" height="19" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.1l1-5.8L1.5 7.2l5.9-.9z"/></svg><svg width="19" height="19" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.1l1-5.8L1.5 7.2l5.9-.9z"/></svg>
-            </div>
-            <blockquote style="position:relative;font-family:'Cabinet Grotesk',sans-serif;font-weight:500;font-size:clamp(1.25rem,3vw,1.85rem);line-height:1.32;letter-spacing:-.015em;color:var(--ink);margin:0 0 26px">{{ activeService.quote.text }}</blockquote>
-            <figcaption style="position:relative;display:flex;align-items:center;gap:14px">
-              <span style="position:relative;width:52px;height:52px;border-radius:50%;background:linear-gradient(140deg,var(--lav),var(--purple));display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:19px;flex-shrink:0;overflow:hidden">{{ activeService.quote.initial }}<sc-if value="{{ activeService.quote.avatar }}"><img data-avatar="{{ activeService.quote.avatar }}" alt="{{ activeService.quote.name }}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/></sc-if></span>
-              <span><span style="display:block;font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:1.05rem;color:var(--ink)">{{ activeService.quote.name }}</span><span style="display:block;font-size:13.5px;color:var(--muted)">{{ activeService.quote.role }}</span></span>
-            </figcaption>
-          </figure>
         </div>
       </section>
 
@@ -2798,7 +2777,8 @@
             </div>
             <a href="/case-studies" onClick="{{ go }}" style="flex-shrink:0;display:inline-flex;align-items:center;gap:8px;color:#fff;font-weight:600;font-size:14px;text-decoration:none;border:1px solid rgba(255,255,255,.22);padding:12px 20px;border-radius:12px" style-hover="background:rgba(255,255,255,.08)">More stories <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h9m0 0L8.5 4.5M12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
-          <div style="display:flex;gap:clamp(12px,1.6vw,18px);overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 12px;-webkit-overflow-scrolling:touch;scrollbar-width:none">
+          </div>
+        <div class="sv2-vmq" data-audit-skip><div class="sv2-vmq-t">
             <sc-for list="{{ svcVideos }}" as="v" hint-placeholder-count="5">
               <a href="{{ v.watch }}" target="_blank" rel="noopener" class="se-vid" style="flex:0 0 auto;width:min(288px,80vw);scroll-snap-align:start;background:linear-gradient(180deg,#221B36,#15101f);border:1px solid rgba(255,255,255,.12);border-radius:20px;overflow:hidden;text-decoration:none;box-shadow:0 24px 54px -30px rgba(0,0,0,.8)">
                 <div style="aspect-ratio:16/10;position:relative;overflow:hidden;background:linear-gradient(150deg,{{ activeService.accent }},#15101f)">
@@ -2814,6 +2794,23 @@
                 </div>
               </a>
             </sc-for>
+            <sc-for list="{{ svcVideos }}" as="v" hint-placeholder-count="5">
+              <a href="{{ v.watch }}" target="_blank" rel="noopener" class="se-vid" aria-hidden="true" tabindex="-1" style="flex:0 0 auto;width:min(288px,80vw);scroll-snap-align:start;background:linear-gradient(180deg,#221B36,#15101f);border:1px solid rgba(255,255,255,.12);border-radius:20px;overflow:hidden;text-decoration:none;box-shadow:0 24px 54px -30px rgba(0,0,0,.8)">
+                <div style="aspect-ratio:16/10;position:relative;overflow:hidden;background:linear-gradient(150deg,{{ activeService.accent }},#15101f)">
+                  <span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:4.5rem;color:rgba(255,255,255,.16);letter-spacing:-.03em">{{ v.initial }}</span>
+                  <img class="se-vid-img" src="{{ v.thumb }}" alt="Video testimonial from {{ v.name }}" loading="lazy" onLoad="{{ imgFallback }}" style="position:relative;width:100%;height:100%;object-fit:cover;display:block"/>
+                  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,9,24,.15) 40%,rgba(13,9,24,.85) 100%)"></div>
+                  <span class="se-vid-play" style="position:absolute;top:50%;left:50%;margin:-28px 0 0 -28px;width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.7)"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="color:#16112A;margin-left:3px"><path d="M7 5v14l12-7z"/></svg></span>
+                  <span style="position:absolute;top:12px;left:12px;display:inline-flex;align-items:center;gap:6px;background:rgba(13,9,24,.7);backdrop-filter:blur(4px);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:5px 10px;border-radius:8px"><svg width="12" height="12" viewBox="0 0 24 24" fill="#FF0000"><path d="M23 12a3 3 0 0 0-2.1-2.1C19 9.4 12 9.4 12 9.4s-7 0-8.9.5A3 3 0 0 0 1 12a31 31 0 0 0 0 .1 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5A3 3 0 0 0 23 12z" opacity=".9"/><path d="M10 15l5-3-5-3z" fill="#fff"/></svg>Watch</span>
+                </div>
+                <div style="padding:16px 18px 18px">
+                  <div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:1.05rem;color:#fff;line-height:1.2">{{ v.name }}</div>
+                  <div style="font-size:12.5px;color:#A8A6C4;margin-top:4px">{{ v.role }}</div>
+                </div>
+              </a>
+            </sc-for>
+        </div></div>
+        <div>
           </div>
         </div>
       </section>
@@ -2875,7 +2872,7 @@
             </div>
             <a href="/case-studies" onClick="{{ go }}" style="display:inline-flex;align-items:center;gap:8px;color:#fff;font-weight:600;font-size:14px;text-decoration:none;border:1px solid rgba(255,255,255,.22);padding:12px 20px;border-radius:12px" style-hover="background:rgba(255,255,255,.08)">All case studies <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h9m0 0L8.5 4.5M12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
-          <div tabindex="0" role="group" aria-label="Verified account screenshots" style="display:flex;gap:clamp(12px,1.5vw,16px);overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 10px;-webkit-overflow-scrolling:touch;scrollbar-width:none">
+          <div class="sv2-pmq" data-audit-skip role="group" aria-label="Verified account screenshots"><div class="sv2-pmq-t">
             <sc-for list="{{ svcProofShots }}" as="ps" hint-placeholder-count="6">
               <div class="se-tilt" style="flex:0 0 auto;width:min(260px,78vw);scroll-snap-align:start;background:linear-gradient(180deg,#221B36,#15101f);border:1px solid rgba(255,255,255,.1);border-radius:18px;overflow:hidden;box-shadow:0 24px 54px -30px rgba(0,0,0,.8)">
                 <div style="aspect-ratio:4/3;position:relative;background:#0a0716;overflow:hidden">
@@ -2890,7 +2887,21 @@
                 </div>
               </div>
             </sc-for>
-          </div>
+            <sc-for list="{{ svcProofShots }}" as="ps" hint-placeholder-count="6">
+              <div class="se-tilt" style="flex:0 0 auto;width:min(260px,78vw);scroll-snap-align:start;background:linear-gradient(180deg,#221B36,#15101f);border:1px solid rgba(255,255,255,.1);border-radius:18px;overflow:hidden;box-shadow:0 24px 54px -30px rgba(0,0,0,.8)" aria-hidden="true">
+                <div style="aspect-ratio:4/3;position:relative;background:#0a0716;overflow:hidden">
+                  <img src="{{ ps.src }}" alt="Verified seller dashboard result: {{ ps.value }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"/>
+                  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,9,24,0) 45%,rgba(13,9,24,.9) 100%)"></div>
+                  <span style="position:absolute;top:11px;left:11px;display:inline-flex;align-items:center;gap:6px;background:rgba(13,9,24,.72);backdrop-filter:blur(4px);color:#fff;font-size:10px;font-weight:700;letter-spacing:.05em;padding:5px 9px;border-radius:7px"><span style="position:relative;width:6px;height:6px;flex-shrink:0"><span style="position:absolute;inset:0;border-radius:50%;background:#36C281"></span><span class="se-anim" style="position:absolute;inset:0;border-radius:50%;background:#36C281;animation:sePing 2s ease-out infinite"></span></span>LIVE</span>
+                  <span style="position:absolute;bottom:10px;right:11px;display:inline-flex;align-items:center;gap:4px;background:rgba(54,194,129,.95);color:#06281A;font-size:11px;font-weight:800;padding:4px 9px;border-radius:7px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l6-6 4 4 4-6"/></svg>{{ ps.growth }}</span>
+                </div>
+                <div style="padding:16px 18px 18px">
+                  <div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:clamp(1.8rem,5vw,2.4rem);line-height:.9;letter-spacing:-.03em;color:#fff;margin-bottom:8px">{{ ps.value }}</div>
+                  <div style="display:flex;align-items:center;gap:7px"><span style="width:5px;height:5px;border-radius:50%;background:var(--lav)"></span><span style="font-size:12.5px;color:#C2C0DE;line-height:1.3;font-weight:500">{{ ps.label }}</span></div>
+                </div>
+              </div>
+            </sc-for>
+          </div></div>
           <!-- trust row -->
           <div data-reveal style="display:flex;flex-wrap:wrap;gap:12px;margin-top:26px">
             <div style="flex:1;min-width:150px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:16px 18px;display:flex;align-items:center;gap:12px">
@@ -2979,50 +2990,6 @@
                   <div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:1.1rem;line-height:1.3;letter-spacing:-.01em">{{ c.title }}</div>
                   <span style="display:inline-flex;align-items:center;gap:7px;color:var(--purple);font-weight:700;font-size:14px;margin-top:auto">Read the case study <svg class="se-slide-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h9m0 0L8.5 4.5M12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                 </div>
-              </a>
-            </sc-for>
-          </div>
-        </div>
-      </section>
-
-      <!-- FAQs -->
-      <section id="svc-faqs" style="background-color:#fff;background-image:radial-gradient(circle at 105% 10%,{{ activeService.accentSoft }},transparent 45%);padding:clamp(60px,8vw,104px) 0 clamp(60px,8vw,104px);scroll-margin-top:130px">
-        <div style="max-width:840px;margin:0 auto;padding:0 clamp(20px,4vw,48px)">
-          <div data-reveal style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--purple);font-weight:600;margin-bottom:16px">FAQs</div>
-          <h2 data-reveal style="font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:clamp(1.7rem,3.2vw,2.6rem);line-height:1.1;letter-spacing:-.02em;margin:0 0 32px">Questions, answered.</h2>
-          <div style="display:flex;flex-direction:column;gap:12px">
-            <sc-for list="{{ serviceFaqs }}" as="f" hint-placeholder-count="4">
-              <div class="se-gradtop" style="border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff">
-                <button onClick="{{ f.toggle }}" aria-expanded="{{ f.open }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;background:none;border:0;cursor:pointer;padding:20px 22px;text-align:left;font:inherit">
-                  <span style="font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:1.05rem;color:var(--ink)">{{ f.q }}</span>
-                  <span style="flex-shrink:0;width:26px;height:26px;border-radius:50%;background:var(--mist);display:flex;align-items:center;justify-content:center;color:var(--purple);transition:transform .25s;transform:rotate({{ f.rot }})">
-                    <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
-                </button>
-                <sc-if value="{{ f.open }}"><div class="se-accordion-body" style="padding:0 22px 22px;font-size:1rem;line-height:1.6;color:var(--ink-soft)">{{ f.a }}</div></sc-if>
-              </div>
-            </sc-for>
-          </div>
-        </div>
-      </section>
-
-      <!-- other marketplaces interlink -->
-      <section style="background:var(--ink);color:#fff;padding:clamp(56px,7vw,92px) 0;position:relative;overflow:hidden">
-        <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.04) 1px,transparent 1px);background-size:26px 26px;opacity:.6;pointer-events:none"></div>
-        <div style="position:absolute;top:-120px;left:-100px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(90,86,165,.5),transparent 70%);pointer-events:none"></div>
-        <div style="position:relative;max-width:1100px;margin:0 auto;padding:0 clamp(20px,4vw,48px)">
-          <div data-reveal style="max-width:620px;margin-bottom:34px">
-            <div style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--lav);font-weight:600;margin-bottom:16px">One team, every channel</div>
-            <h2 style="font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:clamp(1.7rem,3.4vw,2.7rem);line-height:1.08;letter-spacing:-.02em;margin:0 0 12px;color:#fff">Selling somewhere else too?</h2>
-            <p style="font-size:1.05rem;line-height:1.6;color:#C2C0D4;margin:0">Most of our clients run more than one marketplace with us. Same team, one report, every channel pulling in the same direction.</p>
-          </div>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:clamp(12px,1.8vw,18px)">
-            <sc-for list="{{ svcOthers }}" as="o" hint-placeholder-count="4">
-              <a href="/services/{{ o.slug }}" onClick="{{ go }}" data-reveal class="se-tilt" style="display:flex;flex-direction:column;gap:14px;text-decoration:none;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:22px;backdrop-filter:blur(6px);transition:all .25s" style-hover="background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.24);transform:translateY(-3px)">
-                <span style="display:flex;align-items:center;justify-content:space-between">
-                  <span style="width:44px;height:44px;border-radius:13px;background:#fff;display:flex;align-items:center;justify-content:center;padding:8px;box-shadow:0 12px 24px -10px {{ o.sh }}"><img src="{{ o.logo }}" alt="" style="width:100%;height:100%;object-fit:contain;display:block"/></span>
-                  <span style="width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:#C2C0D4"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h9m0 0L8.5 4.5M12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                </span>
-                <span style="line-height:1.2"><span style="display:block;font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:1.1rem;color:#fff;margin-bottom:5px">{{ o.n }}</span><span style="display:block;font-size:13px;color:#A8A6C4;font-weight:500">{{ o.t }}</span></span>
               </a>
             </sc-for>
           </div>
@@ -3676,11 +3643,13 @@ class Component extends DCLogic {
     }, 5000);
     this._homeTimer = setInterval(() => {
       try {
-        const r = this.state.route; if (!r || r.name !== 'home' || document.hidden || !this._root) return;
+        const r = this.state.route; if (!r || (r.name !== 'home' && r.name !== 'service') || document.hidden || !this._root) return;
         if (typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         const vis = (sel) => { const el = this._root.querySelector(sel); if (!el) return false; const b = el.getBoundingClientRect(); return b.bottom > 80 && b.top < window.innerHeight - 80; };
         const now = Date.now(); this._hAt = this._hAt || {};
         const due = (k, ms, sel) => { if (!vis(sel)) { this._hAt[k] = now; return false; } if (!this._hAt[k]) this._hAt[k] = now; if (now - this._hAt[k] >= ms) { this._hAt[k] = now; return true; } return false; };
+        if (r.name === 'service' && !this.state.capTouched) { const hov = this._root.querySelector('.se-cap-list:hover'); if (hov) { this._hAt.svcap = now; } else if (due('svcap', 4500, '.se-cap-list')) this.setState(st => ({ capIdx: ((st.capIdx || 0) + 1) % 5 })); }
+        if (r.name !== 'home') return;
         if (!this.state.onbTouched && due('onb', 4200, '[data-stepper]')) this.setState(s => ({ onbStep: ((s.onbStep || 0) + 1) % this.onboardingData().length }));
         if (!this.state.capTouched && due('cap', 5000, '[data-cap]')) { const L = this.capabilityData(); const i = L.findIndex(c => c.key === this.state.capTab); this.setState({ capTab: L[(i + 1) % L.length].key }); }
         if (!this.state.mktTouched && due('mkt', 5000, '[data-mkt]')) { const L = this.marketplaceData(); const i = L.findIndex(m => m.id === this.state.mkt); this.setState({ mkt: L[(i + 1) % L.length].id }); }
@@ -3919,6 +3888,17 @@ class Component extends DCLogic {
 
   initSa(reduce) {
     if (!this._root) return;
+    try { this._root.querySelectorAll('.sv2-led, .sv2-fix').forEach(box => {
+      const cnt = box.querySelector('.sv2-cnt'); if (!cnt) return;
+      const total = +cnt.dataset.total || 0, step = +cnt.dataset.step || .4, start = +cnt.dataset.start || 1;
+      (box._cntT || []).forEach(clearTimeout); box._cntT = [];
+      if (box.classList.contains('is-in') || reduce) { cnt.textContent = total; box.classList.add('done'); return; }
+      cnt.textContent = '0'; box.classList.remove('done');
+      const io = new IntersectionObserver(es => { if (!es.some(e => e.isIntersecting)) return; io.disconnect();
+        for (let k = 1; k <= total; k++) box._cntT.push(setTimeout(() => { cnt.textContent = k; cnt.classList.remove('bump'); void cnt.offsetWidth; cnt.classList.add('bump'); if (k === total) box.classList.add('done'); }, (start + (k - 1) * step) * 1000));
+      }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+      io.observe(box);
+    }); } catch (e) {}
     try { this._root.querySelectorAll('.oh-ledger').forEach(lg => {
       const el = lg.querySelector('[data-from]'); if (!el || lg.dataset.bound) return; lg.dataset.bound = '1';
       const from = +el.dataset.from, to = +el.dataset.to;
@@ -4095,6 +4075,7 @@ class Component extends DCLogic {
   scrollToSec = (id) => (e) => { if (e) e.preventDefault(); const el = document.getElementById(id); if (el) { const reduce = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches; el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); } };
   setFilter = (f) => () => this.setState({ filter: f });
   setCap = (i) => () => this.setState({ capIdx: i });
+  pickSvcCap = (i) => () => this.setState({ capIdx: i, capTouched: true });
   setMkt = (k) => () => this.setState({ mkt: k });
   setCapTab = (k) => () => this.setState({ capTab: k });
   setDeliv = (k) => () => this.setState({ delivKey: k });
@@ -4944,6 +4925,12 @@ class Component extends DCLogic {
     };
     const autoIcEl = (ic) => React.createElement('svg', { width: 19, height: 19, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.85, strokeLinecap: 'round', strokeLinejoin: 'round' }, (AUTO_IC[ic] || AUTO_IC.box).map((d, i) => React.createElement('path', { key: i, d })));
     const activeService = (r.name === 'service') ? (() => { const s = this.svcMap()[r.slug]; if (!s) return null; const d = details[r.slug] || {}; const lk = d.logoKey || ''; const painsList = (d.pains || []).map((t, i) => ({ text: t, n: '0' + (i + 1) })); const manageList = (d.manages || []).map((t, i) => ({ label: t, iconEl: mIconEl(t), n: (i + 1 < 10 ? '0' : '') + (i + 1) })); const industryList = (d.industries || []).map((t) => ({ label: t, iconEl: catIconEl(t) })); const psList = (d.ps || []).map((x, i) => ({ ...x, n: '0' + (i + 1) })); return { ...s, ...d, painsList, manageList, industryList, psList, manageCount: (d.manages || []).length, accent2: ({amazon:'#FFB84D',walmart:'#5AB0FF',tiktok:'#FF6B8A',ebay:'#4D9BFF',gcc:'#4FD08A'}[lk] || '#7DB4FF'), accentDeep: ({amazon:'#9E4E00',walmart:'#005EA6',tiktok:'#C01A42',ebay:'#0052AD',gcc:'#0F6B3D'}[lk] || '#1648B8'), channelShort: ({amazon:'Amazon',walmart:'Walmart',tiktok:'TikTok Shop',ebay:'eBay',gcc:'Amazon US, UK and EU'}[lk] || 'every marketplace'), isAmz: lk==='amazon', isWmt: lk==='walmart', isTtk: lk==='tiktok', isEby: lk==='ebay', isGcc: lk==='gcc' }; })() : null;
+    const CAP5 = {
+      'amazon-account-management': [['Amazon PPC management','Campaigns rebuilt around margin, so wasted spend is cut and only what converts gets scaled.'],['Listing optimization','Titles, bullets, images and keywords rebuilt to win the click and the sale.'],['A+ Content & Storefront','Brand stories and storefronts that lift conversion on the traffic you already pay for.'],['Account health & compliance','Policy, ASIN and Buy Box health watched daily, before problems cost you sales.'],['Reporting & analytics','Weekly reporting tied to profit, reviewed with you on a call.']],
+      'tiktok-shop-management': [['TikTok Shop advertising','Paid campaigns that scale the content already converting.'],['Influencer collaboration','Creators matched to your products and audience, briefed and managed for you.'],['Affiliate campaign management','A repeatable affiliate pipeline instead of one-off posts.'],['Content strategy','Short-form content planned around trends and what actually sells.'],['Shop health & compliance','Shop scores and policy watched daily, so selling never pauses.']],
+      'global-expansion': [['US and EU expansion strategy','Markets entered in the right order, with strategy before spend.'],['Amazon EU (UK, DE, FR, IT, ES) setup','Accounts, listings and fulfilment set up across the UK, Germany, France, Italy and Spain.'],['Localized content & campaigns','Listings and ads adapted for each market and language.'],['Logistics support','Inventory, shipping and fulfilment planned across borders.'],['Regional compliance','Market rules and product requirements checked before you launch.']]
+    };
+    const svcCap5 = activeService ? (CAP5[r.slug] || (activeService.manageList || []).slice(0, 5).map(m => [m.label, mDescOf(m.label)])).map((c, i) => ({ label: c[0], desc: c[1], iconEl: mIconEl(c[0]), n: '0' + (i + 1) })) : [];
     const activeCase = (r.name === 'case') ? (cases.find(c => c.slug === r.slug) || null) : null;
     const autoMap = this.autoData();
     const autoRaw = (r.name === 'service' && autoMap[r.slug]) ? autoMap[r.slug] : null;
@@ -5298,8 +5285,15 @@ class Component extends DCLogic {
       caseCols: this.state.isMobile ? '1fr' : 'repeat(auto-fit,minmax(300px,1fr))',
       detailCols: this.state.isMobile ? '1fr' : '1.5fr 1fr',
       capCols: this.state.isMobile ? '1fr' : '0.82fr 1.18fr', capPreviewDisplay: this.state.isMobile ? 'none' : 'flex',
-      svcCaps: activeService ? activeService.manageList.map((m, i) => { const active = i === Math.min(this.state.capIdx || 0, activeService.manageList.length - 1); return { ...m, active, onSelect: this.setCap(i), rowBg: active ? activeService.accentDeep : '#fff', rowFg: active ? '#fff' : 'var(--ink)', rowBorder: active ? activeService.accentDeep : 'var(--line)', rowIcoBg: active ? 'rgba(255,255,255,.2)' : activeService.accentSoft, rowIcoFg: active ? '#fff' : activeService.accent, rowNumFg: active ? 'rgba(255,255,255,.9)' : 'var(--muted)', desc: mDescOf(m.label), mobileOpen: active && this.state.isMobile }; }) : [],
-      svcCapActive: activeService ? (function () { const list = activeService.manageList; const idx = Math.min(this.state.capIdx || 0, list.length - 1); const m = list[idx] || list[0]; return m ? { ...m, desc: mDescOf(m.label), total: list.length, pos: (idx + 1 < 10 ? '0' : '') + (idx + 1) } : null; }).call(this) : null,
+      svcCaps: svcCap5.map((m, i) => { const active = i === Math.min(this.state.capIdx || 0, svcCap5.length - 1); return { ...m, active, cls: active ? ('on' + (this.state.capTouched ? '' : ' auto')) : '', onSelect: this.pickSvcCap(i), rowBg: active ? activeService.accentDeep : '#fff', rowFg: active ? '#fff' : 'var(--ink)', rowBorder: active ? activeService.accentDeep : 'var(--line)', rowIcoBg: active ? 'rgba(255,255,255,.2)' : activeService.accentSoft, rowIcoFg: active ? '#fff' : activeService.accent, rowNumFg: active ? 'rgba(255,255,255,.9)' : 'var(--muted)', mobileOpen: active && this.state.isMobile }; }),
+      svcCapTotal: svcCap5.length,
+      svIndA: activeService ? (activeService.industryList || []).concat(activeService.industryList || []) : [],
+      svIndB: activeService ? (activeService.industryList || []).slice().reverse().concat((activeService.industryList || []).slice().reverse()) : [],
+      svWho: activeService ? (activeService.who || []).map((t, i) => ({ t, d: i })) : [],
+      svWhoCount: activeService ? (activeService.who || []).length : 0,
+      svFixCount: activeService ? (activeService.psList || []).length : 0,
+      svFix: activeService ? (activeService.psList || []).map((x, i) => ({ p: x.p, s: x.s, d: i })) : [],
+      svcCapActive: svcCap5.length ? (() => { const idx = Math.min(this.state.capIdx || 0, svcCap5.length - 1); return { ...svcCap5[idx], pos: '0' + (idx + 1), k: 'c' + idx }; })() : null,
       svcCases: activeService ? cases.filter(c => c.slug === (details[r.slug] || {}).caseSlug).concat(cases.filter(c => c.slug !== (details[r.slug] || {}).caseSlug)).slice(0, 3).map(c => ({ slug: c.slug, metric: c.metric, metricLabel: c.metricLabel, brand: c.brand, title: c.title, cat: c.cat, market: c.market })) : [],
       svcOthers: (r.name === 'service') ? (() => { const M = {
         'amazon-account-management': { n: 'Amazon', g: 'linear-gradient(140deg,#FF9900,#FF7A00)', t: 'Full account management', w: 'a', sh: 'rgba(255,153,0,.55)' },
