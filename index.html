@@ -262,7 +262,7 @@
   .sa-stag.is-in>*:nth-child(2){transition-delay:.06s}.sa-stag.is-in>*:nth-child(3){transition-delay:.12s}.sa-stag.is-in>*:nth-child(4){transition-delay:.18s}.sa-stag.is-in>*:nth-child(5){transition-delay:.24s}.sa-stag.is-in>*:nth-child(6){transition-delay:.3s}.sa-stag.is-in>*:nth-child(7){transition-delay:.36s}.sa-stag.is-in>*:nth-child(8){transition-delay:.42s}.sa-stag.is-in>*:nth-child(9){transition-delay:.48s}.sa-stag.is-in>*:nth-child(10){transition-delay:.54s}.sa-stag.is-in>*:nth-child(11){transition-delay:.6s}.sa-stag.is-in>*:nth-child(n+12){transition-delay:.66s}
   /* hero */
   .sa-hero{padding:clamp(56px,8vw,112px) 0 0;background:#fff}
-  .sa-hero-g{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,80px);align-items:end}
+  .sa-hero-g{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,80px);align-items:center}
   .sa-terms{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-top:clamp(56px,7vw,96px)}
   .sa-term{padding:26px 24px 26px 0}
   .sa-term+.sa-term{padding-left:24px;border-left:1px solid var(--rule)}
@@ -635,6 +635,67 @@
   .sa-erpc .sa-c{justify-content:flex-start}
   @media (max-width:760px){.sa-erpc{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media (max-width:420px){.sa-erpc{grid-template-columns:1fr}}
+  /* ===== Hero live profit sheet (ss-) ===== */
+  .ss-wrap{position:relative;max-width:500px;justify-self:end;width:100%}
+  .ss{position:relative;background:#fff;border:1px solid #E3EAF5;border-radius:18px;box-shadow:0 1px 2px rgba(10,27,61,.04),0 30px 70px -34px rgba(10,27,61,.38);overflow:visible;font-variant-numeric:tabular-nums}
+  .ss::before{content:'';position:absolute;left:18px;right:18px;top:-1px;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,var(--ac),#7DB4FF);transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+  .ss.go::before{transform:scaleX(1)}
+  .ss-head{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:12px;align-items:center;padding:18px 20px;border-bottom:1px solid #EEF2F8}
+  .ss-ic{width:38px;height:38px;border-radius:11px;background:var(--acs);color:var(--ac);display:flex;align-items:center;justify-content:center}
+  .ss-t b{display:block;font-size:15px;font-weight:600;color:#16112A;line-height:1.25}
+  .ss-t small{display:block;font-size:12.5px;color:#7A778C;line-height:1.35;margin-top:2px}
+  .ss-badge{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:100px;background:#EEF4FF;color:var(--acd);font-size:12px;font-weight:600;white-space:nowrap}
+  .ss-badge i{width:6px;height:6px;border-radius:50%;background:var(--ac)}
+  .ss-rows{position:relative;padding:6px 20px}
+  .ss-scan{position:absolute;left:0;right:0;height:42px;top:0;background:linear-gradient(90deg,transparent,rgba(0,113,220,.07) 30%,rgba(0,113,220,.07) 70%,transparent);opacity:0;transition:top .3s cubic-bezier(.2,.7,.2,1),opacity .4s;pointer-events:none}
+  .ss.go .ss-scan{opacity:1}.ss.done .ss-scan{opacity:0}
+  .ss-row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 58px 96px;gap:14px;align-items:center;height:42px;border-bottom:1px dashed #EAEFF7;opacity:0;transform:translateY(6px);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+  .ss-row:last-child{border-bottom:0}
+  .ss-row.in{opacity:1;transform:none}
+  .ss-l{font-size:13.5px;color:#4A4760;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ss-bar{display:block;height:4px;border-radius:4px;background:#F1F4F9;overflow:hidden}
+  .ss-bar i{display:block;height:100%;border-radius:4px;transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.2,.7,.2,1) .1s}
+  .ss-row.in .ss-bar i{transform:scaleX(1)}
+  .ss-v{font-size:13.5px;font-weight:600;text-align:right;white-space:nowrap;color:#16112A}
+  .ss-v.ss-neg{color:#C2283C}.ss-v.ss-pos{color:#0F7B4D}
+  .ss-total{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;padding:16px 20px;background:#F7FAFF;border-top:1px solid #E3EAF5}
+  .ss-cell small{display:block;font-size:12px;font-weight:500;color:#7A778C;line-height:1;margin-bottom:8px}
+  .ss-cell>b,.ss-cell-r>div>b{display:flex;align-items:center;height:46px;font-family:'Cabinet Grotesk',sans-serif;font-weight:800;letter-spacing:-.03em;line-height:1;white-space:nowrap}
+  .ss-net{font-size:clamp(1.7rem,3vw,2.05rem);color:#0F7B4D}
+  .ss-cell-r{display:flex;align-items:flex-end;gap:12px}
+  .ss-cell-r>div>b{font-size:1.3rem;color:#16112A}
+  .ss-ring{flex-shrink:0;transform:rotate(-90deg)}
+  .ss-ring-f{stroke-dashoffset:var(--off,0);transition:stroke-dasharray 1.2s cubic-bezier(.2,.7,.2,1)}
+  .ss:not(.done) .ss-ring-f{stroke-dasharray:0 113.1!important}
+  .ss-split{padding:14px 20px 32px;border-top:1px solid #EEF2F8;border-radius:0 0 18px 18px;background:#fff}
+  .ss-splitbar{display:flex;gap:3px;height:8px}
+  .ss-splitbar i{display:block;height:100%;width:0;border-radius:4px;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+  .ss-splitbar i:first-child{background:#22B573}.ss-splitbar i:last-child{background:var(--ac);transition-delay:.15s}
+  .ss.done .ss-splitbar i{width:50%}
+  .ss-splitl{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:12.5px;color:#4A4760}
+  .ss-splitl span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+  .ss-splitl i{width:8px;height:8px;border-radius:2px;display:block}
+  .ss-splitl b{color:#16112A;font-weight:600}
+  .ss-stamp{position:absolute;right:18px;bottom:-12px;display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:6px;border:1.5px solid #22B573;background:#EFFBF4;color:#0F7B4D;font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;opacity:0;transform:rotate(-4deg) scale(1.8);transition:opacity .2s ease,transform .45s cubic-bezier(.34,1.56,.64,1);box-shadow:0 8px 18px -10px rgba(15,123,77,.6)}
+  .ss.stamped .ss-stamp{opacity:1;transform:rotate(-4deg) scale(1)}
+  .ss-splitl,.ss-cell-r>div{transition:opacity .6s ease .2s}
+  .ss:not(.done) .ss-splitl,.ss:not(.done) .ss-cell-r>div{opacity:0}
+  .ss-note{font-size:12.5px;color:#7A778C;margin:32px 0 0;line-height:1.5}
+  .ss-chip{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border-radius:100px;background:#fff;color:#16112A;font-size:12.5px;font-weight:600;white-space:nowrap;box-shadow:0 0 0 1px #E3EAF5,0 16px 30px -16px rgba(10,27,61,.45);opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+  .ss-chip i{width:8px;height:8px;border-radius:50%;background:#22B573;box-shadow:0 0 0 0 rgba(34,181,115,.5);animation:ssPing 2s ease-out infinite}
+  .ss-chip svg{color:#22B573}
+  .ss-chip-a{top:-17px;left:22px}
+  .ss-chip-b{bottom:-17px;left:22px;transition-delay:.25s}
+  .ss-wrap.live .ss-chip{opacity:1;transform:none;animation:ssBob 6s ease-in-out 1s infinite}
+  .ss-chip-b{z-index:3}
+  .ss-wrap.live .ss-chip-b{animation-delay:2.5s}
+  @keyframes ssPing{0%{box-shadow:0 0 0 0 rgba(34,181,115,.5)}80%,100%{box-shadow:0 0 0 7px rgba(34,181,115,0)}}
+  @keyframes ssBob{0%,100%{translate:0 0}50%{translate:0 -6px}}
+  @media (max-width:1200px){.ss-chip-b{display:none}}
+  @media (max-width:960px){.ss-wrap{justify-self:start;margin-top:8px}}
+  @media (max-width:640px){.ss-chip{display:none}.ss-row{grid-template-columns:minmax(0,1fr) 40px 92px;gap:10px}.ss-head{padding:16px}.ss-rows{padding:4px 16px}.ss-total{padding:14px 16px}.ss-split{padding:12px 16px 18px}}
+  @media (max-width:380px){.ss-row{grid-template-columns:minmax(0,1fr) 92px}.ss-bar{display:none}}
+  @media (prefers-reduced-motion: reduce){.ss::before,.ss-row,.ss-bar i,.ss-splitbar i,.ss-stamp,.ss-chip,.ss-ring-f{transition:none!important;animation:none!important}}
   :root{--ink:#16112A;--ink-2:#1F1838;--purple:#5A56A5;--purple-d:#4A4690;--lav:#8B88C9;--lav-2:#E9E8F4;--mist:#F2F3F7;--paper:#FFFFFF;--line:#E7E6F0;--muted:#6B6880;--ink-soft:#3A3650;--amber:#F5A623}
 </style>
 <script type="application/ld+json">
@@ -1827,23 +1888,39 @@
                 <button type="button" onClick="{{ scrollMoney }}" class="sa-link">See a real profit sheet <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M8 3v9m0 0l-3.5-3.5M8 12l3.5-3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
               </div>
             </div>
-            <div class="sa-r" data-sa>
-              <div class="sa-doc">
-                <div class="sa-doc-h">
-                  <div><div style="font-weight:600;font-size:14.5px">Approved profit sheet</div><div class="sa-xs" style="margin-top:2px">{{ auto.result.period }}</div></div>
-                  <span class="sa-xs" style="white-space:nowrap">Top store</span>
+            <div class="ss-wrap sa-r" data-sa>
+              <span class="ss-chip ss-chip-a"><i></i>{{ auto.chipA }}</span>
+              <div class="ss" data-sheet>
+                <div class="ss-head">
+                  <span class="ss-ic">{{ auto.sheetIco }}</span>
+                  <div class="ss-t"><b>Approved profit sheet</b><small>{{ auto.result.period }}</small></div>
+                  <span class="ss-badge"><i></i>Top store</span>
                 </div>
-                <div class="sa-stag" data-sa>
-                  <sc-for list="{{ auto.sheetRows }}" as="r" hint-placeholder-count="5">
-                    <div class="sa-doc-r"><span>{{ r.l }}</span><b class="{{ r.cls }}">{{ r.v }}</b></div>
+                <div class="ss-rows">
+                  <span class="ss-scan" aria-hidden="true"></span>
+                  <sc-for list="{{ auto.sheetRows }}" as="r" hint-placeholder-count="6">
+                    <div class="ss-row" data-i="{{ r.i }}">
+                      <span class="ss-l">{{ r.l }}</span>
+                      <span class="ss-bar"><i style="width:{{ r.w }};background:{{ r.bg }}"></i></span>
+                      <b class="ss-v {{ r.cls }}" data-amt="{{ r.a }}">{{ r.v }}</b>
+                    </div>
                   </sc-for>
                 </div>
-                <div class="sa-doc-f">
-                  <div><div class="sa-xs" style="margin-bottom:6px">Net profit</div><div class="sa-num" style="font-size:2.1rem;color:#0F7B4D" data-count="{{ auto.result.net }}" data-prefix="$" data-comma="1" data-dec="2">{{ auto.result.netLabel }}</div></div>
-                  <div style="text-align:right"><div class="sa-xs" style="margin-bottom:6px">Margin</div><div class="sa-num" style="font-size:1.35rem">{{ auto.result.margin }}</div></div>
+                <div class="ss-total">
+                  <div class="ss-cell"><small>Net profit</small><b class="ss-net" data-amt="{{ auto.result.net }}" data-plain="1">{{ auto.result.netLabel }}</b></div>
+                  <div class="ss-cell ss-cell-r">
+                    <svg class="ss-ring" width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="18" fill="none" stroke="#E6EEF9" stroke-width="5"/><circle class="ss-ring-f" cx="23" cy="23" r="18" fill="none" stroke="var(--ac)" stroke-width="5" stroke-linecap="round" style="stroke-dasharray:{{ auto.ringDash }} 113.1"/></svg>
+                    <div><small>Margin</small><b>{{ auto.result.margin }}</b></div>
+                  </div>
                 </div>
+                <div class="ss-split">
+                  <div class="ss-splitbar"><i></i><i></i></div>
+                  <div class="ss-splitl"><span><i style="background:#22B573"></i>Store owner <b>{{ auto.result.owner }}</b></span><span><i style="background:var(--ac)"></i>ShopIn Ecom <b>{{ auto.result.us }}</b></span></div>
+                </div>
+                <span class="ss-chip ss-chip-b"><svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ auto.chipB }}</span>
+                <span class="ss-stamp" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Accountant reviewed</span>
               </div>
-              <p class="sa-xs" style="margin-top:12px">Our best store in its best stretch. Not a typical result.</p>
+              <p class="ss-note">Our best store in its best stretch. Not a typical result.</p>
             </div>
           </div>
           <div class="sa-terms sa-stag" data-sa style="--n:{{ auto.termCount }}">
@@ -3547,8 +3624,37 @@ class Component extends DCLogic {
     try { this.initSa(reduce); } catch (e) {}
   }
 
+  playSheet(reduce) {
+    const ss = this._root && this._root.querySelector('[data-sheet]');
+    (this._ssT || []).forEach(clearTimeout); this._ssT = [];
+    if (this._ssIo) { this._ssIo.disconnect(); this._ssIo = null; }
+    if (!ss) return;
+    const wrap = ss.closest('.ss-wrap');
+    const rows = [...ss.querySelectorAll('.ss-row')];
+    const vals = [...rows.map(r => r.querySelector('[data-amt]')), ss.querySelector('.ss-net')].filter(Boolean);
+    const fmt = (v, el) => (v < 0 ? '\u2212$' : (el && el.classList.contains('ss-pos') ? '+$' : '$')) + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const final = () => { vals.forEach(el => { el.textContent = fmt(parseFloat(el.getAttribute('data-amt')), el); }); };
+    ss.classList.remove('go', 'done', 'stamped'); rows.forEach(r => r.classList.remove('in')); if (wrap) wrap.classList.remove('live');
+    if (reduce) { final(); ss.classList.add('go', 'done', 'stamped'); rows.forEach(r => r.classList.add('in')); if (wrap) wrap.classList.add('live'); return; }
+    vals.forEach(el => { el.textContent = fmt(0, el); });
+    const count = (el, ms) => { const to = parseFloat(el.getAttribute('data-amt')); const t0 = performance.now(); const step = (t) => { const p = Math.min(1, (t - t0) / ms); el.textContent = fmt(to * (1 - Math.pow(1 - p, 3)), el); if (p < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
+    const scan = ss.querySelector('.ss-scan');
+    const at = (ms, fn) => this._ssT.push(setTimeout(fn, ms));
+    const run = () => {
+      ss.classList.add('go');
+      rows.forEach((r, i) => at(300 + i * 320, () => { r.classList.add('in'); if (scan) scan.style.top = r.offsetTop + 'px'; const v = r.querySelector('[data-amt]'); if (v) count(v, 700); }));
+      const end = 300 + rows.length * 320 + 250;
+      at(end, () => { ss.classList.add('done'); const n = ss.querySelector('.ss-net'); if (n) count(n, 1100); });
+      at(end + 1250, () => { ss.classList.add('stamped'); if (wrap) wrap.classList.add('live'); });
+    };
+    if (typeof IntersectionObserver === 'undefined') { run(); return; }
+    this._ssIo = new IntersectionObserver((es) => { if (es.some(e => e.isIntersecting)) { this._ssIo.disconnect(); this._ssIo = null; run(); } }, { threshold: 0.35 });
+    this._ssIo.observe(ss);
+  }
+
   initSa(reduce) {
     if (!this._root) return;
+    try { this.playSheet(reduce); } catch (e) {}
     const els = this._root.querySelectorAll('[data-sa]');
     if (this._saIo) this._saIo.disconnect();
     if (reduce || typeof IntersectionObserver === 'undefined') { els.forEach(el => el.classList.add('is-in')); this.saProgress(); return; }
@@ -4648,9 +4754,18 @@ class Component extends DCLogic {
         result: { ...A.result, short: isW ? 'Three real Walmart payouts, 8 Aug to 18 Sep 2026. Every sale and cost, then a 50/50 split.' : 'One real month, August 2026, 193 orders. Every sale and cost, then a 50/50 split.' },
         vars: '--ac:' + A.accent + ';--acd:' + A.accentDeep + ';--ac2:' + A.accent2 + ';--acs:' + A.accentSoft,
         termCount: A.heroStats.length,
-        sheetRows: A.result.lines.slice().sort((x, y) => Math.abs(y.a) - Math.abs(x.a)).slice(0, 5)
-          .sort((x, y) => A.result.lines.indexOf(x) - A.result.lines.indexOf(y))
-          .map(l => ({ l: l.l, v: money(l.a), cls: l.a >= 0 ? '' : 'sa-neg' })),
+        sheetRows: (() => {
+          const L = A.result.lines; const top = L.slice().sort((x, y) => Math.abs(y.a) - Math.abs(x.a)).slice(0, 5);
+          const keep = L.filter(l => top.indexOf(l) > -1); const rest = L.filter(l => top.indexOf(l) < 0);
+          const other = Math.round(rest.reduce((t, l) => t + l.a, 0) * 100) / 100;
+          const rows = keep.map(l => ({ l: l.l, a: l.a }));
+          if (rest.length) rows.push({ l: 'Other costs (' + rest.length + ' lines)', a: other });
+          return rows.map((r, i) => ({ ...r, i, v: (i > 0 && r.a > 0 ? '+' : '') + money(r.a), cls: i === 0 ? 'ss-in' : (r.a >= 0 ? 'ss-pos' : 'ss-neg'), w: Math.max(2, Math.abs(r.a) / sales * 100).toFixed(1) + '%', bg: i === 0 ? 'var(--ac)' : (r.a >= 0 ? '#22B573' : '#F08A93') }));
+        })(),
+        sheetIco: saIc('report', 18),
+        ringDash: (parseFloat(A.result.margin) / 100 * 113.1).toFixed(1),
+        chipA: isW ? '3 Walmart payouts reconciled' : '193 orders shipped',
+        chipB: isW ? 'Synced from Walmart' : 'Synced from eBay',
         company: A.company.map(c => c.txt ? { ...c, n: '' } : c),
         ribbon: A.ribbon.map((r, i) => ({ ...r, n: pad(i) })),
         whyList: A.why.map((w, i) => ({ ...w, n: pad(i) })),
