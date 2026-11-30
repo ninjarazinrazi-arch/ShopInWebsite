@@ -10,6 +10,7 @@
  *   uneven-height cards side by side in the same row have different heights
  *   text-overflow text spills outside its box
  *   page-overflow the page scrolls sideways
+ *   hidden-content an animated element never revealed (stays invisible)
  *
  * Usage:
  *   node qa/layout-audit.js [baseUrl] [--only=/services/ebay-store-management]
@@ -85,6 +86,11 @@ function audit() {
     if (el.children.length === 0 && (el.innerText || '').trim() && cs.overflow === 'visible' && el.scrollWidth > el.clientWidth + 2 && el.clientWidth > 0 && !scrollsX(el)) {
       out.push({ type: 'text-overflow', where: label(el), detail: el.scrollWidth + ' > ' + el.clientWidth });
     }
+  });
+  // content that never revealed (e.g. markup outside the app root, broken reveal init)
+  document.querySelectorAll('[data-sa]:not(.is-in), .sa-r:not(.is-in), .fx-h:not(.fx-in)').forEach(el => {
+    if (el.closest('[data-audit-skip]')) return;
+    out.push({ type: 'hidden-content', where: label(el), detail: 'never revealed after scrolling the page' });
   });
   const seen = new Set();
   return out.filter(o => { const k = o.type + o.where + o.detail; if (seen.has(k)) return false; seen.add(k); return true; });
