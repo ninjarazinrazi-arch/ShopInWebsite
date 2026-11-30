@@ -14,6 +14,8 @@ RewriteRule ^(.*)$ https://shopinecom.com/$1 [R=301,L]
 <IfModule mod_alias.c>
 RedirectMatch 404 ^/(dist|reference-build)(/|$)
 RedirectMatch 404 ^/README\.md$
+RedirectMatch 404 ^/(qa|\.claude)(/|$)
+RedirectMatch 404 ^/CLAUDE\.md$
 </IfModule>
 
 # SPA routing: clean paths (/services/..., /about, /case/...) all serve the app.
