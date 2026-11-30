@@ -28,6 +28,11 @@ size. This file is the standard; `qa/layout-audit.js` enforces it.
    wrap raggedly.
 7. **No sideways page scroll** and no text spilling out of its box.
 
+8. **Never style dynamic text with a descendant `span` selector.** The page
+   runtime wraps every `{{ value }}` in `<span class="sc-interp">`, so a rule
+   like `.card span{font-size:15px}` also shrinks values inside `<b>` or
+   headings. Use child selectors (`.card>span`) instead.
+
 ## Tools
 
 Equal-grid utility (in the `<style>` block of `Shopinecom.dc.html`):

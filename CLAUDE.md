@@ -10,6 +10,15 @@
 - Copy rules: no em dashes or en dashes in visible text; core markets are
   US, UK and Europe.
 
+## Design language (all pages)
+
+Navy/blue and white palette. Every page opens on the deep-blue hero stage
+(`.sa-hero.sa-hero-dark` or `.pg-hero` with `.hx-glow` + `.hx-grid`), then
+alternates white, light-blue (`.sa-tint`), brand-blue (`.sa-blue`) and navy
+(`.sa-ink`) sections. Sections are visual, not text blocks: tiles, steppers,
+timelines, marquees, org charts. Motion is restrained and purposeful (mask
+reveals, fade-ups, count-ups, drawn lines) and off under reduced motion.
+
 ## Alignment and quality standard (required for every change)
 
 The owner requires perfect alignment across the whole site, now and for all

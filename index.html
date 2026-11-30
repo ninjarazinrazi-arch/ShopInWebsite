@@ -673,7 +673,7 @@
   .ss-splitbar i:first-child{background:#22B573}.ss-splitbar i:last-child{background:var(--ac);transition-delay:.15s}
   .ss.done .ss-splitbar i{width:50%}
   .ss-splitl{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:12.5px;color:#475569}
-  .ss-splitl span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+  .ss-splitl>span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
   .ss-splitl i{width:8px;height:8px;border-radius:2px;display:block}
   .ss-splitl b{color:#0A1B3D;font-weight:600}
   .ss-stamp{position:absolute;right:18px;bottom:-12px;display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:6px;border:1.5px solid #22B573;background:#EFFBF4;color:#0F7B4D;font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;opacity:0;transform:rotate(-4deg) scale(1.8);transition:opacity .2s ease,transform .45s cubic-bezier(.34,1.56,.64,1);box-shadow:0 8px 18px -10px rgba(15,123,77,.6)}
@@ -831,7 +831,7 @@
   .hm-pc-img img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
   .hm-pc figcaption{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:14px 16px 16px}
   .hm-pc figcaption b{display:block;font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:1.5rem;letter-spacing:-.02em;color:#fff;line-height:1.1}
-  .hm-pc figcaption span{display:block;font-size:12.5px;color:rgba(255,255,255,.66);margin-top:4px;line-height:1.35}
+  .hm-pc figcaption>div>span{display:block;font-size:12.5px;color:rgba(255,255,255,.66);margin-top:4px;line-height:1.35}
   .hm-pc em{flex-shrink:0;font-style:normal;font-size:12px;font-weight:700;color:#7CF0B6;background:rgba(124,240,182,.12);padding:4px 9px;border-radius:100px}
   .hm-cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(36px,5vw,56px)}
   .hm-case{display:flex;flex-direction:column;gap:6px;padding:24px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#fff;text-decoration:none;transition:transform .4s cubic-bezier(.2,.7,.2,1),background .3s,border-color .3s}
@@ -884,7 +884,7 @@
   .hm-quote blockquote{margin:22px 0 0;font-family:'Cabinet Grotesk',sans-serif;font-weight:600;font-size:clamp(1.3rem,2.2vw,1.75rem);line-height:1.35;letter-spacing:-.01em;color:#fff}
   .hm-who{display:flex;align-items:center;gap:14px}
   .hm-who img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.3)}
-  .hm-who b{display:block;font-size:15px;color:#fff}.hm-who span{display:block;font-size:13px;color:rgba(255,255,255,.66)}
+  .hm-who b{display:block;font-size:15px;color:#fff}.hm-who>div>span{display:block;font-size:13px;color:rgba(255,255,255,.66)}
   .hm-qdots{display:flex;gap:10px;margin-top:26px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12)}
   .hm-qd{all:unset;cursor:pointer;position:relative;width:44px;height:44px;border-radius:50%;opacity:.45;transition:opacity .3s,transform .3s}
   .hm-qd img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
@@ -1054,6 +1054,48 @@
   @media (max-width:640px){.so-grid{grid-template-columns:1fr}.so-card:last-child:nth-child(odd){grid-column:auto}}
   @media (prefers-reduced-motion: reduce){.so-spin,.so-node-in{animation:none!important}}
   .sv-other{justify-content:flex-start!important;text-align:left!important}
+  /* ===== About (ab-) ===== */
+  .ab-ba{display:grid;grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr);align-items:stretch;max-width:1000px;margin:0 auto}
+  .ab-col{padding:clamp(22px,3vw,32px);border-radius:22px}
+  .ab-col small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;margin-bottom:14px}
+  .ab-before{background:#fff;border:1px solid #E2E9F5}
+  .ab-before small{color:#94A3B8}
+  .ab-after{background:linear-gradient(160deg,#0A1B3D,#123579);color:#fff}
+  .ab-after small{color:#7DB4FF}
+  .ab-li{display:flex;align-items:center;gap:12px;min-height:54px;padding:10px 0;border-bottom:1px solid #EEF2F8;font-size:15px;font-weight:500;opacity:0;transform:translateY(8px);transition:opacity .5s ease var(--d),transform .6s cubic-bezier(.16,1,.3,1) var(--d)}
+  .ab-after .ab-li{border-color:rgba(255,255,255,.1)}
+  .ab-li:last-child{border-bottom:0}
+  .ab-ba.is-in .ab-li{opacity:1;transform:none}
+  .ab-x{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:#FBE1E4;color:#C2283C;display:flex;align-items:center;justify-content:center}
+  .ab-v{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:rgba(124,240,182,.18);color:#7CF0B6;display:flex;align-items:center;justify-content:center}
+  .ab-li>.ab-t{display:block}
+  .ab-t>span{color:#475569;background-image:linear-gradient(#C2283C,#C2283C);background-repeat:no-repeat;background-position:0 58%;background-size:0% 1.5px;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .6s ease calc(var(--d) + .5s),color .4s ease calc(var(--d) + .6s)}
+  .ab-ba.is-in .ab-t>span{background-size:100% 1.5px;color:#94A3B8}
+  .ab-mid{align-self:center;justify-self:center;width:44px;height:44px;border-radius:50%;background:#1D5FE0;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 8px rgba(29,95,224,.12);opacity:0;transform:scale(.6);transition:opacity .4s ease 1.6s,transform .6s cubic-bezier(.34,1.56,.64,1) 1.6s}
+  .ab-ba.is-in .ab-mid{opacity:1;transform:none}
+  @media (max-width:760px){.ab-ba{grid-template-columns:1fr;gap:12px}.ab-mid{transform:rotate(90deg) scale(.6)}.ab-ba.is-in .ab-mid{transform:rotate(90deg)}}
+  @media (prefers-reduced-motion: reduce){.ab-li,.ab-mid{opacity:1!important;transform:none!important;transition:none!important}.ab-t>span{transition:none!important}}
+  /* ===== Case detail (cs-) + shared page heroes ===== */
+  .cs-metric{justify-self:end;width:100%;max-width:420px;padding:26px 26px 18px;border-radius:20px;background:#fff;color:#0A1B3D;box-shadow:0 50px 100px -40px rgba(2,10,30,.75)}
+  .cs-metric small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#64748B}
+  .cs-metric b{display:block;font-size:clamp(3rem,6vw,4.6rem);margin-top:8px;color:#1D5FE0}
+  .cs-metric>span{display:block;font-size:15px;color:#475569;margin-top:6px}
+  .cs-metric .sv-path{transition-delay:.6s}
+  .cs-metric.is-in .sv-path{stroke-dashoffset:0}.cs-metric.is-in .sv-area{opacity:1}
+  .cs-tl{position:relative}
+  .cs-st{padding-bottom:40px}
+  .cs-k{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ac);margin-bottom:10px}
+  .cs-p{margin:0;font-size:1.1rem;line-height:1.7;color:#0A1B3D}
+  .cs-ex{display:grid;gap:4px}
+  .cs-li{display:flex;align-items:flex-start;gap:12px;padding:8px 0;border:0;font-size:1.02rem;color:#0A1B3D}
+  .cs-li .sv-tick{margin-top:3px}
+  .cs-res{padding:26px;border-radius:18px;background:linear-gradient(160deg,#F2FBF6,#fff);border:1px solid #BFE7D0}
+  .cs-res p{margin:0 0 18px;font-size:1.12rem;line-height:1.6;font-weight:600;color:#0A1B3D}
+  .cs-res blockquote{margin:0;padding-left:16px;border-left:3px solid #22B573;font-size:1.02rem;line-height:1.6;color:#334155;font-style:italic}
+  .cs-res cite{display:block;margin-top:8px;font-style:normal;font-size:13px;font-weight:700;color:#64748B}
+  .pg-hero{position:relative;overflow:hidden;background:radial-gradient(900px 520px at 80% 30%,#0F4FB0 0%,rgba(15,79,176,0) 62%),linear-gradient(160deg,#061636 0%,#0A2558 55%,#0B2F6E 100%)!important}
+  .pg-hero>*:not(.hx-glow):not(.hx-grid){position:relative;z-index:1}
+  @media (max-width:960px){.cs-metric{justify-self:start}}
   :root{--ink:#0A1B3D;--ink-2:#0F2552;--purple:#1D5FE0;--purple-d:#1648B8;--lav:#7DB4FF;--lav-2:#E6EEFF;--mist:#F3F7FD;--paper:#FFFFFF;--line:#E2E9F5;--muted:#5F6B85;--ink-soft:#334155;--amber:#F5A623}
 </style>
 <script type="application/ld+json">
@@ -2111,143 +2153,94 @@
 
     <!-- ================= ABOUT ================= -->
     <sc-if value="{{ isAbout }}">
-    <div>
-      <!-- HERO -->
-      <section style="background:var(--ink);color:#fff;padding:clamp(64px,9vw,112px) 0 clamp(56px,7vw,88px);position:relative;overflow:hidden">
-        <div data-parallax="0.05" style="position:absolute;top:-140px;right:-120px;width:520px;height:520px;border-radius:46% 54% 60% 40%/52% 44% 56% 48%;background:radial-gradient(circle at 40% 35%,#6E6AC0,#1648B8);opacity:.45;filter:blur(6px);animation:seFloatY 13s ease-in-out infinite"></div>
-        <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.04) 1px,transparent 1px);background-size:26px 26px;opacity:.5;pointer-events:none"></div>
-        <div style="position:relative;max-width:1100px;margin:0 auto;padding:0 clamp(20px,4vw,48px);display:grid;grid-template-columns:{{ whyCols }};gap:clamp(36px,5vw,64px);align-items:center">
-          <div data-reveal>
-            <div style="display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:100px;padding:7px 16px;font-size:12.5px;font-weight:600;margin-bottom:24px;color:#D9D7EC"><span style="position:relative;width:7px;height:7px"><span style="position:absolute;inset:0;border-radius:50%;background:#7CF0B6"></span><span class="se-anim" style="position:absolute;inset:0;border-radius:50%;background:#7CF0B6;animation:sePing 2s ease-out infinite"></span></span>An extension of your team</div>
-            <h1 style="font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:clamp(2.4rem,5.6vw,4.3rem);line-height:.98;letter-spacing:-.035em;margin:0 0 22px">We make marketplace growth profitable, and boring to worry about.</h1>
-            <p style="font-size:clamp(1.05rem,1.5vw,1.25rem);line-height:1.65;color:#BFD0EA;margin:0 0 30px;max-width:540px">Most brands don't stall on Amazon, TikTok Shop or Shopify because they lack ambition. They stall because growth is scattered across freelancers and tools that never align. We bring strategy and execution under one roof, so the whole portfolio pulls in one direction.</p>
-            <div style="display:flex;flex-wrap:wrap;gap:14px">
-              <a href="/contact" onClick="{{ go }}" class="se-sweep se-press" style="display:inline-flex;align-items:center;gap:9px;background:var(--purple);color:#fff;font-weight:700;font-size:16px;text-decoration:none;padding:15px 26px;border-radius:13px;box-shadow:0 14px 34px -12px rgba(29,95,224,1)">Get a Free Audit <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h9m0 0L8.5 4.5M12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-              <a href="/case-studies" onClick="{{ go }}" style="display:inline-flex;align-items:center;gap:9px;background:transparent;color:#fff;font-weight:600;font-size:16px;text-decoration:none;padding:14px 23px;border-radius:13px;border:1px solid rgba(255,255,255,.22)" style-hover="background:rgba(255,255,255,.07)">View Results</a>
+    <div class="sa ab" style="--ac:#1D5FE0;--acd:#1648B8;--ac2:#7DB4FF;--acs:rgba(29,95,224,.1)">
+      <section class="sa-hero sa-hero-dark">
+        <span class="hx-glow" aria-hidden="true"></span><span class="hx-grid" aria-hidden="true"></span>
+        <div class="sa-wrap">
+          <div data-sa style="max-width:860px">
+            <p class="sa-xs sa-r" data-sa style="display:flex;align-items:center;gap:10px;margin-bottom:26px;color:rgba(255,255,255,.8);font-weight:500"><span class="sa-dot"></span>About Shopinecom</p>
+            <h1 class="sa-h1"><span class="sa-mask"><span>We make marketplace growth profitable,</span></span><span class="sa-mask"><span class="hx-accent">and boring to worry about.</span></span></h1>
+            <p class="sa-p sa-r" data-sa style="max-width:600px;margin-top:24px;font-size:1.12rem">An extension of your team: one accountable group of specialists running ads, listings, creative, operations and account health across every marketplace you sell on.</p>
+            <div class="sa-r" data-sa style="display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:32px">
+              <a href="/contact" onClick="{{ go }}" class="sa-btn hx-btn">Get a free audit <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3 8h9m0 0L8.5 4.5M12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              <a href="/case-studies" onClick="{{ go }}" class="sa-link">See results <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 8h9m0 0L8.5 4.5M12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             </div>
           </div>
-          <!-- proof visual -->
-          <div data-reveal style="position:relative">
-            <div class="se-float-a" style="background:#fff;color:var(--ink);border-radius:20px;padding:22px 22px 76px;box-shadow:0 30px 60px -24px rgba(0,0,0,.55)">
-              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
-                <span style="display:inline-flex;align-items:center;gap:8px;font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:14px">One team, every channel</span>
-                <span style="display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#15724A"><span style="width:7px;height:7px;border-radius:50%;background:#36C281;box-shadow:0 0 0 3px rgba(54,194,129,.18)"></span>LIVE</span>
-              </div>
-              <div style="display:flex;flex-direction:column;gap:9px">
-                <div style="display:flex;align-items:center;gap:11px;background:var(--mist);border-radius:12px;padding:11px 13px"><span style="width:30px;height:30px;border-radius:8px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 50 30" style="width:20px"><path d="M7 19c7 4 23 4.5 31 0" stroke="#FF9900" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M35 15l4.5 1.3-1.3 4.6" stroke="#FF9900" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="24" y="13" font-family="Arial" font-weight="800" font-size="13" fill="#232F3E" text-anchor="middle">a</text></svg></span><span style="flex:1;font-size:13px;font-weight:600">Amazon</span><span style="font-size:12px;color:#15724A;font-weight:700">Scaling</span></div>
-                <div style="display:flex;align-items:center;gap:11px;background:var(--mist);border-radius:12px;padding:11px 13px"><span style="width:30px;height:30px;border-radius:8px;background:#111;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 32 34" style="width:16px"><path d="M21 5c.6 3 2.4 5 5.5 5.4v4.2c-2 0-3.8-.6-5.5-1.7v8.1a8 8 0 1 1-8-8c.5 0 1 .05 1.4.13v4.3A3.7 3.7 0 1 0 17 21V5z" fill="#25F4EE" transform="translate(-1,-1)"/><path d="M21 5c.6 3 2.4 5 5.5 5.4v4.2c-2 0-3.8-.6-5.5-1.7v8.1a8 8 0 1 1-8-8c.5 0 1 .05 1.4.13v4.3A3.7 3.7 0 1 0 17 21V5z" fill="#FE2C55" transform="translate(1,1)"/><path d="M21 5c.6 3 2.4 5 5.5 5.4v4.2c-2 0-3.8-.6-5.5-1.7v8.1a8 8 0 1 1-8-8c.5 0 1 .05 1.4.13v4.3A3.7 3.7 0 1 0 17 21V5z" fill="#fff"/></svg></span><span style="flex:1;font-size:13px;font-weight:600">TikTok Shop</span><span style="font-size:12px;color:#15724A;font-weight:700">Growing</span></div>
-                <div style="display:flex;align-items:center;gap:11px;background:var(--mist);border-radius:12px;padding:11px 13px"><span style="width:30px;height:30px;border-radius:8px;background:#95BF47;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 30 32" style="width:15px"><path d="M19 8l2.6.6L25 30 8 32 5 11l4-1.5z" fill="#fff"/><text x="14.5" y="25" font-family="Arial" font-weight="800" font-size="12" fill="#95BF47" text-anchor="middle">S</text></svg></span><span style="flex:1;font-size:13px;font-weight:600">Shopify</span><span style="font-size:12px;color:#15724A;font-weight:700">Converting</span></div>
-              </div>
+          <div class="sa-terms sa-stag" data-sa style="--n:3">
+            <sc-for list="{{ aboutStats }}" as="st" hint-placeholder-count="3"><div class="sa-term"><div class="sa-num">{{ st.value }}</div><div class="sa-xs">{{ st.label }}</div></div></sc-for>
+          </div>
+        </div>
+      </section>
+
+      <section class="sa-sec sa-tint">
+        <div class="sa-wrap">
+          <div class="sa-center sa-r" data-sa>
+            <div class="sa-kick"><b>01</b><i></i><span>Why we exist</span></div>
+            <h2 class="sa-h2">We turn scattered effort into one growth system.</h2>
+          </div>
+          <div class="ab-ba" data-sa>
+            <div class="ab-col ab-before">
+              <small>Without one team</small>
+              <sc-for list="{{ abBefore }}" as="x" hint-placeholder-count="4"><div class="ab-li" style="--d:{{ x.d }}"><span class="ab-x"><svg width="11" height="11" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="ab-t">{{ x.t }}</span></div></sc-for>
             </div>
-            <div class="se-float-b" style="position:absolute;bottom:-22px;left:-18px;background:var(--ink-2);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px 18px;box-shadow:0 20px 40px -18px rgba(0,0,0,.7)">
-              <div style="font-size:11px;color:var(--lav);font-weight:600;margin-bottom:3px">Verified brand-owner result</div>
-              <div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:1.4rem;color:#fff;letter-spacing:-.02em">ACoS 60% &#8594; ~20%</div>
+            <span class="ab-mid" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 16 16" fill="none"><path d="M3 8h9m0 0L8.5 4.5M12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div class="ab-col ab-after">
+              <small>With Shopinecom</small>
+              <sc-for list="{{ abAfter }}" as="x" hint-placeholder-count="4"><div class="ab-li" style="--d:{{ x.d }}"><span class="ab-v"><svg width="11" height="11" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>{{ x.t }}</span></div></sc-for>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- STAT BAND -->
-      <section style="background:#fff;padding:clamp(48px,6vw,72px) 0;border-bottom:1px solid var(--line)">
-        <div style="max-width:1100px;margin:0 auto;padding:0 clamp(20px,4vw,48px)">
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
-            <sc-for list="{{ aboutStats }}" as="s" hint-placeholder-count="3">
-              <div data-reveal class="se-tilt se-shine" style="background:linear-gradient(160deg,#EEF3FF,#fff);border:1px solid var(--lav-2);border-radius:22px;padding:clamp(24px,3.5vw,32px)">
-                <span style="display:inline-flex;width:42px;height:42px;border-radius:12px;background:linear-gradient(140deg,#6E6AC0,#1648B8);color:#fff;align-items:center;justify-content:center;margin-bottom:16px;box-shadow:0 10px 22px -10px rgba(29,95,224,.8)"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 7-8M14 7h7v7"/></svg></span>
-                <div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:clamp(2.1rem,3.4vw,2.9rem);letter-spacing:-.03em;color:var(--ink);line-height:1">{{ s.value }}</div>
-                <div style="font-size:14.5px;color:var(--ink-soft);margin-top:10px;line-height:1.4">{{ s.label }}</div>
-              </div>
+      <section class="sa-sec sa-blue">
+        <div class="sa-wrap">
+          <div class="sa-center sa-r" data-sa>
+            <div class="sa-kick"><b>02</b><i></i><span>What we believe</span></div>
+            <h2 class="sa-h2">Principles we do not compromise on.</h2>
+          </div>
+          <div class="sa-tiles sa-stag" data-sa>
+            <sc-for list="{{ abValues }}" as="v" hint-placeholder-count="4"><div class="sa-tile"><span class="sa-lic">{{ v.ico }}</span><div class="sa-tile-t">{{ v.title }}</div><p class="sa-tile-d" style="display:block">{{ v.desc }}</p></div></sc-for>
+          </div>
+        </div>
+      </section>
+
+      <section class="sa-sec sa-tint">
+        <div class="sa-wrap">
+          <div class="sa-center sa-r" data-sa>
+            <div class="sa-kick"><b>03</b><i></i><span>Your embedded team</span></div>
+            <h2 class="sa-h2">Specialists who collaborate. One lead you talk to.</h2>
+            <p class="sa-p" style="margin-top:16px">Software does the monitoring and the math. People make the judgment calls.</p>
+          </div>
+          <div class="sa-orbit" data-sa>
+            <svg class="sa-lines" viewBox="0 0 1000 780" aria-hidden="true">
+              <sc-for list="{{ abOrbit }}" as="o"><line x1="500" y1="390" x2="{{ o.x }}" y2="{{ o.y }}"/><line class="flow" x1="500" y1="390" x2="{{ o.x }}" y2="{{ o.y }}"/></sc-for>
+            </svg>
+            <div class="sa-hubc"><div class="sa-xs" style="color:rgba(255,255,255,.8)">Your</div><div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:1.15rem;line-height:1.1;margin-top:2px">Account lead</div></div>
+            <sc-for list="{{ abOrbit }}" as="o">
+              <div class="sa-on" style="left:{{ o.left }};top:{{ o.top }};transition-delay:{{ o.delay }}"><span class="sa-lic">{{ o.ico }}</span><b>{{ o.t }}</b><small>{{ o.s }}</small></div>
             </sc-for>
           </div>
-        </div>
-      </section>
-
-      <!-- CHAOS -> SYSTEM -->
-      <section style="background:#fff;padding:clamp(60px,8vw,104px) 0">
-        <div style="max-width:1100px;margin:0 auto;padding:0 clamp(20px,4vw,48px)">
-          <div data-reveal style="max-width:640px;margin-bottom:40px">
-            <div style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--purple);font-weight:600;margin-bottom:16px">Why we exist</div>
-            <h2 style="font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:clamp(1.8rem,3.6vw,2.8rem);line-height:1.08;letter-spacing:-.02em;margin:0">We turn scattered effort into one growth system.</h2>
-          </div>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;align-items:stretch">
-            <div data-reveal style="background:var(--mist);border:1px solid var(--line);border-radius:20px;padding:clamp(24px,3vw,32px)">
-              <div style="display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#B23A66;background:#FCEDF2;padding:5px 11px;border-radius:100px;margin-bottom:18px">Before</div>
-              <div style="display:flex;flex-direction:column;gap:12px">
-                <div style="display:flex;gap:11px;align-items:flex-start;font-size:14.5px;color:var(--ink-soft)"><span style="flex-shrink:0;color:#B23A66;margin-top:2px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>An ads freelancer who never speaks to the listings person</div>
-                <div style="display:flex;gap:11px;align-items:flex-start;font-size:14.5px;color:var(--ink-soft)"><span style="flex-shrink:0;color:#B23A66;margin-top:2px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>Reporting that measures spend, not profit</div>
-                <div style="display:flex;gap:11px;align-items:flex-start;font-size:14.5px;color:var(--ink-soft)"><span style="flex-shrink:0;color:#B23A66;margin-top:2px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>Account-health scares no one saw coming</div>
-                <div style="display:flex;gap:11px;align-items:flex-start;font-size:14.5px;color:var(--ink-soft)"><span style="flex-shrink:0;color:#B23A66;margin-top:2px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>Each marketplace run in isolation</div>
-              </div>
-            </div>
-            <div data-reveal data-glow style="background:var(--ink);color:#fff;border:1px solid var(--ink);border-radius:20px;padding:clamp(24px,3vw,32px);position:relative;overflow:hidden">
-              <div style="position:absolute;top:-50px;right:-30px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(29,95,224,.5),transparent 70%);pointer-events:none"></div>
-              <div style="position:relative;display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#7CF0B6;background:rgba(124,240,182,.14);padding:5px 11px;border-radius:100px;margin-bottom:18px">With Shopinecom</div>
-              <div style="position:relative;display:flex;flex-direction:column;gap:12px">
-                <div style="display:flex;gap:11px;align-items:flex-start;font-size:14.5px;color:#E6EEFF"><span style="flex-shrink:0;color:#7CF0B6;margin-top:1px"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>One team owning ads, listings, creative, ops and health</div>
-                <div style="display:flex;gap:11px;align-items:flex-start;font-size:14.5px;color:#E6EEFF"><span style="flex-shrink:0;color:#7CF0B6;margin-top:1px"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Reporting tied to profit, reviewed with you</div>
-                <div style="display:flex;gap:11px;align-items:flex-start;font-size:14.5px;color:#E6EEFF"><span style="flex-shrink:0;color:#7CF0B6;margin-top:1px"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Account health watched daily, before it bites</div>
-                <div style="display:flex;gap:11px;align-items:flex-start;font-size:14.5px;color:#E6EEFF"><span style="flex-shrink:0;color:#7CF0B6;margin-top:1px"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Every marketplace run as one coordinated portfolio</div>
-              </div>
-            </div>
+          <div class="sa-orbit-m sa-stag" data-sa>
+            <div class="hub"><span class="sa-lic">{{ abHubIco }}</span><div><b style="font-family:'Cabinet Grotesk',sans-serif;font-size:1.05rem">Your account lead</b><div style="font-size:13px;opacity:.85;margin-top:2px">One point of contact</div></div></div>
+            <sc-for list="{{ abOrbit }}" as="o"><div><span class="sa-lic" style="width:42px;height:42px;border-radius:12px">{{ o.ico }}</span><b style="font-family:'Cabinet Grotesk',sans-serif;font-size:.98rem">{{ o.t }}</b><small class="sa-xs" style="margin-top:-6px">{{ o.s }}</small></div></sc-for>
           </div>
         </div>
       </section>
 
-      <!-- PRINCIPLES -->
-      <section style="background:var(--ink);color:#fff;padding:clamp(60px,8vw,104px) 0">
-        <div style="max-width:1100px;margin:0 auto;padding:0 clamp(20px,4vw,48px)">
-          <div data-reveal style="max-width:600px;margin-bottom:44px">
-            <div style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--lav);font-weight:600;margin-bottom:16px">What we believe</div>
-            <h2 style="font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:clamp(1.8rem,3.4vw,2.7rem);line-height:1.1;letter-spacing:-.02em;margin:0">Principles we don't compromise on.</h2>
-          </div>
-          <div style="display:flex;flex-wrap:wrap;gap:18px">
-            <sc-for list="{{ values }}" as="v" hint-placeholder-count="4">
-              <div data-reveal class="se-tilt se-shine" style="flex:1 1 min(230px,100%);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:28px">
-                <span style="display:inline-flex;width:44px;height:44px;border-radius:12px;background:{{ v.grad }};color:#fff;align-items:center;justify-content:center;margin-bottom:16px;box-shadow:0 12px 24px -12px rgba(0,0,0,.6)"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="{{ v.icon }}"></path></svg></span>
-                <h3 style="font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:1.2rem;margin:0 0 10px">{{ v.title }}</h3>
-                <p style="font-size:14.5px;line-height:1.6;color:#A3B4D1;margin:0">{{ v.desc }}</p>
-              </div>
-            </sc-for>
-          </div>
-        </div>
-      </section>
-
-      <!-- EMBEDDED TEAM -->
-      <section style="background:#fff;padding:clamp(60px,8vw,104px) 0">
-        <div style="max-width:1100px;margin:0 auto;padding:0 clamp(20px,4vw,48px)">
-          <div data-reveal style="max-width:640px;margin-bottom:40px">
-            <div style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--purple);font-weight:600;margin-bottom:16px">Your embedded team</div>
-            <h2 style="font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:clamp(1.8rem,3.6vw,2.8rem);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px">Specialists who collaborate, not freelancers you chase.</h2>
-            <p style="font-size:1.05rem;line-height:1.6;color:var(--ink-soft);margin:0">Software does the monitoring and the math. People make the judgment calls. You get a dedicated point of contact and one team accountable for the whole account.</p>
-          </div>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px">
-            <sc-for list="{{ aboutTeam }}" as="t" hint-placeholder-count="6">
-              <div data-reveal class="se-tilt" style="background:var(--mist);border:1px solid var(--line);border-radius:18px;padding:24px">
-                <span style="display:inline-flex;width:46px;height:46px;border-radius:13px;background:{{ t.grad }};color:#fff;align-items:center;justify-content:center;margin-bottom:16px;box-shadow:0 12px 24px -12px rgba(0,0,0,.35)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ t.icon }}"></path></svg></span>
-                <h3 style="font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:1.1rem;margin:0 0 5px;color:var(--ink)">{{ t.name }}</h3>
-                <p style="font-size:13.5px;line-height:1.55;color:var(--muted);margin:0">{{ t.focus }}</p>
-              </div>
-            </sc-for>
-          </div>
-        </div>
-      </section>
-
-      <!-- CTA -->
-      <section style="background:linear-gradient(150deg,#1D5FE0 0%,#1648B8 50%,#0A1B3D 100%);color:#fff;padding:clamp(72px,11vw,140px) 0;position:relative;overflow:hidden;text-align:center">
-        <div style="position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:600px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(125,180,255,.35),transparent 65%);pointer-events:none"></div>
-        <div data-reveal style="position:relative;max-width:680px;margin:0 auto;padding:0 clamp(20px,4vw,48px)">
-          <h2 style="font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:clamp(2rem,4.4vw,3.3rem);line-height:1.02;letter-spacing:-.03em;margin:0 0 18px">Let's see if we're a fit.</h2>
-          <p style="font-size:1.15rem;line-height:1.6;color:#BFD0EA;margin:0 0 30px">We only take on brands we're confident we can grow. The free audit tells us both, no obligation either way.</p>
-          <a href="/contact" onClick="{{ go }}" class="se-shine se-press" style="display:inline-flex;align-items:center;gap:9px;background:#fff;color:var(--ink);font-weight:800;font-size:17px;text-decoration:none;padding:18px 34px;border-radius:16px;box-shadow:0 20px 50px -20px rgba(0,0,0,.5)">Get a Free Audit <svg width="17" height="17" viewBox="0 0 16 16" fill="none"><path d="M3 8h9m0 0L8.5 4.5M12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <section class="sa-sec sa-blue">
+        <div class="sa-wrap" style="text-align:center">
+          <h2 class="sa-h1 sa-r" data-sa style="font-size:clamp(2.3rem,5vw,4.2rem);max-width:860px;margin:0 auto">Let us see if we are a fit.</h2>
+          <p class="sa-p sa-r" data-sa style="max-width:560px;margin:20px auto 0">We only take on brands we are confident we can grow. The free audit tells us both, with no obligation either way.</p>
+          <div class="sa-r" data-sa style="display:flex;justify-content:center;margin-top:34px"><a href="/contact" onClick="{{ go }}" class="sa-btn sa-btn-white">Get a free audit <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3 8h9m0 0L8.5 4.5M12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
         </div>
       </section>
     </div>
     </sc-if>
 
-    <!-- ================= CASE STUDIES ================= -->
     <sc-if value="{{ isCases }}">
     <div>
-      <section style="background:var(--ink);color:#fff;padding:clamp(64px,9vw,104px) 0 clamp(48px,6vw,72px);position:relative;overflow:hidden">
+      <section class="pg-hero" style="background:var(--ink);color:#fff;padding:clamp(64px,9vw,104px) 0 clamp(48px,6vw,72px);position:relative;overflow:hidden">
+        <span class="hx-glow" aria-hidden="true"></span><span class="hx-grid" aria-hidden="true"></span>
         <div style="position:absolute;bottom:-160px;left:-120px;width:440px;height:440px;border-radius:60% 40% 50% 50%/40% 60% 50% 60%;background:radial-gradient(circle,#0F2552,transparent 70%);opacity:.7"></div>
         <div style="position:relative;max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,48px)">
           <div data-reveal style="max-width:720px">
@@ -2294,66 +2287,43 @@
 
     <!-- ================= CASE DETAIL ================= -->
     <sc-if value="{{ isCase }}">
-    <div>
-      <section style="background:var(--ink);color:#fff;padding:clamp(60px,8vw,96px) 0 clamp(48px,6vw,72px);position:relative;overflow:hidden">
-        <div style="position:absolute;top:-120px;right:-120px;width:440px;height:440px;border-radius:46% 54% 60% 40%/52% 44% 56% 48%;background:radial-gradient(circle,#0F2552,transparent 70%);opacity:.7"></div>
-        <div style="position:relative;max-width:920px;margin:0 auto;padding:0 clamp(20px,4vw,48px)">
-          <a href="/case-studies" onClick="{{ go }}" data-reveal style="display:inline-flex;align-items:center;gap:7px;color:var(--lav);text-decoration:none;font-size:14px;font-weight:500;min-height:44px;padding:4px 2px;margin-bottom:14px">
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M13 8H4m0 0l3.5 3.5M4 8l3.5-3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>All case studies</a>
-          <div data-reveal style="display:flex;gap:8px;margin-bottom:20px">
-            <span style="background:rgba(29,95,224,.4);color:#D9D7EC;font-size:11px;font-weight:700;letter-spacing:.05em;padding:5px 11px;border-radius:6px">{{ activeCase.market }}</span>
-            <span style="background:rgba(255,255,255,.08);color:#C2C0D4;font-size:11px;font-weight:600;padding:5px 11px;border-radius:6px">{{ activeCase.cat }}</span>
-          </div>
-          <h1 data-reveal style="font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:clamp(2rem,4.2vw,3.4rem);line-height:1.06;letter-spacing:-.025em;margin:0 0 28px">{{ activeCase.title }}</h1>
-          <div data-reveal style="display:inline-flex;align-items:center;gap:14px;background:linear-gradient(135deg,rgba(29,95,224,.35),rgba(255,255,255,.04));border:1px solid rgba(125,180,255,.4);border-radius:18px;padding:20px 28px;box-shadow:0 24px 50px -34px rgba(29,95,224,.9)">
-            <span style="flex-shrink:0;width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,#6E6AC0,#1648B8);color:#fff;display:flex;align-items:center;justify-content:center"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 7-8M14 7h7v7"/></svg></span>
-            <span style="font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:clamp(2.2rem,5vw,2.9rem);letter-spacing:-.03em;color:#fff;line-height:1">{{ activeCase.metric }}</span>
-            <span style="font-size:14px;color:#B6B3D0;max-width:160px">{{ activeCase.metricLabel }}</span>
-          </div>
-        </div>
-      </section>
-      <section style="background:#fff;padding:clamp(56px,7vw,88px) 0">
-        <div style="max-width:780px;margin:0 auto;padding:0 clamp(20px,4vw,48px);display:flex;flex-direction:column;gap:40px">
-          <div data-reveal style="display:flex;gap:16px;align-items:flex-start">
-            <span style="flex-shrink:0;width:38px;height:38px;border-radius:11px;background:#FCEDF2;color:#B23A66;display:flex;align-items:center;justify-content:center;font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:15px">1</span>
-            <div><div style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#B23A66;font-weight:700;margin-bottom:8px">The challenge</div><p style="font-size:1.12rem;line-height:1.65;color:var(--ink);margin:0">{{ activeCase.challenge }}</p></div>
-          </div>
-          <div data-reveal style="display:flex;gap:16px;align-items:flex-start">
-            <span style="flex-shrink:0;width:38px;height:38px;border-radius:11px;background:#E5EEF9;color:#2A6FDB;display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>
-            <div><div style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#2A6FDB;font-weight:700;margin-bottom:8px">Audit findings</div><p style="font-size:1.12rem;line-height:1.65;color:var(--ink);margin:0">{{ activeCase.audit }}</p></div>
-          </div>
-          <div data-reveal style="display:flex;gap:16px;align-items:flex-start">
-            <span style="flex-shrink:0;width:38px;height:38px;border-radius:11px;background:var(--lav-2);color:var(--purple);display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l3-4 3 3 5-7"/></svg></span>
-            <div><div style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--purple);font-weight:700;margin-bottom:8px">Strategy</div><p style="font-size:1.12rem;line-height:1.65;color:var(--ink);margin:0">{{ activeCase.strategy }}</p></div>
-          </div>
-          <div data-reveal>
-            <div style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--purple);font-weight:600;margin-bottom:16px">Execution</div>
-            <div style="display:flex;flex-direction:column;gap:10px">
-              <sc-for list="{{ activeCase.execution }}" as="e" hint-placeholder-count="4">
-                <div style="display:flex;gap:13px;align-items:flex-start">
-                  <span style="flex-shrink:0;width:24px;height:24px;border-radius:8px;background:var(--lav-2);color:var(--purple);display:flex;align-items:center;justify-content:center;margin-top:2px">
-                    <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                  <p style="font-size:1.05rem;line-height:1.5;margin:0">{{ e }}</p>
-                </div>
-              </sc-for>
+    <div class="sa cs" style="--ac:#1D5FE0;--acd:#1648B8;--ac2:#7DB4FF;--acs:rgba(29,95,224,.1)">
+      <section class="sa-hero sa-hero-dark" style="padding-bottom:clamp(56px,7vw,96px)">
+        <span class="hx-glow" aria-hidden="true"></span><span class="hx-grid" aria-hidden="true"></span>
+        <div class="sa-wrap">
+          <div class="sa-hero-g">
+            <div data-sa>
+              <a href="/case-studies" onClick="{{ go }}" class="sv-back sa-r" data-sa><svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M13 8H4m0 0l3.5-3.5M4 8l3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>All case studies<span class="sv-sep"></span>{{ activeCase.market }} · {{ activeCase.cat }}</a>
+              <h1 class="sa-h1" style="font-size:clamp(2.2rem,4.6vw,3.8rem)"><span class="sa-mask"><span>{{ activeCase.title }}</span></span></h1>
+            </div>
+            <div class="cs-metric sa-r" data-sa>
+              <small>The result</small>
+              <b class="sa-num">{{ activeCase.metric }}</b>
+              <span>{{ activeCase.metricLabel }}</span>
+              <svg class="sv-line" viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"><path class="sv-area" d="M0 62 L37 58 L75 55 L112 46 L150 44 L187 32 L225 26 L262 18 L300 8 L300 70 L0 70 Z"/><path class="sv-path" d="M0 62 L37 58 L75 55 L112 46 L150 44 L187 32 L225 26 L262 18 L300 8"/></svg>
             </div>
           </div>
-          <div data-reveal style="background:var(--mist);border-radius:20px;padding:32px">
-            <div style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--purple);font-weight:600;margin-bottom:12px">The result</div>
-            <p style="font-size:1.15rem;line-height:1.6;color:var(--ink);font-weight:500;margin:0 0 22px">{{ activeCase.result }}</p>
-            <blockquote style="margin:0;border-left:3px solid var(--purple);padding-left:18px">
-              <p style="font-size:1.05rem;line-height:1.55;font-style:italic;color:var(--ink-soft);margin:0 0 8px">"{{ activeCase.quote }}"</p>
-              <cite style="font-size:13px;color:var(--muted);font-style:normal;font-weight:600">{{ activeCase.quoteName }}</cite>
-            </blockquote>
+        </div>
+      </section>
+      <section class="sa-sec">
+        <div class="sa-wrap" style="max-width:920px">
+          <div class="cs-tl" data-progress>
+            <span class="sa-tl-rail"></span><span class="sa-tl-fill"></span>
+            <div class="sa-st cs-st"><span class="sa-st-n" style="background:#FBE1E4;color:#C2283C;box-shadow:none">1</span><div class="sa-st-b"><div class="cs-k" style="color:#C2283C">The challenge</div><p class="cs-p">{{ activeCase.challenge }}</p></div></div>
+            <div class="sa-st cs-st"><span class="sa-st-n">2</span><div class="sa-st-b"><div class="cs-k">Audit findings</div><p class="cs-p">{{ activeCase.audit }}</p></div></div>
+            <div class="sa-st cs-st"><span class="sa-st-n">3</span><div class="sa-st-b"><div class="cs-k">Strategy</div><p class="cs-p">{{ activeCase.strategy }}</p></div></div>
+            <div class="sa-st cs-st"><span class="sa-st-n">4</span><div class="sa-st-b"><div class="cs-k">Execution</div><div class="cs-ex"><sc-for list="{{ activeCase.execution }}" as="e" hint-placeholder-count="4"><div class="sa-li cs-li"><span class="sv-tick"><svg width="11" height="11" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>{{ e }}</span></div></sc-for></div></div></div>
+            <div class="sa-st cs-st"><span class="sa-st-n" style="background:#E3F7EC;color:#0F7B4D;box-shadow:none">5</span><div class="sa-st-b"><div class="cs-k" style="color:#0F7B4D">The result</div>
+              <div class="cs-res"><p>{{ activeCase.result }}</p><blockquote>“{{ activeCase.quote }}”<cite>{{ activeCase.quoteName }}</cite></blockquote></div>
+            </div></div>
           </div>
         </div>
       </section>
-      <section style="background:var(--ink);color:#fff;padding:clamp(56px,7vw,88px) 0;text-align:center">
-        <div data-reveal style="max-width:640px;margin:0 auto;padding:0 clamp(20px,4vw,48px)">
-          <h2 style="font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:clamp(1.8rem,3.6vw,2.7rem);line-height:1.08;letter-spacing:-.02em;margin:0 0 18px">Want results like this?</h2>
-          <p style="font-size:1.1rem;line-height:1.6;color:#C2C0D4;margin:0 0 28px">Start with a free audit. We'll show you, live, where your growth is capped.</p>
-          <a href="/contact" onClick="{{ go }}" style="display:inline-flex;align-items:center;gap:9px;background:var(--purple);color:#fff;font-weight:600;font-size:16px;text-decoration:none;padding:15px 28px;border-radius:13px" style-hover="transform:translateY(-2px)">Get a Free Audit
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h9m0 0L8.5 4.5M12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <section class="sa-sec sa-blue">
+        <div class="sa-wrap" style="text-align:center">
+          <h2 class="sa-h1 sa-r" data-sa style="font-size:clamp(2.2rem,4.6vw,3.8rem);max-width:820px;margin:0 auto">Want results like this?</h2>
+          <p class="sa-p sa-r" data-sa style="max-width:540px;margin:20px auto 0">Start with a free audit. We will show you, live, where your growth is capped.</p>
+          <div class="sa-r" data-sa style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:34px"><a href="/contact" onClick="{{ go }}" class="sa-btn sa-btn-white">Get a free audit <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3 8h9m0 0L8.5 4.5M12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="/case-studies" onClick="{{ go }}" class="sa-btn sa-btn-line">More case studies</a></div>
         </div>
       </section>
     </div>
@@ -2362,7 +2332,7 @@
     <!-- ================= RESOURCES ================= -->
     <sc-if value="{{ isResources }}">
     <div>
-      <section style="background:#fff;padding:clamp(64px,9vw,104px) 0 clamp(40px,5vw,56px)">
+      <section style="background:linear-gradient(180deg,#E8F1FF 0%,#F6F9FF 60%,#fff 100%);padding:clamp(64px,9vw,104px) 0 clamp(40px,5vw,56px)">
         <div style="max-width:1100px;margin:0 auto;padding:0 clamp(20px,4vw,48px)">
           <div data-reveal style="max-width:720px">
             <div style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--purple);font-weight:600;margin-bottom:20px">Resources</div>
@@ -2405,7 +2375,8 @@
     <!-- ================= CONTACT ================= -->
     <sc-if value="{{ isContact }}">
     <div>
-      <section style="background:var(--ink);color:#fff;padding:clamp(60px,8vw,96px) 0 clamp(56px,7vw,80px);position:relative;overflow:hidden">
+      <section class="pg-hero" style="background:var(--ink);color:#fff;padding:clamp(60px,8vw,96px) 0 clamp(56px,7vw,80px);position:relative;overflow:hidden">
+        <span class="hx-glow" aria-hidden="true"></span><span class="hx-grid" aria-hidden="true"></span>
         <div style="position:absolute;top:-120px;right:-100px;width:460px;height:460px;border-radius:48% 52% 56% 44%/54% 46% 54% 46%;background:radial-gradient(circle at 40% 40%,#1D5FE0,transparent 72%);opacity:.4"></div>
         <div style="position:relative;max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,48px);display:grid;grid-template-columns:{{ detailCols }};gap:clamp(36px,5vw,64px);align-items:start">
           <div data-reveal style="position:sticky;top:100px">
@@ -2533,7 +2504,7 @@
     <!-- ================= PRIVACY / LEGAL ================= -->
     <sc-if value="{{ isPrivacy }}">
     <div>
-      <section style="background:#fff;padding:clamp(64px,9vw,104px) 0 clamp(56px,7vw,88px)">
+      <section style="background:linear-gradient(180deg,#E8F1FF 0%,#F6F9FF 60%,#fff 100%);padding:clamp(64px,9vw,104px) 0 clamp(56px,7vw,88px)">
         <div style="max-width:780px;margin:0 auto;padding:0 clamp(20px,4vw,48px)">
           <div data-reveal>
             <div style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--purple);font-weight:600;margin-bottom:20px">Legal</div>
@@ -4218,6 +4189,12 @@ class Component extends DCLogic {
         const MENU = { 'walmart-seller-management':['Product hunting and sourcing','Walmart Fulfillment Services','Listing and pricing','Profit sheet for every payout','50/50 profit share, only on profit'], 'ebay-store-management':['Start with $3,000, no LLC needed','Product hunting and sourcing','US warehouse, no storage fees','Monthly profit sheet','50/50 profit share, only on profit'] };
         const LINE = { 'walmart-seller-management':'We build and run a wholesale Walmart store for your LLC. You fund the inventory, we split the profit.', 'ebay-store-management':'We build and run a wholesale eBay store in your name. You fund the inventory, we split the profit.' };
         return this.servicesData().map((v, i) => ({ slug: v.slug, name: v.name, full: v.full, tag: TAG[v.slug] || v.model, tagline: LINE[v.slug] || v.tagline, menu: MENU[v.slug] || v.menu, cls: i === 0 ? 'wide feat' : (i === 1 ? 'wide' : ''), logoEl: LK[v.slug] ? React.createElement('img', { src: L[LK[v.slug]], alt: '' }) : saIc('globe', 26) })); })(),
+      abBefore: ['An ads freelancer who never speaks to the listings person','Reporting that measures spend, not profit','Account-health scares no one saw coming','Each marketplace run in isolation'].map((t, i) => ({ t, d: (0.15 + i * 0.25).toFixed(2) + 's' })),
+      abAfter: ['One team owning ads, listings, creative, ops and health','Reporting tied to profit, reviewed with you','Account health watched daily, before it bites','Every marketplace run as one coordinated portfolio'].map((t, i) => ({ t, d: (1.9 + i * 0.22).toFixed(2) + 's' })),
+      abValues: [['money','Profit over vanity','We optimize for margin and lifetime value, not screenshots of ROAS that do not pay the bills.'],['shield','Ownership, always','Your account, your brand, your data. We operate inside it as your team.'],['scale','Earn our keep','A small retainer plus a share of the growth we add.'],['team','Long-term partners','We turn brands away when we cannot win for them. The ones we take on, we keep.']].map(v => ({ ico: saIc(v[0], 24), title: v[1], desc: v[2] })),
+      abHubIco: saIc('user', 22),
+      abOrbit: (() => { const R = [['user','Strategist','Owns your growth plan'],['scale','PPC specialist','Ads run against margin'],['search','Listing and SEO','Wins the click and rank'],['listing','Creative designer','A+, storefronts, video'],['shield','Account health','Protects the Buy Box'],['report','Reporting analyst','Numbers into decisions']];
+        return R.map((o, i) => { const ang = (-90 + i * 360 / R.length) * Math.PI / 180; const x = 50 + Math.cos(ang) * 38, y = 39 + Math.sin(ang) * 31; return { ico: saIc(o[0], 22), t: o[1], s: o[2], x: (500 + Math.cos(ang) * 380 * 0.74).toFixed(1), y: (390 + Math.sin(ang) * 310 * 0.74).toFixed(1), left: x.toFixed(2) + '%', top: (y / 78 * 100).toFixed(2) + '%', delay: (0.2 + i * 0.12).toFixed(2) + 's' }; }); })(),
       homeSvc: (() => {
         const L = this.marketplaceLogos();
         const img = (src) => React.createElement('img', { src, alt: '' });
