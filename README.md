@@ -160,7 +160,9 @@ Data in `autoData()`; content comes from the ShopIn Ecom eBay and Walmart Partne
 
 **Motion:** headings rise out of a mask, content fades up 18px, lists stagger, numbers count up, statement bars and the 50/50 split bar fill once in view, and the 12-step timeline fills as the visitor scrolls (`[data-progress]`, `saProgress()`). Reveal is driven by `[data-sa]` + `initSa()` adding `.is-in`. Everything is disabled under `prefers-reduced-motion`.
 
-Sections: hero (headline, real profit sheet document, key-terms strip) · 01 the model · 02 why partner · 03 how it works (timeline) · 04 how the money works (statement table + split) · 05 at a glance (definition table, needs, pay / never pay, cross-sell) · 06 team · 07 ERP and client portal (interactive product mock labelled "Illustrative sample data") · 08 seller dashboards · 09 FAQ · closing CTA with next steps and disclaimer.
+Sections, kept visual and low on text: hero (headline, real profit sheet card, key-terms strip) · 01 model as an animated flow diagram (You, Our team, 50/50) with company count-ups · 02 eight icon tiles · 03 interactive 12-step stepper (auto-plays every 3.2s while visible until tapped; `stepIdx` state) · 04 animated profit waterfall plus the 50/50 split panel · 05 big-number tiles and pay / never-pay chips · 06 animated org chart around the account manager (grid on mobile) · 07 client portal product mock (auto-cycles tabs), ERP chips, monthly rhythm · 08 seller dashboards (swipe on mobile) · 09 FAQ · closing CTA with disclaimer.
+
+Deployment: Hostinger auto-deploys `main` of this repository to shopinecom.com (`public_html`). The `growth` and `dev` subdomain folders live inside `public_html` and are not in this repo; do not switch to a deploy method that wipes the folder.
 
 Figures: Walmart $3,000 initial, $10,000 capital available, LLC 6+ months, 18 to 25% typical margin (9 to 12.5% take-home). eBay $3,000 initial, personal account OK, 15 to 20% margin (7.5 to 10% take-home). Never state ROI ranges or "profit from day one".
 
