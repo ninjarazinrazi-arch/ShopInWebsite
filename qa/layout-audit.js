@@ -74,7 +74,8 @@ function audit() {
         }
         rs.forEach(r => {
           if (r.items.length < 2) return;
-          const boxed = r.items.filter(i => boxy(i.el) && i.r.height >= 56 && i.r.width >= 120);
+          const spans = (el) => { const cs = getComputedStyle(el); return /span\s*[2-9]/.test(cs.gridRowEnd + ' ' + cs.gridRowStart); };
+          const boxed = r.items.filter(i => boxy(i.el) && i.r.height >= 56 && i.r.width >= 120 && !spans(i.el));
           if (boxed.length < 2) return;
           const hs = boxed.map(i => Math.round(i.r.height));
           if (Math.max(...hs) - Math.min(...hs) > 4) out.push({ type: 'uneven-height', where: label(el), detail: 'heights ' + hs.join('/') });
