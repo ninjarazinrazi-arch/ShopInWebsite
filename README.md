@@ -154,16 +154,13 @@ Per-service content lives in `details()` and `servicesData()`. Structure:
 - **Process, outcomes (`outcomes[]`), FAQ (`faqs[]`), related case studies (3), and a final CTA.**
 
 ### Service detail — automation (Walmart / eBay)
-Data in `autoData()`; content comes from the ShopIn Ecom eBay and Walmart Partner Onboarding Guides (wholesale partnership: client funds inventory, our team runs the store, 50/50 profit share only once the store is in profit). Styles use the `sa-` class prefix; accent colours are passed in as CSS variables (`--ac`, `--acd`, `--ac2`, `--acs`). Sections, in order:
-1. **Hero**: headline, onboarding-call CTA, an animated "approved profit sheet" card (real top-store numbers, labelled as not typical) and key figure tiles.
-2. **Why partner**: "We only earn when you earn" feature card with count-up company stats, plus 8 benefit cards (swipe carousel on mobile).
-3. **How it works**: You / Our team / Together ribbon and the 12-step journey in two phases with a timeline that draws on scroll.
-4. **How the money works**: the real top-store profit sheet as an animated ledger (bars scaled to sales), net profit count-up and an animated 50/50 split ring. Keep the "best store, not typical" disclaimer.
-5. **At a glance**: essentials, what you need, what you pay for, what you never pay, and an eBay/Walmart cross-sell.
-6. **Team**: account manager hub plus department cards (carousel on mobile).
-7. **ERP and client portal**: interactive portal mock (tabs auto-cycle every 5s until tapped), ERP feature cards, invoicing and monthly rhythm.
-8. **Seller dashboards**: real proof screenshots and videos.
-9. **FAQ** and 10. **Final CTA** with next steps, phone, and the full margin disclaimer.
+Data in `autoData()`; content comes from the ShopIn Ecom eBay and Walmart Partner Onboarding Guides (wholesale partnership: client funds inventory, our team runs the store, 50/50 profit share only once the store is in profit). Styles use the `sa-` prefix, scoped under `.sa`; marketplace accent colours are CSS variables (`--ac`, `--acd`, `--ac2`).
+
+**Design direction: editorial and financial, not decorative.** White and warm-grey sections, one dark section (the profit statement), hairline dividers instead of cards, numbered lists instead of icon tiles, a sticky heading column on the left with content on the right, tabular figures. Do not reintroduce glow blobs, gradient text, icon-in-gradient-square cards, pill badges or grid backgrounds on these pages.
+
+**Motion:** headings rise out of a mask, content fades up 18px, lists stagger, numbers count up, statement bars and the 50/50 split bar fill once in view, and the 12-step timeline fills as the visitor scrolls (`[data-progress]`, `saProgress()`). Reveal is driven by `[data-sa]` + `initSa()` adding `.is-in`. Everything is disabled under `prefers-reduced-motion`.
+
+Sections: hero (headline, real profit sheet document, key-terms strip) · 01 the model · 02 why partner · 03 how it works (timeline) · 04 how the money works (statement table + split) · 05 at a glance (definition table, needs, pay / never pay, cross-sell) · 06 team · 07 ERP and client portal (interactive product mock labelled "Illustrative sample data") · 08 seller dashboards · 09 FAQ · closing CTA with next steps and disclaimer.
 
 Figures: Walmart $3,000 initial, $10,000 capital available, LLC 6+ months, 18 to 25% typical margin (9 to 12.5% take-home). eBay $3,000 initial, personal account OK, 15 to 20% margin (7.5 to 10% take-home). Never state ROI ranges or "profit from day one".
 

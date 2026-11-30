@@ -215,192 +215,212 @@
   @media (max-width:900px){.se-subnav-link{padding:14px 13px!important}.se-flink{padding:12px 0;display:inline-block}.se-alink{display:inline-block;padding:11px 0;margin:-7px 0}}
   @media (max-width:900px){.se-tap-row>button{min-height:44px}.se-chip{min-height:44px}}
   /* ===== Automation (eBay / Walmart) pages, sa- prefix ===== */
-  @keyframes saOrb{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(40px,-30px) scale(1.08)}66%{transform:translate(-30px,25px) scale(.95)}}
-  @keyframes saRow{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
-  @keyframes saGlow{0%,100%{opacity:.55}50%{opacity:1}}
-  @keyframes saPulseRing{0%{box-shadow:0 0 0 0 var(--ac)}70%{box-shadow:0 0 0 12px rgba(0,0,0,0)}100%{box-shadow:0 0 0 0 rgba(0,0,0,0)}}
-  @keyframes saFlow{to{background-position:200% 0}}
-  @keyframes saBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-  @keyframes saTabIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
-  @keyframes saSpin{to{transform:rotate(360deg)}}
-  .sa-wrap{position:relative;max-width:1160px;margin:0 auto;padding:0 clamp(20px,5vw,60px)}
-  .sa-sec{padding:clamp(64px,9vw,112px) 0;position:relative;overflow:hidden}
-  .sa-eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--acd);margin-bottom:14px}
-  .sa-dark .sa-eyebrow{color:var(--ac2)}
-  .sa-h2{font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:clamp(1.9rem,3.8vw,3rem);line-height:1.04;letter-spacing:-.03em;margin:0 0 14px;color:var(--ink)}
-  .sa-dark .sa-h2{color:#fff}
-  .sa-lead{font-size:clamp(1rem,1.3vw,1.12rem);line-height:1.65;color:var(--ink-soft);margin:0;max-width:640px}
-  .sa-dark .sa-lead{color:#C2C0DE}
-  .sa-dark{background:var(--ink);color:#fff}
-  .sa-num{font-family:'Cabinet Grotesk',sans-serif;font-weight:800;letter-spacing:-.035em;line-height:1;white-space:nowrap}
-  .sa-orb{position:absolute;border-radius:50%;filter:blur(10px);pointer-events:none;animation:saOrb 18s ease-in-out infinite}
-  .sa-grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse 75% 65% at 50% 35%,#000,transparent);-webkit-mask-image:radial-gradient(ellipse 75% 65% at 50% 35%,#000,transparent);pointer-events:none}
-  .sa-gradline{height:3px;background:linear-gradient(90deg,var(--ac),var(--ac2),#8B88C9,var(--ac));background-size:200% 100%;animation:saFlow 4s linear infinite}
-  .sa-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap;font-weight:700;font-size:16px;text-decoration:none;padding:15px 26px;border-radius:13px;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
-  .sa-btn:hover{transform:translateY(-2px)}
-  .sa-btn:active{transform:scale(.97)}
-  .sa-btn-pri{background:var(--ac);color:#fff;box-shadow:0 16px 34px -14px var(--ac)}
-  .sa-btn-pri:hover{box-shadow:0 22px 40px -14px var(--ac)}
-  .sa-btn-ghost{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#fff}
-  .sa-btn-ghost:hover{background:rgba(255,255,255,.14)}
-  .sa-btn-white{background:#fff;color:var(--ink)}
+  .sa{--fg:#16112A;--fg2:#4A4760;--fg3:#7A778C;--rule:#E4E2EA;--bg2:#F6F6F3;font-variant-numeric:tabular-nums;color:var(--fg)}
+  .sa *{box-sizing:border-box}
+  .sa-wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+  .sa-sec{padding:clamp(72px,10vw,136px) 0}
+  .sa-alt{background:var(--bg2)}
+  .sa-ink{background:#110D20;color:#fff;--fg:#fff;--fg2:#C9C7D6;--fg3:#8D8AA1;--rule:rgba(255,255,255,.12)}
+  .sa-h1{font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:clamp(2.6rem,6.2vw,5.4rem);line-height:.98;letter-spacing:-.04em;margin:0}
+  .sa-h2{font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:clamp(2rem,4vw,3.25rem);line-height:1.02;letter-spacing:-.035em;margin:0;color:var(--fg)}
+  .sa-h3{font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:1.2rem;line-height:1.25;letter-spacing:-.01em;margin:0;color:var(--fg)}
+  .sa-p{font-size:1.0625rem;line-height:1.7;color:var(--fg2);margin:0}
+  .sa-sm{font-size:.9375rem;line-height:1.65;color:var(--fg2);margin:0}
+  .sa-xs{font-size:.8125rem;line-height:1.6;color:var(--fg3);margin:0}
+  .sa-kick{display:flex;align-items:center;gap:14px;font-size:.8125rem;font-weight:600;color:var(--fg3);margin-bottom:22px}
+  .sa-kick b{font-weight:600;color:var(--fg)}
+  .sa-kick i{flex:0 0 32px;height:1px;background:currentColor;opacity:.5}
+  .sa-num{font-family:'Cabinet Grotesk',sans-serif;font-weight:700;letter-spacing:-.03em;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .sa-rule{display:block;height:1px;background:var(--rule);border:0;margin:0;transform-origin:left}
+  .sa-cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
+  .sa-side{position:sticky;top:120px}
+  .sa-btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 24px;border-radius:10px;font-size:15.5px;font-weight:600;text-decoration:none;white-space:nowrap;border:0;cursor:pointer;font-family:inherit;transition:background .2s ease,color .2s ease,box-shadow .2s ease}
+  .sa-btn svg{transition:transform .25s ease}
+  .sa-btn:hover svg{transform:translateX(3px)}
+  .sa-btn-pri{background:var(--ac);color:#fff}
+  .sa-btn-pri:hover{background:var(--acd)}
+  .sa-btn-ink{background:#16112A;color:#fff}
+  .sa-btn-ink:hover{background:#2A2440}
+  .sa-btn-white{background:#fff;color:#16112A}
+  .sa-btn-white:hover{background:#ECEBF2}
+  .sa-btn-line{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1px var(--rule)}
+  .sa-btn-line:hover{box-shadow:inset 0 0 0 1px var(--fg)}
+  .sa-link{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:var(--fg);text-decoration:none;background:none;border:0;cursor:pointer;font-family:inherit;border-bottom:1px solid var(--rule);padding:0 0 3px;transition:border-color .2s}
+  .sa-link:hover{border-color:var(--fg)}
+  .sa-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ac)}
+  /* motion: restrained */
+  .sa-r{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+  .sa-r.is-in{opacity:1;transform:none}
+  .sa-mask{display:block;overflow:hidden;padding-bottom:.08em}
+  .sa-mask>span{display:block;transform:translateY(105%);transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+  .sa-mask+.sa-mask>span{transition-delay:.12s}
+  .is-in .sa-mask>span{transform:none}
+  .sa-draw{transform:scaleX(0);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+  .is-in .sa-draw,.sa-draw.is-in{transform:scaleX(1)}
+  .sa-stag>*{opacity:0;transform:translateY(14px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .sa-stag.is-in>*{opacity:1;transform:none}
+  .sa-stag.is-in>*:nth-child(2){transition-delay:.06s}.sa-stag.is-in>*:nth-child(3){transition-delay:.12s}.sa-stag.is-in>*:nth-child(4){transition-delay:.18s}.sa-stag.is-in>*:nth-child(5){transition-delay:.24s}.sa-stag.is-in>*:nth-child(6){transition-delay:.3s}.sa-stag.is-in>*:nth-child(7){transition-delay:.36s}.sa-stag.is-in>*:nth-child(8){transition-delay:.42s}.sa-stag.is-in>*:nth-child(9){transition-delay:.48s}.sa-stag.is-in>*:nth-child(10){transition-delay:.54s}.sa-stag.is-in>*:nth-child(11){transition-delay:.6s}.sa-stag.is-in>*:nth-child(n+12){transition-delay:.66s}
   /* hero */
-  .sa-hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,4vw,56px);align-items:center}
-  .sa-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px;margin-top:clamp(36px,5vw,56px)}
-  .sa-stat{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:20px 18px;position:relative;overflow:hidden;transition:transform .3s ease,border-color .3s ease,background .3s ease}
-  .sa-stat:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.08)}
-  .sa-stat::after{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--ac2),transparent);opacity:.7}
-  .sa-sheet{background:linear-gradient(170deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:22px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 40px 90px -40px rgba(0,0,0,.8);animation:saBob 7s ease-in-out infinite}
-  .sa-sheet-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.12);font-size:13.5px;color:#D7D5EC;opacity:0;animation:saRow .6s cubic-bezier(.16,1,.3,1) forwards}
-  .sa-sheet-row b{color:#fff;font-weight:700;white-space:nowrap}
-  /* why bento */
-  .sa-bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-  .sa-bento-hero{grid-column:span 2;grid-row:span 2}
-  .sa-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(20px,2.4vw,26px);overflow:hidden;transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s ease,border-color .35s ease}
-  .sa-card:hover{transform:translateY(-6px);box-shadow:0 26px 50px -30px rgba(22,17,42,.45);border-color:var(--acs)}
-  .sa-card::before{content:'';position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,var(--ac),var(--ac2));transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.16,1,.3,1)}
-  .sa-card:hover::before{transform:scaleX(1)}
-  .sa-ico{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:14px;background:linear-gradient(140deg,var(--ac),var(--acd));color:#fff;box-shadow:0 12px 24px -12px var(--ac);transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
-  .sa-card:hover .sa-ico{transform:rotate(-8deg) scale(1.08)}
-  .sa-ct{font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:1.08rem;line-height:1.2;color:var(--ink);margin:14px 0 7px}
-  .sa-cd{font-size:14.5px;line-height:1.55;color:var(--muted);margin:0}
-  /* ribbon + journey */
-  .sa-ribbon{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;position:relative;margin-bottom:clamp(40px,5vw,60px)}
-  .sa-rib{position:relative;border-radius:20px;padding:22px;background:#fff;border:1px solid var(--line);display:flex;gap:14px;align-items:center;z-index:1}
-  .sa-rib-link{position:absolute;top:50%;left:8%;right:8%;height:2px;background:repeating-linear-gradient(90deg,var(--ac) 0 8px,transparent 8px 16px);background-size:32px 2px;animation:saFlow 1.6s linear infinite;z-index:0}
-  .sa-phases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,36px)}
-  .sa-phase{position:relative;padding-left:0}
-  .sa-tl{position:relative;padding-left:52px}
-  .sa-tl-track{position:absolute;left:19px;top:8px;bottom:8px;width:2px;background:var(--line);border-radius:2px}
-  .sa-tl-fill{position:absolute;left:19px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--ac),var(--ac2));border-radius:2px;transform:scaleY(0);transform-origin:top;transition:transform 2.4s cubic-bezier(.16,1,.3,1) .2s}
-  .is-in .sa-tl-fill{transform:scaleY(1)}
-  .sa-step{position:relative;padding:0 0 22px}
-  .sa-step-n{position:absolute;left:-52px;top:-2px;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:15px;color:#fff;background:linear-gradient(140deg,var(--ac),var(--acd));box-shadow:0 0 0 5px #fff,0 10px 22px -10px var(--ac)}
-  .sa-step:hover .sa-step-n{animation:saPulseRing 1.2s ease-out}
-  .sa-step-t{font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:1.06rem;color:var(--ink);margin:0 0 5px;line-height:1.25}
-  .sa-step-d{font-size:14.5px;line-height:1.55;color:var(--muted);margin:0}
-  /* money */
-  .sa-money{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:18px;align-items:stretch}
-  .sa-ledger{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:clamp(18px,3vw,30px)}
-  .sa-lrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.07)}
-  .sa-lrow-l{font-size:14.5px;color:#fff;font-weight:600}
-  .sa-lrow-n{font-size:12.5px;color:#9C9AB8;grid-column:1/2}
-  .sa-lrow-v{font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:1.05rem;white-space:nowrap;text-align:right;grid-row:1/3;grid-column:2;align-self:center}
-  .sa-bar{grid-column:1/-1;height:6px;border-radius:6px;background:rgba(255,255,255,.06);overflow:hidden;margin-top:6px}
-  .sa-bar>i{display:block;height:100%;border-radius:6px;transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
-  .is-in .sa-bar>i{transform:scaleX(1)}
-  .sa-net{margin-top:14px;border-radius:18px;padding:18px 20px;background:linear-gradient(135deg,rgba(54,194,129,.22),rgba(54,194,129,.06));border:1px solid rgba(54,194,129,.4);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
-  .sa-split{background:linear-gradient(160deg,var(--ac),#16112A 80%);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:clamp(22px,3vw,30px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;position:relative;overflow:hidden}
-  .sa-arc{fill:none;stroke-width:14;stroke-linecap:butt;stroke-dasharray:169.65 339.3;stroke-dashoffset:169.65;transition:stroke-dashoffset 1.6s cubic-bezier(.16,1,.3,1) .3s}
-  .is-in .sa-arc{stroke-dashoffset:0}
-  .sa-arc2{transition-delay:1.1s}
-  /* costs */
-  .sa-glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px}
-  .sa-gl{display:flex;gap:13px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;transition:transform .3s ease,box-shadow .3s ease}
-  .sa-gl:hover{transform:translateY(-3px);box-shadow:0 18px 36px -26px rgba(22,17,42,.5)}
-  .sa-gl-k{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--acd);margin-bottom:4px}
-  .sa-gl-v{font-size:14.5px;line-height:1.5;color:var(--ink)}
-  .sa-pay{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
-  .sa-li{display:flex;gap:11px;align-items:flex-start;font-size:14.5px;line-height:1.5;color:var(--ink);padding:7px 0}
-  .sa-tick{flex-shrink:0;width:22px;height:22px;border-radius:7px;display:flex;align-items:center;justify-content:center;margin-top:1px}
-  .sa-callout{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;border-radius:20px;padding:22px 24px;background:linear-gradient(120deg,var(--acs),#fff);border:1px dashed var(--ac);margin-top:16px}
+  .sa-hero{padding:clamp(56px,8vw,112px) 0 0;background:#fff}
+  .sa-hero-g{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,80px);align-items:end}
+  .sa-terms{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-top:clamp(56px,7vw,96px)}
+  .sa-term{padding:26px 24px 26px 0}
+  .sa-term+.sa-term{padding-left:24px;border-left:1px solid var(--rule)}
+  .sa-term .sa-num{font-size:clamp(1.7rem,2.8vw,2.3rem);margin-bottom:8px}
+  /* statement document */
+  .sa-doc{background:#fff;border:1px solid var(--rule);border-radius:14px;box-shadow:0 1px 0 rgba(22,17,42,.03),0 30px 60px -40px rgba(22,17,42,.35);overflow:hidden}
+  .sa-doc-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 20px;border-bottom:1px solid var(--rule)}
+  .sa-doc-r{display:flex;justify-content:space-between;gap:12px;padding:11px 20px;font-size:14px;color:#4A4760;border-bottom:1px solid #F0EFF3}
+  .sa-doc-r b{font-weight:600;color:#16112A;white-space:nowrap}
+  .sa-doc-f{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:18px 20px;background:#FAFAF8}
+  .sa-neg{color:#B42335!important}
+  .sa-pos{color:#0F7B4D!important}
+  /* numbered list */
+  .sa-list{border-top:1px solid var(--rule)}
+  .sa-item{display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px 20px;padding:26px 0;border-bottom:1px solid var(--rule)}
+  .sa-item-n{font-size:.8125rem;font-weight:600;color:var(--fg3);padding-top:4px}
+  .sa-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,4vw,56px)}
+  .sa-two .sa-item{grid-template-columns:40px minmax(0,1fr)}
+  .sa-quote{font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:clamp(1.6rem,2.8vw,2.3rem);line-height:1.15;letter-spacing:-.025em;margin:0;color:var(--fg)}
+  .sa-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:40px;border-top:1px solid var(--rule)}
+  .sa-fact{padding:20px 16px 0 0}
+  .sa-fact .sa-num{font-size:1.9rem;margin-bottom:6px}
+  /* timeline (scroll-linked) */
+  .sa-tl{position:relative}
+  .sa-tl-rail{position:absolute;left:19px;top:0;bottom:0;width:1px;background:var(--rule)}
+  .sa-tl-fill{position:absolute;left:19px;top:0;bottom:0;width:1px;background:var(--ac);transform-origin:top;transform:scaleY(var(--p,0));transition:transform .15s linear}
+  .sa-st{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);gap:20px;padding:0 0 34px}
+  .sa-st-n{position:relative;z-index:1;width:39px;height:39px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px var(--rule);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:var(--fg3);transition:background .4s ease,color .4s ease,box-shadow .4s ease}
+  .sa-alt .sa-st-n{background:var(--bg2)}
+  .sa-st.on .sa-st-n{background:var(--ac);color:#fff;box-shadow:inset 0 0 0 1px var(--ac)}
+  .sa-st-b{padding-top:8px;transition:opacity .4s ease}
+  .sa-st:not(.on) .sa-st-b{opacity:.5}
+  .sa-phase{position:relative;z-index:1;display:inline-block;font-size:.8125rem;font-weight:600;color:var(--fg3);margin:0 0 24px 60px}
+  /* statement (dark) */
+  .sa-stmt{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(28px,4vw,64px);align-items:start}
+  .sa-tbl{width:100%;border-collapse:collapse}
+  .sa-tbl th{font-size:.75rem;font-weight:600;color:var(--fg3);text-align:left;padding:0 0 12px;border-bottom:1px solid var(--rule);letter-spacing:.04em;text-transform:uppercase}
+  .sa-tbl th:last-child,.sa-tbl td:last-child{text-align:right}
+  .sa-tbl td{padding:14px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+  .sa-tbl td:first-child{padding-right:16px}
+  .sa-tbl .sa-l{font-size:15px;font-weight:500;color:var(--fg)}
+  .sa-tbl .sa-n{font-size:13px;color:var(--fg3);margin-top:3px}
+  .sa-tbl .sa-v{font-size:15px;font-weight:600;white-space:nowrap}
+  .sa-trk{display:block;height:2px;background:rgba(255,255,255,.07);margin-top:10px;max-width:420px}
+  .sa-trk>i{display:block;height:100%;transform-origin:left;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+  .is-in .sa-trk>i{transform:scaleX(1)}
+  .sa-total td{border-bottom:0;padding-top:20px}
+  .sa-ink .sa-neg{color:#FF8F9A!important}
+  .sa-ink .sa-pos{color:#6FE0A8!important}
+  .sa-splitbar{display:flex;gap:3px;height:10px;margin:18px 0 22px}
+  .sa-splitbar>i{display:block;height:100%;width:0;border-radius:3px;transition:width 1.2s cubic-bezier(.2,.7,.2,1) .4s}
+  .is-in .sa-splitbar>i{width:50%}
+  .sa-panel{border:1px solid var(--rule);border-radius:14px;padding:26px}
+  /* definition table */
+  .sa-dl{margin:0;border-top:1px solid var(--rule)}
+  .sa-dl>div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--rule)}
+  .sa-dl dt{font-size:.9375rem;font-weight:600;color:var(--fg)}
+  .sa-dl dd{margin:0;font-size:.9375rem;line-height:1.6;color:var(--fg2)}
+  .sa-bul{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+  .sa-bul li{position:relative;padding:13px 0 13px 26px;border-bottom:1px solid var(--rule);font-size:.9375rem;line-height:1.6;color:var(--fg2)}
+  .sa-bul li::before{content:'';position:absolute;left:2px;top:24px;width:10px;height:1.5px;background:var(--ac)}
+  .sa-bul.no li::before{background:var(--fg3)}
+  .sa-cross{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;padding:28px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-top:clamp(48px,6vw,72px)}
+  .sa-g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px);margin-top:clamp(48px,6vw,72px)}
   /* team */
-  .sa-team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-  .sa-hub{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:18px;justify-content:space-between;border-radius:22px;padding:clamp(20px,3vw,28px);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);position:relative;overflow:hidden}
-  .sa-tcard{position:relative;border-radius:18px;padding:20px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);transition:transform .35s cubic-bezier(.16,1,.3,1),background .35s ease,border-color .35s ease}
-  .sa-tcard:hover{transform:translateY(-6px);background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.24)}
-  .sa-tcard .sa-ico{width:42px;height:42px;border-radius:12px}
-  .sa-tcard:hover .sa-ico{transform:rotate(-8deg) scale(1.08)}
-  .sa-tcard-t{font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:1.02rem;color:#fff;margin:13px 0 6px}
-  .sa-tcard-d{font-size:13.8px;line-height:1.55;color:#B8B6D4;margin:0}
-  .sa-tcard-n{position:absolute;top:14px;right:16px;font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:12px;color:rgba(255,255,255,.35)}
-  /* portal */
-  .sa-portal{display:grid;grid-template-columns:230px minmax(0,1fr);background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 40px 90px -50px rgba(22,17,42,.55)}
-  .sa-pbar{grid-column:1/-1;display:flex;align-items:center;gap:7px;padding:12px 16px;background:var(--mist);border-bottom:1px solid var(--line)}
-  .sa-pbar i{width:10px;height:10px;border-radius:50%;display:block}
-  .sa-ptabs{display:flex;flex-direction:column;gap:3px;padding:12px;background:#FBFBFD;border-right:1px solid var(--line)}
-  .sa-ptab{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:11px;font-size:13.5px;font-weight:600;color:var(--muted);transition:background .2s,color .2s;position:relative;white-space:nowrap}
-  .sa-ptab:hover{background:var(--mist);color:var(--ink)}
-  .sa-ptab:focus-visible{outline:3px solid #8B88C9}
-  .sa-ptab.on{background:var(--acs);color:var(--acd)}
-  .sa-ptab.on::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--ac)}
-  .sa-ppanel{padding:clamp(20px,3vw,32px);min-height:340px;animation:saTabIn .45s cubic-bezier(.16,1,.3,1)}
-  .sa-prog{height:3px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:18px}
-  .sa-prog>i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2));animation:saFill 5s linear forwards}
-  @keyframes saFill{from{width:0}to{width:100%}}
-  .sa-mock{margin-top:20px;border:1px solid var(--line);border-radius:16px;padding:16px;background:linear-gradient(180deg,#fff,var(--mist))}
-  .sa-mrow{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink);opacity:0;animation:saRow .5s cubic-bezier(.16,1,.3,1) forwards}
-  .sa-mrow:last-child{border-bottom:none}
-  .sa-chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:100px;white-space:nowrap}
-  .sa-mbars{display:flex;align-items:flex-end;gap:8px;height:120px;padding-top:10px}
-  .sa-mbars>i{flex:1;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,var(--ac),var(--acd));transform-origin:bottom;animation:saGrow .9s cubic-bezier(.16,1,.3,1) both}
-  @keyframes saGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-  .sa-erp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
-  .sa-erp>div{display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:16px;background:var(--mist);border:1px solid var(--line);transition:transform .3s ease,background .3s ease}
-  .sa-erp>div:hover{transform:translateY(-3px);background:#fff}
-  .sa-rhythm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:rh}
-  .sa-rh{position:relative;padding:18px;border-radius:16px;background:#fff;border:1px solid var(--line)}
+  .sa-org{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,4vw,56px)}
+  .sa-lead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding:24px 26px;border-radius:14px;background:#fff;border:1px solid var(--rule);margin-bottom:12px}
+  /* portal mock (product UI) */
+  .sa-app{border:1px solid #DDDBE4;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 40px 80px -50px rgba(22,17,42,.4);margin-top:clamp(40px,5vw,56px)}
+  .sa-app-bar{display:flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-bottom:1px solid #EBEAF0;background:#FAFAF9}
+  .sa-app-bar i{width:9px;height:9px;border-radius:50%;background:#DEDCE4;display:block}
+  .sa-app-g{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:440px}
+  .sa-nav{border-right:1px solid #EBEAF0;padding:14px 10px;background:#FCFCFB;display:flex;flex-direction:column;gap:2px}
+  .sa-tab{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:7px;font-size:13.5px;font-weight:500;color:#5D5A70;white-space:nowrap;transition:background .15s,color .15s}
+  .sa-tab svg{color:#A3A0B3;flex-shrink:0}
+  .sa-tab:hover{background:#F2F1F5;color:#16112A}
+  .sa-tab.on{background:#EEEDF3;color:#16112A;font-weight:600}
+  .sa-tab.on svg{color:var(--ac)}
+  .sa-tab:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
+  .sa-main{padding:24px 26px;min-width:0}
+  .sa-main-in{animation:saFade .35s ease both}
+  @keyframes saFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .sa-mt{width:100%;border-collapse:collapse;margin-top:18px;font-size:13.5px}
+  .sa-mt th{font-size:11.5px;font-weight:600;color:#8D8AA1;text-align:left;padding:8px 0;border-bottom:1px solid #EBEAF0;text-transform:uppercase;letter-spacing:.05em}
+  .sa-mt td{padding:12px 0;border-bottom:1px solid #F2F1F5;color:#2A2640}
+  .sa-mt th:last-child,.sa-mt td:last-child{text-align:right}
+  .sa-mt tr{animation:saFade .4s ease both}
+  .sa-tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;white-space:nowrap}
+  .sa-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+  .sa-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px;border:1px solid #EBEAF0;border-radius:10px}
+  .sa-kpis>div{padding:14px 16px}
+  .sa-kpis>div+div{border-left:1px solid #EBEAF0}
+  .sa-spark{display:flex;align-items:flex-end;gap:6px;height:110px;margin-top:18px;border-bottom:1px solid #EBEAF0}
+  .sa-spark>i{flex:1;background:#E4E3EC;border-radius:3px 3px 0 0;transform-origin:bottom;animation:saBar .7s cubic-bezier(.2,.7,.2,1) both}
+  .sa-spark>i:last-child{background:var(--ac)}
+  @keyframes saBar{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+  .sa-feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(24px,3vw,40px);margin-top:clamp(48px,6vw,72px)}
+  .sa-feat>div{padding:22px 0;border-top:1px solid var(--rule)}
   /* proof */
-  .sa-proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-  .sa-shot{background:linear-gradient(180deg,#221B36,#15101f);border:1px solid rgba(255,255,255,.1);border-radius:18px;overflow:hidden;transition:transform .4s cubic-bezier(.16,1,.3,1),box-shadow .4s ease}
-  .sa-shot:hover{transform:translateY(-6px) scale(1.01);box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}
-  .sa-shot img{transition:transform .6s ease}
-  .sa-shot:hover img{transform:scale(1.04)}
+  .sa-proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(40px,5vw,56px)}
+  .sa-shot{border-radius:12px;overflow:hidden;border:1px solid var(--rule);background:#fff}
+  .sa-shot-img{background:#F3F3F1;overflow:hidden}
+  .sa-shot-img img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .sa-shot:hover .sa-shot-img img{transform:scale(1.03)}
+  .sa-vids{display:flex;flex-wrap:wrap;gap:20px;margin-top:20px}
+  .sa-vids>div{flex:1 1 300px;max-width:560px}
   /* faq */
-  .sa-faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
-  .sa-q{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;justify-content:space-between;gap:14px;align-items:center;padding:18px 20px;font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:1.02rem;color:var(--ink);min-height:44px}
-  .sa-q:focus-visible{outline:3px solid #8B88C9}
-  .sa-qbox{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:border-color .25s,box-shadow .25s}
-  .sa-qbox:hover{border-color:var(--acs);box-shadow:0 14px 30px -24px rgba(22,17,42,.5)}
-  .sa-qplus{flex-shrink:0;width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .25s}
-  .sa-a{padding:0 20px 18px;font-size:14.5px;line-height:1.6;color:var(--muted);margin:0;animation:seAccordion .3s ease}
-  /* final */
-  .sa-next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:34px 0 30px;text-align:left}
-  .sa-nx{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:20px;transition:transform .3s ease,background .3s ease}
-  .sa-nx:hover{transform:translateY(-4px);background:rgba(255,255,255,.13)}
-  .sa-contents{display:contents}
-  .sa-hint{display:none}
-  .sa-disc{font-size:12.5px;line-height:1.6;color:#B8B6D4;max-width:760px;margin:22px auto 0}
-  @media (max-width:1000px){.sa-bento{grid-template-columns:repeat(2,minmax(0,1fr))}.sa-team{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media (max-width:900px){
-    .sa-hero-grid,.sa-money{grid-template-columns:1fr}
-    .sa-phases,.sa-faq,.sa-pay{grid-template-columns:1fr}
-    .sa-portal{grid-template-columns:1fr}
-    .sa-ptabs{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;border-right:none;border-bottom:1px solid var(--line);padding:10px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
-    .sa-ptabs::-webkit-scrollbar{display:none}
-    .sa-ptab{scroll-snap-align:start;min-height:44px;box-sizing:border-box}
-    .sa-ptab.on::before{left:10px;right:10px;top:auto;bottom:2px;width:auto;height:3px}
-    .sa-erp,.sa-rhythm,.sa-proof,.sa-next{grid-template-columns:1fr}
-    .sa-ppanel{min-height:0}
+  .sa-faq{border-top:1px solid var(--rule)}
+  .sa-q{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-size:1.0625rem;font-weight:600;color:var(--fg);min-height:44px}
+  .sa-q:focus-visible{outline:2px solid var(--ac);outline-offset:4px}
+  .sa-q svg{flex-shrink:0;transition:transform .3s cubic-bezier(.2,.7,.2,1);color:var(--fg3)}
+  .sa-qb{border-bottom:1px solid var(--rule)}
+  .sa-a{padding:0 48px 24px 0;font-size:.9875rem;line-height:1.7;color:var(--fg2);margin:0;animation:saFade .3s ease both}
+  /* cta */
+  .sa-steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule);margin-top:48px}
+  .sa-steps3>div{padding:24px 24px 0 0}
+  .sa-steps3>div+div{padding-left:24px;border-left:1px solid var(--rule)}
+  @media (max-width:960px){
+    .sa-hero-g,.sa-cols,.sa-stmt{grid-template-columns:1fr}
+    .sa-side{position:static}
+    .sa-two,.sa-org,.sa-g3{grid-template-columns:1fr}
+    .sa-feat{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .sa-proof{grid-template-columns:1fr}
+    .sa-app-g{grid-template-columns:1fr;min-height:0}
+    .sa-nav{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid #EBEAF0;padding:8px;scrollbar-width:none}
+    .sa-nav::-webkit-scrollbar{display:none}
+    .sa-tab{min-height:40px}
   }
   @media (max-width:640px){
-    .sa-ribbon{grid-template-columns:1fr}
-    .sa-rib-link{left:42px;right:auto;top:10%;bottom:10%;width:2px;height:auto;background:repeating-linear-gradient(180deg,var(--ac) 0 8px,transparent 8px 16px);background-size:2px 32px}
-    .sa-swipe{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:4px 20px 14px;margin:0 -20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-    .sa-swipe::-webkit-scrollbar{display:none}
-    .sa-swipe>*{flex:0 0 82%;scroll-snap-align:center}
-    .sa-bento>.sa-swipe,.sa-team>.sa-swipe{grid-column:1/-1}
-    .sa-erp.sa-swipe>div{flex-direction:column;background:#fff}
-    .sa-gl{padding:13px 14px;gap:11px}
-    .sa-glance{gap:8px}
-    .sa-hint{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--muted);margin:10px 0 0}
-    .sa-dark .sa-hint{color:#9C9AB8}
-    .sa-step{padding-bottom:18px}
-    .sa-lrow{padding:9px 0}
-    .sa-bento{grid-template-columns:1fr}
-    .sa-bento-hero{grid-column:auto;grid-row:auto;min-height:0!important}
-    .sa-team{grid-template-columns:1fr}
-    .sa-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .sa-stats>.sa-stat:last-child:nth-child(odd){grid-column:1/-1}
-    .sa-btn{width:100%}
-    .sa-sheet{animation:none}
+    .sa-terms{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .sa-term,.sa-term+.sa-term{padding:20px 0;border-left:0}
+    .sa-term:nth-child(even){padding-left:20px;border-left:1px solid var(--rule)}
+    .sa-term:nth-child(n+3){border-top:1px solid var(--rule)}
+    .sa-term:last-child:nth-child(odd){grid-column:1/-1}
+    .sa-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .sa-dl>div{grid-template-columns:1fr;gap:4px}
+    .sa-feat,.sa-steps3{grid-template-columns:1fr}
+    .sa-steps3>div,.sa-steps3>div+div{padding:20px 0;border-left:0;border-bottom:1px solid var(--rule)}
+    .sa-btn{width:100%;justify-content:center}
+    .sa-main{padding:18px 16px}
+    .sa-kpis{grid-template-columns:1fr}
+    .sa-kpis>div+div{border-left:0;border-top:1px solid #EBEAF0}
+    .sa-item,.sa-two .sa-item{grid-template-columns:36px minmax(0,1fr);gap:6px 14px;padding:22px 0}
+    .sa-tbl .sa-n{display:none}
+    .sa-a{padding-right:0}
+    .sa-mt .sa-hide{display:none}
+    .sa-proof,.sa-vids{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-left:-20px;margin-right:-20px;padding:0 20px 6px;scrollbar-width:none}
+    .sa-proof::-webkit-scrollbar,.sa-vids::-webkit-scrollbar{display:none}
+    .sa-proof>*,.sa-vids>div{flex:0 0 84%;max-width:none;scroll-snap-align:center}
+    .sa-app-t{display:none}
   }
   @media (prefers-reduced-motion: reduce){
-    .sa-orb,.sa-sheet,.sa-gradline,.sa-rib-link,.sa-prog>i{animation:none!important}
-    .sa-sheet-row,.sa-mrow{animation:none!important;opacity:1!important}
-    .sa-mbars>i,.sa-ppanel{animation:none!important}
-    .sa-bar>i,.sa-tl-fill{transform:none!important;transition:none!important}
-    .sa-arc{stroke-dashoffset:0!important;transition:none!important}
+    .sa-r,.sa-stag>*,.sa-mask>span{opacity:1!important;transform:none!important;transition:none!important}
+    .sa-draw,.sa-trk>i{transform:none!important;transition:none!important}
+    .sa-splitbar>i{width:50%!important;transition:none!important}
+    .sa-spark>i,.sa-main-in,.sa-a,.sa-mt tr{animation:none!important}
+    .sa-tl-fill{transform:none!important}
+    .sa-st-b{opacity:1!important}
   }
   :root{--ink:#16112A;--ink-2:#1F1838;--purple:#5A56A5;--purple-d:#4A4690;--lav:#8B88C9;--lav-2:#E9E8F4;--mist:#F2F3F7;--paper:#FFFFFF;--line:#E7E6F0;--muted:#6B6880;--ink-soft:#3A3650;--amber:#F5A623}
 </style>
@@ -1579,332 +1599,281 @@
 
     <!-- ================= AUTOMATION / WHOLESALE PAGE ================= -->
     <sc-if value="{{ isAuto }}">
-    <div style="{{ auto.vars }}">
+    <div class="sa" style="{{ auto.vars }}">
 
-      <!-- 1. hero -->
-      <section class="sa-dark" style="padding:clamp(56px,8vw,100px) 0 clamp(52px,7vw,84px);position:relative;overflow:hidden">
-        <span class="sa-orb" style="top:-160px;right:-120px;width:560px;height:560px;background:radial-gradient(circle,{{ auto.accentGlow }},transparent 68%)"></span>
-        <span class="sa-orb" style="bottom:-200px;left:-160px;width:520px;height:520px;background:radial-gradient(circle,rgba(139,136,201,.28),transparent 68%);animation-delay:-7s"></span>
-        <div class="sa-grid-bg"></div>
+      <!-- hero -->
+      <section class="sa-hero">
         <div class="sa-wrap">
-          <div class="sa-hero-grid">
-            <div>
-              <div style="display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:100px;padding:8px 18px 8px 14px;margin-bottom:24px;max-width:100%;animation:seFadeUp .7s both">
-                <span style="flex-shrink:0;position:relative;width:9px;height:9px"><span style="position:absolute;inset:0;border-radius:50%;background:#36C281"></span><span class="se-anim" style="position:absolute;inset:0;border-radius:50%;background:#36C281;animation:sePing 2s ease-out infinite"></span></span>
-                <span style="font-size:13px;font-weight:700;color:#fff">{{ auto.badge }}</span>
-              </div>
-              <h1 style="font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:clamp(2.4rem,5.6vw,4.5rem);line-height:1;letter-spacing:-.035em;margin:0 0 22px;animation:seFadeUp .8s .1s both">{{ auto.heroTitle1 }} <span class="se-gradtext">{{ auto.heroTitle2 }}</span></h1>
-              <p style="font-size:clamp(1.05rem,1.5vw,1.22rem);line-height:1.6;color:#C2C0DE;max-width:600px;margin:0 0 32px;animation:seFadeUp .8s .2s both">{{ auto.heroSub }}</p>
-              <div style="display:flex;flex-wrap:wrap;gap:12px;animation:seFadeUp .8s .3s both">
-                <a href="/contact" onClick="{{ go }}" class="sa-btn sa-btn-pri">Book your onboarding call <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3 8h9m0 0L8.5 4.5M12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-                <button type="button" onClick="{{ scrollMoney }}" class="sa-btn sa-btn-ghost" style="cursor:pointer;font-family:inherit">See a real profit sheet</button>
+          <div class="sa-hero-g">
+            <div data-sa>
+              <p class="sa-xs" style="display:flex;align-items:center;gap:10px;margin-bottom:28px;color:var(--fg2);font-weight:500"><span class="sa-dot"></span>{{ auto.badge }}</p>
+              <h1 class="sa-h1"><span class="sa-mask"><span>{{ auto.heroTitle1 }}</span></span><span class="sa-mask"><span style="color:var(--ac)">{{ auto.heroTitle2 }}</span></span></h1>
+              <p class="sa-p sa-r" data-sa style="max-width:540px;margin-top:28px;font-size:1.125rem">{{ auto.heroSub }}</p>
+              <div class="sa-r" data-sa style="display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:36px">
+                <a href="/contact" onClick="{{ go }}" class="sa-btn sa-btn-pri">Book an onboarding call <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3 8h9m0 0L8.5 4.5M12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                <button type="button" onClick="{{ scrollMoney }}" class="sa-link">See a real profit sheet <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M8 3v9m0 0l-3.5-3.5M8 12l3.5-3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
               </div>
             </div>
-            <div data-reveal="right">
-              <div class="sa-sheet">
-                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px">
-                  <div style="display:flex;align-items:center;gap:10px"><span class="sa-ico" style="width:38px;height:38px;border-radius:11px">{{ auto.sheetIco }}</span><div><div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:1rem">Approved profit sheet</div><div style="font-size:12px;color:#A8A6C4">{{ auto.result.period }}</div></div></div>
-                  <span class="sa-chip" style="background:rgba(54,194,129,.16);color:#7CF0B6">Real store</span>
+            <div class="sa-r" data-sa>
+              <div class="sa-doc">
+                <div class="sa-doc-h">
+                  <div><div style="font-weight:600;font-size:14.5px">Approved profit sheet</div><div class="sa-xs" style="margin-top:2px">{{ auto.result.period }}</div></div>
+                  <span class="sa-xs" style="white-space:nowrap">Store name withheld</span>
                 </div>
-                <sc-for list="{{ auto.sheetRows }}" as="r" hint-placeholder-count="4">
-                  <div class="sa-sheet-row" style="animation-delay:{{ r.delay }}"><span>{{ r.l }}</span><b style="color:{{ r.color }}">{{ r.v }}</b></div>
-                </sc-for>
-                <div style="margin-top:14px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px">
-                  <div><div style="font-size:12px;color:#A8A6C4;margin-bottom:4px">Net profit</div><div class="sa-num" style="font-size:clamp(2rem,4.4vw,2.6rem);color:#7CF0B6" data-count="{{ auto.result.net }}" data-prefix="$" data-comma="1" data-dec="2">{{ auto.result.netLabel }}</div></div>
-                  <div style="text-align:right"><div style="font-size:12px;color:#A8A6C4;margin-bottom:4px">Margin on sales</div><div class="sa-num" style="font-size:1.5rem">{{ auto.result.margin }}</div></div>
-                </div>
-                <div style="font-size:11.5px;color:#8F8DAD;margin-top:12px;line-height:1.45">Our best store in its best stretch, not a typical result.</div>
-              </div>
-            </div>
-          </div>
-          <div class="sa-stats">
-            <sc-for list="{{ auto.heroStats }}" as="s" hint-placeholder-count="5">
-              <div data-reveal="scale" class="sa-stat">
-                <div class="sa-num" style="font-size:clamp(1.6rem,3.4vw,2.2rem);color:#fff;margin-bottom:8px">{{ s.v }}</div>
-                <div style="font-size:13px;color:#A8A6C4;line-height:1.35">{{ s.l }}</div>
-              </div>
-            </sc-for>
-          </div>
-        </div>
-      </section>
-      <div class="sa-gradline"></div>
-
-      <!-- 2. why partner -->
-      <section class="sa-sec" style="background:#fff">
-        <div class="sa-wrap">
-          <div data-reveal style="margin-bottom:34px">
-            <div class="sa-eyebrow">Why partner with us on {{ auto.name }}</div>
-            <h2 class="sa-h2">A whole department working on your store.</h2>
-            <p class="sa-lead">You fund the inventory, our team does the work, and we share the profit. No salaries, no hiring, no daily workload.</p>
-          </div>
-          <div class="sa-bento">
-            <div data-reveal="zoom" class="sa-bento-hero" style="position:relative;border-radius:24px;padding:clamp(24px,3.4vw,36px);background:linear-gradient(150deg,var(--ink),#2A2150 60%,var(--acd));color:#fff;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:26px;min-height:300px">
-              <span class="sa-orb" style="top:-90px;right:-90px;width:300px;height:300px;background:radial-gradient(circle,{{ auto.accentGlow }},transparent 70%)"></span>
-              <div style="position:relative">
-                <span class="sa-chip" style="background:rgba(255,255,255,.12);color:#fff;margin-bottom:16px">Our promise</span>
-                <div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:clamp(1.7rem,3.2vw,2.5rem);line-height:1.05;letter-spacing:-.03em;margin:14px 0 12px">We only earn when you earn.</div>
-                <p style="font-size:15px;line-height:1.6;color:#D7D5EC;margin:0;max-width:460px">Our 50% share comes only from the profit your store makes, and only once it is in profit. When your store grows, we grow with it.</p>
-              </div>
-              <div style="position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
-                <sc-for list="{{ auto.company }}" as="c" hint-placeholder-count="4">
-                  <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:13px 14px">
-                    <div class="sa-num" style="font-size:1.6rem;margin-bottom:4px" data-count="{{ c.n }}" data-suffix="{{ c.suf }}">{{ c.v }}</div>
-                    <div style="font-size:12.5px;color:#B8B6D4;line-height:1.3">{{ c.l }}</div>
-                  </div>
-                </sc-for>
-              </div>
-            </div>
-            <div class="sa-contents sa-swipe">
-            <sc-for list="{{ auto.whyList }}" as="w" hint-placeholder-count="8">
-              <div data-reveal class="sa-card">
-                <span class="sa-ico">{{ w.ico }}</span>
-                <div class="sa-ct">{{ w.t }}</div>
-                <p class="sa-cd">{{ w.d }}</p>
-              </div>
-            </sc-for>
-            </div>
-          </div>
-          <p class="sa-hint"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h9m0 0L8.5 4.5M12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Swipe for more</p>
-        </div>
-      </section>
-
-      <!-- 3. how it works -->
-      <section class="sa-sec" style="background-color:var(--mist);background-image:radial-gradient(circle at 105% -40px,var(--acs),transparent 45%),radial-gradient(rgba(90,86,165,.06) 1px,transparent 1px);background-size:auto,22px 22px">
-        <div class="sa-wrap">
-          <div data-reveal style="margin-bottom:34px">
-            <div class="sa-eyebrow">How it works</div>
-            <h2 class="sa-h2">From first call to first profit.</h2>
-            <p class="sa-lead">Every step, from your first call with us to your first profit-share invoice.</p>
-          </div>
-          <div class="sa-ribbon" data-reveal>
-            <span class="sa-rib-link"></span>
-            <sc-for list="{{ auto.ribbon }}" as="rb" hint-placeholder-count="3">
-              <div class="sa-rib" style="box-shadow:0 16px 36px -26px rgba(22,17,42,.45)">
-                <span class="sa-ico" style="background:{{ rb.bg }};box-shadow:0 12px 24px -12px {{ rb.shadow }}">{{ rb.ico }}</span>
-                <div><div style="font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:{{ rb.col }};margin-bottom:3px">{{ rb.k }}</div><div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:1.05rem;color:var(--ink);line-height:1.2">{{ rb.t }}</div></div>
-              </div>
-            </sc-for>
-          </div>
-          <div class="sa-phases">
-            <sc-for list="{{ auto.phases }}" as="ph" hint-placeholder-count="2">
-              <div data-reveal class="sa-phase" style="background:#fff;border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,30px)">
-                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:22px">
-                  <div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:1.25rem;color:var(--ink)">{{ ph.t }}</div>
-                  <span class="sa-chip" style="background:var(--acs);color:var(--acd)">Steps {{ ph.range }}</span>
-                </div>
-                <div class="sa-tl">
-                  <span class="sa-tl-track"></span><span class="sa-tl-fill"></span>
-                  <sc-for list="{{ ph.steps }}" as="st" hint-placeholder-count="5">
-                    <div class="sa-step">
-                      <span class="sa-step-n">{{ st.n }}</span>
-                      <div class="sa-step-t">{{ st.t }}</div>
-                      <p class="sa-step-d">{{ st.d }}</p>
-                    </div>
+                <div class="sa-stag" data-sa>
+                  <sc-for list="{{ auto.sheetRows }}" as="r" hint-placeholder-count="5">
+                    <div class="sa-doc-r"><span>{{ r.l }}</span><b class="{{ r.cls }}">{{ r.v }}</b></div>
                   </sc-for>
                 </div>
+                <div class="sa-doc-f">
+                  <div><div class="sa-xs" style="margin-bottom:6px">Net profit</div><div class="sa-num" style="font-size:2.1rem" data-count="{{ auto.result.net }}" data-prefix="$" data-comma="1" data-dec="2">{{ auto.result.netLabel }}</div></div>
+                  <div style="text-align:right"><div class="sa-xs" style="margin-bottom:6px">Margin on sales</div><div class="sa-num" style="font-size:1.35rem">{{ auto.result.margin }}</div></div>
+                </div>
+              </div>
+              <p class="sa-xs" style="margin-top:12px">Our top store in its best stretch. Not a typical result.</p>
+            </div>
+          </div>
+          <div class="sa-terms sa-stag" data-sa style="--n:{{ auto.termCount }}">
+            <sc-for list="{{ auto.heroStats }}" as="s" hint-placeholder-count="5">
+              <div class="sa-term"><div class="sa-num">{{ s.v }}</div><div class="sa-xs" style="color:var(--fg2)">{{ s.l }}</div></div>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+
+      <!-- 01 model -->
+      <section class="sa-sec">
+        <div class="sa-wrap sa-cols">
+          <div class="sa-side sa-r" data-sa>
+            <div class="sa-kick"><b>01</b><i></i><span>The model</span></div>
+            <h2 class="sa-h2">You fund it. We run it. We share the profit.</h2>
+            <p class="sa-p" style="margin-top:20px">ShopIn Ecom is an e-commerce management company in Dallas, Texas. We build and run wholesale stores on eBay and Walmart for our clients.</p>
+          </div>
+          <div>
+            <div class="sa-list sa-stag" data-sa>
+              <sc-for list="{{ auto.ribbon }}" as="rb" hint-placeholder-count="3">
+                <div class="sa-item"><div class="sa-item-n">{{ rb.n }}</div><div><h3 class="sa-h3">{{ rb.t }}</h3><p class="sa-sm" style="margin-top:8px">{{ rb.d }}</p></div></div>
+              </sc-for>
+            </div>
+            <div class="sa-r" data-sa style="margin-top:clamp(48px,6vw,72px)">
+              <p class="sa-quote">“We only earn when you earn.”</p>
+              <p class="sa-sm" style="margin-top:16px;max-width:560px">There is no salary to pay and no team to hire. Our 50% share comes only from the profit your store makes, and only once it is in profit.</p>
+              <div class="sa-facts">
+                <sc-for list="{{ auto.company }}" as="c" hint-placeholder-count="4">
+                  <div class="sa-fact"><div class="sa-num" data-count="{{ c.n }}" data-suffix="{{ c.suf }}">{{ c.v }}</div><div class="sa-xs">{{ c.l }}</div></div>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 why -->
+      <section class="sa-sec sa-alt">
+        <div class="sa-wrap">
+          <div class="sa-r" data-sa style="max-width:720px;margin-bottom:clamp(40px,5vw,64px)">
+            <div class="sa-kick"><b>02</b><i></i><span>Why partner with us</span></div>
+            <h2 class="sa-h2">{{ auto.whyTitle }}</h2>
+          </div>
+          <div class="sa-two sa-stag" data-sa>
+            <sc-for list="{{ auto.whyList }}" as="w" hint-placeholder-count="8">
+              <div class="sa-item" style="border-top:1px solid var(--rule);margin-top:-1px"><div class="sa-item-n">{{ w.n }}</div><div><h3 class="sa-h3">{{ w.t }}</h3><p class="sa-sm" style="margin-top:8px">{{ w.d }}</p></div></div>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 process -->
+      <section class="sa-sec">
+        <div class="sa-wrap sa-cols">
+          <div class="sa-side sa-r" data-sa>
+            <div class="sa-kick"><b>03</b><i></i><span>How it works</span></div>
+            <h2 class="sa-h2">From first call to first profit.</h2>
+            <p class="sa-p" style="margin-top:20px">Twelve steps, from your first call with us to your first profit-share invoice. Five to get started, then the monthly cycle our team runs for you.</p>
+            <div style="margin-top:32px"><a href="/contact" onClick="{{ go }}" class="sa-btn sa-btn-line">Start with step one</a></div>
+          </div>
+          <div class="sa-tl" data-progress>
+            <span class="sa-tl-rail"></span><span class="sa-tl-fill"></span>
+            <sc-for list="{{ auto.phases }}" as="ph" hint-placeholder-count="2">
+              <div>
+                <div class="sa-phase">{{ ph.t }}</div>
+                <sc-for list="{{ ph.steps }}" as="st" hint-placeholder-count="5">
+                  <div class="sa-st"><span class="sa-st-n">{{ st.n }}</span><div class="sa-st-b"><h3 class="sa-h3" style="font-size:1.08rem">{{ st.t }}</h3><p class="sa-sm" style="margin-top:6px">{{ st.d }}</p></div></div>
+                </sc-for>
               </div>
             </sc-for>
           </div>
         </div>
       </section>
 
-      <!-- 4. the money -->
-      <section id="sa-money" class="sa-sec sa-dark" style="scroll-margin-top:80px">
-        <span class="sa-orb" style="top:-140px;left:-120px;width:460px;height:460px;background:radial-gradient(circle,{{ auto.accentGlow }},transparent 70%)"></span>
+      <!-- 04 numbers -->
+      <section id="sa-money" class="sa-sec sa-ink" style="scroll-margin-top:72px">
         <div class="sa-wrap">
-          <div data-reveal style="margin-bottom:34px">
-            <div class="sa-eyebrow"><span style="position:relative;width:8px;height:8px"><span style="position:absolute;inset:0;border-radius:50%;background:#36C281"></span><span class="se-anim" style="position:absolute;inset:0;border-radius:50%;background:#36C281;animation:sePing 2s ease-out infinite"></span></span>How the money works</div>
+          <div class="sa-r" data-sa style="max-width:760px;margin-bottom:clamp(40px,5vw,64px)">
+            <div class="sa-kick"><b>04</b><i></i><span>How the money works</span></div>
             <h2 class="sa-h2">{{ auto.result.title }}</h2>
-            <p class="sa-lead">{{ auto.result.intro }}</p>
+            <p class="sa-p" style="margin-top:20px">{{ auto.result.intro }}</p>
           </div>
-          <div class="sa-money">
-            <div data-reveal class="sa-ledger">
-              <sc-for list="{{ auto.ledger }}" as="lg" hint-placeholder-count="9">
-                <div class="sa-lrow">
-                  <div class="sa-lrow-l">{{ lg.l }}</div>
-                  <div class="sa-lrow-v" style="color:{{ lg.color }}">{{ lg.v }}</div>
-                  <div class="sa-lrow-n">{{ lg.n }}</div>
-                  <div class="sa-bar"><i style="width:{{ lg.w }};background:{{ lg.barBg }};transition-delay:{{ lg.delay }}"></i></div>
+          <div class="sa-stmt">
+            <div class="sa-r" data-sa>
+              <table class="sa-tbl">
+                <thead><tr><th>Line</th><th>Amount</th></tr></thead>
+                <tbody>
+                  <sc-for list="{{ auto.ledger }}" as="lg" hint-placeholder-count="10">
+                    <tr><td><div class="sa-l">{{ lg.l }}</div><sc-if value="{{ lg.n }}"><div class="sa-n">{{ lg.n }}</div></sc-if><span class="sa-trk"><i style="width:{{ lg.w }};background:{{ lg.bar }};transition-delay:{{ lg.delay }}"></i></span></td><td class="sa-v {{ lg.cls }}">{{ lg.v }}</td></tr>
+                  </sc-for>
+                  <tr class="sa-total"><td><div class="sa-l" style="font-weight:700">Net profit</div><div class="sa-n">{{ auto.result.netNote }}</div></td><td class="sa-v sa-pos" style="font-size:1.25rem">{{ auto.result.netLabel }}</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="sa-side sa-r" data-sa style="top:100px">
+              <div class="sa-panel">
+                <div class="sa-xs">Net profit</div>
+                <div class="sa-num" style="font-size:clamp(2.4rem,4vw,3rem);margin-top:8px" data-count="{{ auto.result.net }}" data-prefix="$" data-comma="1" data-dec="2">{{ auto.result.netLabel }}</div>
+                <div class="sa-xs" style="margin-top:8px">{{ auto.result.margin }} margin on sales</div>
+                <div class="sa-splitbar"><i style="background:#6FE0A8"></i><i style="background:var(--ac2)"></i></div>
+                <div style="display:grid;gap:12px">
+                  <div style="display:flex;justify-content:space-between;gap:10px;font-size:14px"><span style="display:flex;align-items:center;gap:8px;color:var(--fg2)"><i style="width:8px;height:8px;border-radius:2px;background:#6FE0A8;display:block"></i>Store owner, 50%</span><b>{{ auto.result.owner }}</b></div>
+                  <div style="display:flex;justify-content:space-between;gap:10px;font-size:14px"><span style="display:flex;align-items:center;gap:8px;color:var(--fg2)"><i style="width:8px;height:8px;border-radius:2px;background:var(--ac2);display:block"></i>ShopIn Ecom, 50%</span><b>{{ auto.result.us }}</b></div>
                 </div>
+                <hr class="sa-rule" style="margin:22px 0"/>
+                <p class="sa-sm" style="font-size:14px">Typical {{ auto.name }} stores make <b style="color:#fff">{{ auto.marginRange }}</b> on sales before the split, so your half is an estimated <b style="color:#fff">{{ auto.takeRange }}</b> of sales.</p>
+              </div>
+              <p class="sa-xs" style="margin-top:16px">{{ auto.result.disc }}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 terms -->
+      <section class="sa-sec">
+        <div class="sa-wrap">
+          <div class="sa-cols">
+            <div class="sa-side sa-r" data-sa>
+              <div class="sa-kick"><b>05</b><i></i><span>{{ auto.name }} at a glance</span></div>
+              <h2 class="sa-h2">The essentials, on one page.</h2>
+              <p class="sa-p" style="margin-top:20px">What it takes to start, what you pay for, and what you never pay for.</p>
+            </div>
+            <dl class="sa-dl sa-stag" data-sa>
+              <sc-for list="{{ auto.glance }}" as="g" hint-placeholder-count="9">
+                <div><dt>{{ g.k }}</dt><dd>{{ g.v }}</dd></div>
               </sc-for>
-              <div class="sa-net">
-                <div><div style="font-size:12.5px;color:#9FE8C4;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px">= Net profit</div><div style="font-size:13px;color:#C9F5DF">{{ auto.result.netNote }}</div></div>
-                <div class="sa-num" style="font-size:clamp(1.8rem,4vw,2.4rem);color:#7CF0B6" data-count="{{ auto.result.net }}" data-prefix="$" data-comma="1" data-dec="2">{{ auto.result.netLabel }}</div>
-              </div>
-            </div>
-            <div data-reveal="right" class="sa-split">
-              <div style="font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:rgba(255,255,255,.85)">The 50 / 50 split</div>
-              <div style="position:relative;width:200px;height:200px">
-                <svg viewBox="0 0 140 140" width="200" height="200" style="transform:rotate(-90deg)">
-                  <circle cx="70" cy="70" r="54" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="14"/>
-                  <circle class="sa-arc" cx="70" cy="70" r="54" stroke="#7CF0B6"/>
-                  <circle class="sa-arc sa-arc2" cx="70" cy="70" r="54" stroke="{{ auto.accent2 }}" style="transform:rotate(180deg);transform-origin:70px 70px"/>
-                </svg>
-                <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><div class="sa-num" style="font-size:2.4rem">50%</div><div style="font-size:12px;color:#D7D5EC">each, on profit only</div></div>
-              </div>
-              <div style="display:grid;gap:10px;width:100%">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;background:rgba(255,255,255,.08);border-radius:14px;padding:12px 14px"><span style="display:flex;align-items:center;gap:8px;font-size:13.5px"><i style="width:10px;height:10px;border-radius:3px;background:#7CF0B6;display:block"></i>Store owner</span><b class="sa-num" style="font-size:1.2rem">{{ auto.result.owner }}</b></div>
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;background:rgba(255,255,255,.08);border-radius:14px;padding:12px 14px"><span style="display:flex;align-items:center;gap:8px;font-size:13.5px"><i style="width:10px;height:10px;border-radius:3px;background:{{ auto.accent2 }};display:block"></i>ShopIn Ecom</span><b class="sa-num" style="font-size:1.2rem">{{ auto.result.us }}</b></div>
-              </div>
-              <div style="font-size:13px;line-height:1.55;color:#D7D5EC">Typical stores make <b style="color:#fff">{{ auto.marginRange }}</b> on sales before the split, so your half is an estimated <b style="color:#fff">{{ auto.takeRange }}</b> of sales.</div>
-            </div>
+            </dl>
           </div>
-          <p class="sa-disc" style="margin:22px 0 0;max-width:none">{{ auto.result.disc }}</p>
-        </div>
-      </section>
-
-      <!-- 5. costs + requirements -->
-      <section class="sa-sec" style="background:#fff">
-        <div class="sa-wrap">
-          <div data-reveal style="margin-bottom:34px">
-            <div class="sa-eyebrow">{{ auto.name }} at a glance</div>
-            <h2 class="sa-h2">The essentials, on one page.</h2>
-            <p class="sa-lead">What it takes to start, what you pay for and what you never pay for.</p>
+          <div class="sa-g3">
+            <div class="sa-r" data-sa><h3 class="sa-h3" style="margin-bottom:16px">What you need to start</h3><ul class="sa-bul"><sc-for list="{{ auto.needs }}" as="n" hint-placeholder-count="4"><li>{{ n }}</li></sc-for></ul></div>
+            <div class="sa-r" data-sa><h3 class="sa-h3" style="margin-bottom:16px">What you pay for</h3><ul class="sa-bul"><sc-for list="{{ auto.payFor }}" as="n" hint-placeholder-count="4"><li>{{ n }}</li></sc-for></ul></div>
+            <div class="sa-r" data-sa><h3 class="sa-h3" style="margin-bottom:16px">What you never pay</h3><ul class="sa-bul no"><sc-for list="{{ auto.noPay }}" as="n" hint-placeholder-count="4"><li>{{ n }}</li></sc-for></ul></div>
           </div>
-          <div class="sa-glance">
-            <sc-for list="{{ auto.glance }}" as="g" hint-placeholder-count="8">
-              <div data-reveal class="sa-gl">
-                <span class="sa-ico" style="width:40px;height:40px;border-radius:12px">{{ g.ico }}</span>
-                <div><div class="sa-gl-k">{{ g.k }}</div><div class="sa-gl-v">{{ g.v }}</div></div>
-              </div>
-            </sc-for>
-          </div>
-          <div class="sa-pay">
-            <div data-reveal="left" style="border-radius:22px;padding:clamp(22px,3vw,30px);background:var(--mist);border:1px solid var(--line)">
-              <div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:1.2rem;color:var(--ink);margin-bottom:10px">What you need to get started</div>
-              <sc-for list="{{ auto.needs }}" as="n" hint-placeholder-count="4"><div class="sa-li"><span class="sa-tick" style="background:var(--acs);color:var(--acd)"><svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>{{ n }}</div></sc-for>
-            </div>
-            <div data-reveal="right" style="display:grid;gap:16px">
-              <div style="border-radius:22px;padding:clamp(22px,3vw,30px);background:#fff;border:1px solid var(--line)">
-                <div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:1.2rem;color:var(--ink);margin-bottom:10px">What you pay for</div>
-                <sc-for list="{{ auto.payFor }}" as="n" hint-placeholder-count="4"><div class="sa-li"><span class="sa-tick" style="background:#FFF3DD;color:#B36B00"><svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>{{ n }}</div></sc-for>
-              </div>
-              <div style="border-radius:22px;padding:clamp(22px,3vw,30px);background:linear-gradient(150deg,rgba(54,194,129,.1),#fff);border:1px solid rgba(31,138,91,.25)">
-                <div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:1.2rem;color:var(--ink);margin-bottom:10px">What you never pay</div>
-                <sc-for list="{{ auto.noPay }}" as="n" hint-placeholder-count="4"><div class="sa-li"><span class="sa-tick" style="background:rgba(31,138,91,.14);color:#15724A"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>{{ n }}</div></sc-for>
-              </div>
-            </div>
-          </div>
-          <div data-reveal class="sa-callout">
-            <div style="display:flex;gap:14px;align-items:center"><span class="sa-ico" style="background:{{ auto.cross.grad }}">{{ auto.cross.ico }}</span><div><div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:1.08rem;color:var(--ink)">{{ auto.cross.t }}</div><div style="font-size:14px;line-height:1.5;color:var(--ink-soft);max-width:620px;margin-top:3px">{{ auto.cross.d }}</div></div></div>
-            <a href="{{ auto.cross.href }}" onClick="{{ go }}" class="sa-btn" style="background:var(--ink);color:#fff;padding:12px 20px;font-size:14.5px">{{ auto.cross.cta }} <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h9m0 0L8.5 4.5M12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="sa-cross sa-r" data-sa>
+            <div style="max-width:720px"><h3 class="sa-h3">{{ auto.cross.t }}</h3><p class="sa-sm" style="margin-top:6px">{{ auto.cross.d }}</p></div>
+            <a href="{{ auto.cross.href }}" onClick="{{ go }}" class="sa-link">{{ auto.cross.cta }} <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h9m0 0L8.5 4.5M12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
         </div>
       </section>
 
-      <!-- 6. team -->
-      <section class="sa-sec sa-dark">
-        <div class="sa-grid-bg"></div>
-        <div class="sa-wrap">
-          <div data-reveal style="margin-bottom:34px">
-            <div class="sa-eyebrow">The team behind your store</div>
-            <h2 class="sa-h2">Each department has one job. You have one contact.</h2>
-            <p class="sa-lead">ShopIn Ecom is based in Dallas, Texas. Our operations team in Pakistan runs the day-to-day work on every store, and your account manager keeps it all moving.</p>
+      <!-- 06 team -->
+      <section class="sa-sec sa-alt">
+        <div class="sa-wrap sa-cols">
+          <div class="sa-side sa-r" data-sa>
+            <div class="sa-kick"><b>06</b><i></i><span>The team behind your store</span></div>
+            <h2 class="sa-h2">One contact. A whole department behind it.</h2>
+            <p class="sa-p" style="margin-top:20px">Our company is based in Dallas, Texas. Our operations team in Pakistan runs the day-to-day work on every store. Each department has one job and hands the work to the next.</p>
           </div>
-          <div class="sa-team">
-            <div data-reveal class="sa-hub">
-              <span class="sa-orb" style="top:-80px;right:10%;width:240px;height:240px;background:radial-gradient(circle,{{ auto.accentGlow }},transparent 70%)"></span>
-              <div style="position:relative;display:flex;gap:16px;align-items:center">
-                <span class="sa-ico" style="width:56px;height:56px;border-radius:16px;animation:saPulseRing 2.4s ease-out infinite">{{ auto.hubIco }}</span>
-                <div><div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:1.25rem">Your named account manager</div><div style="font-size:14.5px;color:#C2C0DE;line-height:1.5;margin-top:3px;max-width:520px">You never chase five departments. Your account manager answers for your store.</div></div>
-              </div>
-              <a href="mailto:Support@shopinecom.com" class="sa-btn sa-btn-ghost" style="position:relative;padding:12px 18px;font-size:14px">Support@shopinecom.com</a>
+          <div>
+            <div class="sa-lead sa-r" data-sa>
+              <div><div class="sa-xs" style="margin-bottom:4px">Your point of contact</div><h3 class="sa-h3">A named account manager</h3><p class="sa-sm" style="margin-top:6px;max-width:420px">You never chase five departments. Your account manager answers for your store.</p></div>
+              <a href="mailto:Support@shopinecom.com" class="sa-link">Support@shopinecom.com</a>
             </div>
-            <div class="sa-contents sa-swipe">
-            <sc-for list="{{ auto.teamList }}" as="tm" hint-placeholder-count="7">
-              <div data-reveal class="sa-tcard">
-                <span class="sa-tcard-n">{{ tm.n }}</span>
-                <span class="sa-ico">{{ tm.ico }}</span>
-                <div class="sa-tcard-t">{{ tm.t }}</div>
-                <p class="sa-tcard-d">{{ tm.d }}</p>
-              </div>
-            </sc-for>
-            </div>
-          </div>
-          <p class="sa-hint"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h9m0 0L8.5 4.5M12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Swipe for more</p>
-        </div>
-      </section>
-
-      <!-- 7. portal + ERP + payments -->
-      <section class="sa-sec" style="background-color:var(--mist);background-image:radial-gradient(circle at -60px 10%,var(--acs),transparent 42%)">
-        <div class="sa-wrap">
-          <div data-reveal style="margin-bottom:30px">
-            <div class="sa-eyebrow">Our ERP and your client portal</div>
-            <h2 class="sa-h2">Your store, fully visible, every day.</h2>
-            <p class="sa-lead">Our own ERP connects your store, the warehouses, our team and our accounts. It does the bookkeeping automatically, and your portal shows you the results. Tap a tab to look inside.</p>
-          </div>
-          <div data-reveal="zoom" data-portal class="sa-portal">
-            <div class="sa-pbar"><i style="background:#FF6058"></i><i style="background:#FFBD2E"></i><i style="background:#28C840"></i><span style="margin-left:10px;font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">ShopIn Ecom client portal · {{ auto.name }} store</span></div>
-            <div class="sa-ptabs" role="tablist" aria-label="Client portal tabs">
-              <sc-for list="{{ auto.portalTabs }}" as="pt" hint-placeholder-count="9">
-                <button type="button" role="tab" aria-selected="{{ pt.sel }}" class="sa-ptab {{ pt.cls }}" onClick="{{ pt.pick }}">{{ pt.ico }}{{ pt.t }}</button>
+            <div class="sa-list sa-stag" data-sa>
+              <sc-for list="{{ auto.teamList }}" as="tm" hint-placeholder-count="8">
+                <div class="sa-item"><div class="sa-item-n">{{ tm.n }}</div><div><h3 class="sa-h3" style="font-size:1.08rem">{{ tm.t }}</h3><p class="sa-sm" style="margin-top:6px">{{ tm.d }}</p></div></div>
               </sc-for>
             </div>
-            <div class="sa-ppanel" role="tabpanel" key="{{ auto.portal.t }}">
-              <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px"><span class="sa-ico" style="width:40px;height:40px;border-radius:12px">{{ auto.portal.ico }}</span><div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:1.35rem;color:var(--ink)">{{ auto.portal.t }}</div></div>
-              <p style="font-size:15px;line-height:1.6;color:var(--ink-soft);margin:0;max-width:560px">{{ auto.portal.d }}</p>
-              <div class="sa-mock">
-                <sc-if value="{{ auto.portal.isBars }}">
-                  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:700"><span>{{ auto.portal.mockTitle }}</span><span class="sa-chip" style="background:rgba(31,138,91,.12);color:#15724A">Live</span></div>
-                  <div class="sa-mbars"><sc-for list="{{ auto.portal.bars }}" as="b"><i style="height:{{ b.h }};animation-delay:{{ b.d }}"></i></sc-for></div>
-                </sc-if>
-                <sc-if value="{{ auto.portal.isRows }}">
-                  <div style="font-size:12px;color:var(--muted);font-weight:700;margin-bottom:4px">{{ auto.portal.mockTitle }}</div>
-                  <sc-for list="{{ auto.portal.rows }}" as="mr"><div class="sa-mrow" style="animation-delay:{{ mr.d }}"><span style="width:8px;height:8px;border-radius:50%;background:{{ mr.dot }};flex-shrink:0"></span><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ mr.a }}</span><span class="sa-chip" style="background:{{ mr.chipBg }};color:{{ mr.chipCol }}">{{ mr.b }}</span></div></sc-for>
-                </sc-if>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07 portal -->
+      <section class="sa-sec">
+        <div class="sa-wrap">
+          <div class="sa-cols" style="align-items:end">
+            <div class="sa-r" data-sa>
+              <div class="sa-kick"><b>07</b><i></i><span>Our ERP and client portal</span></div>
+              <h2 class="sa-h2">Your store, fully visible, every day.</h2>
+            </div>
+            <p class="sa-p sa-r" data-sa>Our own ERP connects your store, the warehouses, our team and our accounts. It does the bookkeeping automatically, and your client portal shows you the results. Select a tab to see what each one holds.</p>
+          </div>
+          <div class="sa-app sa-r" data-sa data-portal>
+            <div class="sa-app-bar"><i></i><i></i><i></i><span class="sa-xs sa-app-t" style="margin-left:12px">Client portal · {{ auto.name }} store</span><span class="sa-xs" style="margin-left:auto">Illustrative sample data</span></div>
+            <div class="sa-app-g">
+              <div class="sa-nav" role="tablist" aria-label="Client portal tabs">
+                <sc-for list="{{ auto.portalTabs }}" as="pt" hint-placeholder-count="9">
+                  <button type="button" role="tab" aria-selected="{{ pt.sel }}" class="sa-tab {{ pt.cls }}" onClick="{{ pt.pick }}">{{ pt.ico }}{{ pt.t }}</button>
+                </sc-for>
               </div>
-              <div class="sa-prog"><i key="{{ auto.portal.t }}"></i></div>
+              <div class="sa-main" role="tabpanel">
+                <div class="sa-main-in" key="{{ auto.portal.t }}">
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px">
+                    <div><div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:1.35rem;letter-spacing:-.015em">{{ auto.portal.t }}</div><p class="sa-sm" style="margin-top:6px;max-width:520px;font-size:14px">{{ auto.portal.d }}</p></div>
+                    <sc-if value="{{ auto.portal.action }}"><span style="flex-shrink:0;font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:7px;box-shadow:inset 0 0 0 1px #DDDBE4;color:#2A2640">{{ auto.portal.action }}</span></sc-if>
+                  </div>
+                  <sc-if value="{{ auto.portal.isBars }}">
+                    <div class="sa-kpis"><sc-for list="{{ auto.portal.kpis }}" as="k"><div><div class="sa-xs">{{ k.l }}</div><div class="sa-num" style="font-size:1.45rem;margin-top:6px;color:#16112A">{{ k.v }}</div></div></sc-for></div>
+                    <div class="sa-spark"><sc-for list="{{ auto.portal.bars }}" as="b"><i style="height:{{ b.h }};animation-delay:{{ b.d }}"></i></sc-for></div>
+                  </sc-if>
+                  <sc-if value="{{ auto.portal.isRows }}">
+                    <table class="sa-mt"><thead><tr><th>{{ auto.portal.mockTitle }}</th><th>Status</th></tr></thead><tbody>
+                      <sc-for list="{{ auto.portal.rows }}" as="mr"><tr style="animation-delay:{{ mr.d }}"><td>{{ mr.a }}</td><td><span class="sa-tag" style="color:{{ mr.col }}">{{ mr.b }}</span></td></tr></sc-for>
+                    </tbody></table>
+                  </sc-if>
+                </div>
+              </div>
             </div>
           </div>
-          <div class="sa-erp sa-swipe">
+          <div class="sa-feat sa-stag" data-sa>
             <sc-for list="{{ auto.erpList }}" as="e" hint-placeholder-count="6">
-              <div data-reveal><span class="sa-ico" style="width:38px;height:38px;border-radius:11px">{{ e.ico }}</span><div><div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:1rem;color:var(--ink);margin-bottom:4px">{{ e.t }}</div><div style="font-size:13.8px;line-height:1.5;color:var(--muted)">{{ e.d }}</div></div></div>
+              <div><h3 class="sa-h3" style="font-size:1.02rem">{{ e.t }}</h3><p class="sa-sm" style="margin-top:6px;font-size:14.5px">{{ e.d }}</p></div>
             </sc-for>
           </div>
-          <p class="sa-hint"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h9m0 0L8.5 4.5M12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Swipe for more</p>
-          <div data-reveal style="margin-top:clamp(40px,5vw,56px);border-radius:24px;padding:clamp(22px,3vw,32px);background:#fff;border:1px solid var(--line)">
-            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:20px">
-              <div><div class="sa-eyebrow" style="margin-bottom:8px">Invoicing and payments</div><div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:clamp(1.3rem,2.4vw,1.7rem);color:var(--ink);line-height:1.15">Clear invoices, simple payments.</div></div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ auto.payMethods }}" as="pm"><span class="sa-chip" style="background:var(--mist);color:var(--ink);border:1px solid var(--line);padding:7px 12px;font-size:12.5px">{{ pm }}</span></sc-for></div>
+          <div class="sa-r" data-sa style="margin-top:clamp(56px,7vw,88px)">
+            <div class="sa-cols" style="align-items:end">
+              <h3 class="sa-h2" style="font-size:clamp(1.6rem,2.6vw,2.1rem)">Clear invoices, simple payments.</h3>
+              <p class="sa-sm">Pay by the secure Stripe link on each invoice, or by Zelle or ACH and upload your proof of payment in the portal. Payments are matched and marked paid automatically, and reminders reach you by email and WhatsApp.</p>
             </div>
-            <div class="sa-rhythm">
+            <div class="sa-steps3">
               <sc-for list="{{ auto.rhythm }}" as="rh" hint-placeholder-count="3">
-                <div class="sa-rh"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span style="width:30px;height:30px;border-radius:9px;background:var(--acs);color:var(--acd);display:flex;align-items:center;justify-content:center;font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:14px">{{ rh.n }}</span><b style="font-family:'Cabinet Grotesk',sans-serif;font-size:1rem;color:var(--ink)">{{ rh.t }}</b></div><div style="font-size:14px;line-height:1.55;color:var(--muted)">{{ rh.d }}</div></div>
+                <div><div class="sa-xs" style="font-weight:600;color:var(--ac)">{{ rh.n }}</div><h3 class="sa-h3" style="font-size:1.05rem;margin-top:8px">{{ rh.t }}</h3><p class="sa-sm" style="margin-top:6px;font-size:14.5px">{{ rh.d }}</p></div>
               </sc-for>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 8. proof -->
+      <!-- 08 proof -->
       <sc-if value="{{ auto.hasProof }}">
-      <section class="sa-sec sa-dark">
-        <span class="sa-orb" style="top:-120px;right:-100px;width:440px;height:440px;background:radial-gradient(circle,{{ auto.accentGlow }},transparent 70%)"></span>
+      <section class="sa-sec sa-alt">
         <div class="sa-wrap">
-          <div data-reveal style="margin-bottom:30px">
-            <div class="sa-eyebrow"><span style="position:relative;width:8px;height:8px"><span style="position:absolute;inset:0;border-radius:50%;background:#36C281"></span><span class="se-anim" style="position:absolute;inset:0;border-radius:50%;background:#36C281;animation:sePing 2s ease-out infinite"></span></span>Seller dashboards</div>
-            <h2 class="sa-h2">Stores we run. Numbers we <span class="se-gradtext">grow.</span></h2>
-            <p class="sa-lead">Screenshots and screen recordings from {{ auto.name }} seller dashboards of stores we manage.</p>
+          <div class="sa-cols" style="align-items:end">
+            <div class="sa-r" data-sa>
+              <div class="sa-kick"><b>08</b><i></i><span>Seller dashboards</span></div>
+              <h2 class="sa-h2">Stores we run, straight from {{ auto.name }}.</h2>
+            </div>
+            <p class="sa-p sa-r" data-sa>Screenshots and screen recordings from the {{ auto.name }} seller dashboards of stores we manage.</p>
           </div>
-          <div class="sa-proof sa-swipe">
+          <div class="sa-proof sa-stag" data-sa>
             <sc-for list="{{ auto.proofImgs }}" as="pi">
-              <div data-reveal="zoom" class="sa-shot">
-                <div style="position:relative;aspect-ratio:{{ pi.ratio }};overflow:hidden;background:#0a0716">
-                  <sc-if value="{{ pi.src }}"><img data-src="{{ pi.src }}" alt="Seller dashboard screenshot: {{ pi.v }} {{ pi.l }}" loading="lazy" style="width:100%;height:100%;object-fit:contain;object-position:top;display:block"/></sc-if>
-                  <span style="position:absolute;top:11px;left:11px;display:inline-flex;align-items:center;gap:6px;background:rgba(13,9,24,.72);color:#fff;font-size:10px;font-weight:700;letter-spacing:.05em;padding:5px 9px;border-radius:7px"><span style="width:6px;height:6px;border-radius:50%;background:#36C281"></span>LIVE</span>
-                </div>
-                <div style="padding:16px 18px 18px">
-                  <div class="sa-num" style="font-size:clamp(1.5rem,3vw,1.9rem);color:#fff;margin-bottom:8px">{{ pi.v }}</div>
-                  <div style="font-size:12.5px;color:#C2C0DE;line-height:1.35">{{ pi.l }}</div>
-                </div>
-              </div>
+              <figure class="sa-shot" style="margin:0">
+                <div class="sa-shot-img" style="aspect-ratio:{{ pi.ratio }}"><sc-if value="{{ pi.src }}"><img data-src="{{ pi.src }}" alt="Seller dashboard screenshot: {{ pi.v }} {{ pi.l }}" loading="lazy" style="width:100%;height:100%;object-fit:contain;object-position:top;display:block"/></sc-if></div>
+                <figcaption style="padding:16px 18px 18px;border-top:1px solid var(--rule)"><div class="sa-num" style="font-size:1.45rem">{{ pi.v }}</div><div class="sa-xs" style="margin-top:6px">{{ pi.l }}</div></figcaption>
+              </figure>
             </sc-for>
           </div>
           <sc-if value="{{ auto.hasVideo }}">
-          <div data-reveal class="se-proofvids" style="display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:18px">
+          <div class="sa-vids sa-r" data-sa>
             <sc-for list="{{ auto.proofVideoList }}" as="pv">
-              <div class="se-vid" style="flex:1 1 min(260px,100%);max-width:420px;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#0a0716">
-                <sc-if value="{{ pv.src }}"><video data-src="{{ pv.src }}" controls playsinline preload="metadata" aria-label="Sales proof video" style="width:100%;height:100%;object-fit:cover;display:block;background:#0a0716"></video></sc-if>
+              <div style="aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--rule);background:#0C0A14">
+                <sc-if value="{{ pv.src }}"><video data-src="{{ pv.src }}" controls playsinline preload="metadata" aria-label="Sales proof video" style="width:100%;height:100%;object-fit:cover;display:block"></video></sc-if>
               </div>
             </sc-for>
           </div>
@@ -1913,17 +1882,18 @@
       </section>
       </sc-if>
 
-      <!-- 9. FAQ -->
-      <section class="sa-sec" style="background:#fff">
-        <div class="sa-wrap">
-          <div data-reveal style="margin-bottom:30px">
-            <div class="sa-eyebrow">Questions</div>
+      <!-- 09 faq -->
+      <section class="sa-sec">
+        <div class="sa-wrap sa-cols">
+          <div class="sa-side sa-r" data-sa>
+            <div class="sa-kick"><b>09</b><i></i><span>Questions</span></div>
             <h2 class="sa-h2">Frequently asked questions.</h2>
+            <p class="sa-p" style="margin-top:20px">Anything else, ask us directly at <a href="mailto:Support@shopinecom.com" style="color:var(--fg);font-weight:600">Support@shopinecom.com</a> or <a href="tel:+16829070853" style="color:var(--fg);font-weight:600;white-space:nowrap">+1 682 907 0853</a>.</p>
           </div>
-          <div class="sa-faq">
+          <div class="sa-faq sa-stag" data-sa>
             <sc-for list="{{ auto.faqList }}" as="f" hint-placeholder-count="8">
-              <div data-reveal class="sa-qbox" style="border-color:{{ f.border }}">
-                <button type="button" class="sa-q" aria-expanded="{{ f.exp }}" onClick="{{ f.toggle }}">{{ f.q }}<span class="sa-qplus" style="background:{{ f.plusBg }};color:{{ f.plusCol }};transform:rotate({{ f.rot }})"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button>
+              <div class="sa-qb">
+                <button type="button" class="sa-q" aria-expanded="{{ f.exp }}" onClick="{{ f.toggle }}">{{ f.q }}<svg width="18" height="18" viewBox="0 0 16 16" fill="none" style="transform:rotate({{ f.rot }})"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
                 <sc-if value="{{ f.open }}"><p class="sa-a">{{ f.a }}</p></sc-if>
               </div>
             </sc-for>
@@ -1931,24 +1901,22 @@
         </div>
       </section>
 
-      <!-- 10. final CTA -->
-      <section style="background:linear-gradient(150deg,var(--ac) 0%,#3A3680 55%,#16112A 100%);color:#fff;padding:clamp(64px,10vw,112px) 0;position:relative;overflow:hidden">
-        <span class="sa-orb" style="top:-120px;left:15%;width:620px;height:520px;background:radial-gradient(circle,rgba(255,255,255,.18),transparent 65%)"></span>
-        <div class="sa-wrap" style="max-width:1000px;text-align:center">
-          <div data-reveal>
-            <h2 style="font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:clamp(2.1rem,5vw,3.6rem);line-height:1.02;letter-spacing:-.035em;margin:0 0 16px">Ready to start your {{ auto.name }} store?</h2>
-            <p style="font-size:clamp(1.02rem,1.5vw,1.2rem);line-height:1.6;color:rgba(255,255,255,.88);margin:0 auto;max-width:620px">Three steps, and our team takes it from there.</p>
+      <!-- cta -->
+      <section class="sa-sec sa-alt">
+        <div class="sa-wrap">
+          <div class="sa-cols" style="align-items:end">
+            <h2 class="sa-h1 sa-r" data-sa style="font-size:clamp(2.4rem,5vw,4.2rem)">Ready to start your {{ auto.name }} store?</h2>
+            <div class="sa-r" data-sa style="display:flex;flex-wrap:wrap;gap:12px">
+              <a href="/contact" onClick="{{ go }}" class="sa-btn sa-btn-pri">Book an onboarding call <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3 8h9m0 0L8.5 4.5M12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              <a href="tel:+16829070853" class="sa-btn sa-btn-line">Call +1 682 907 0853</a>
+            </div>
           </div>
-          <div class="sa-next">
+          <div class="sa-steps3 sa-stag" data-sa>
             <sc-for list="{{ auto.nextSteps }}" as="nx" hint-placeholder-count="3">
-              <div data-reveal="zoom" class="sa-nx"><div class="sa-num" style="font-size:2.2rem;color:rgba(255,255,255,.4);margin-bottom:10px">{{ nx.n }}</div><div style="font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:1.12rem;margin-bottom:6px">{{ nx.t }}</div><div style="font-size:14px;line-height:1.55;color:rgba(255,255,255,.82)">{{ nx.d }}</div></div>
+              <div><div class="sa-xs" style="font-weight:600;color:var(--ac)">{{ nx.n }}</div><h3 class="sa-h3" style="margin-top:8px">{{ nx.t }}</h3><p class="sa-sm" style="margin-top:6px">{{ nx.d }}</p></div>
             </sc-for>
           </div>
-          <div data-reveal style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
-            <a href="/contact" onClick="{{ go }}" class="sa-btn sa-btn-white">Book your onboarding call <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3 8h9m0 0L8.5 4.5M12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            <a href="tel:+16829070853" class="sa-btn sa-btn-ghost">Call +1 682 907 0853</a>
-          </div>
-          <p class="sa-disc" style="color:rgba(255,255,255,.72)">{{ auto.disclaimer }}</p>
+          <p class="sa-xs" style="margin-top:48px;max-width:860px">{{ auto.disclaimer }}</p>
         </div>
       </section>
     </div>
@@ -3202,6 +3170,7 @@ class Component extends DCLogic {
             el.style.transform = 'translate3d(0,' + (-center * sp).toFixed(1) + 'px,0)';
           });
         }
+        try { this.saProgress(); } catch (e) {}
         if (this.state.route && this.state.route.name === 'service') {
           const ids = ['svc-overview', 'svc-manage', 'svc-process', 'svc-results', 'svc-faqs'];
           let act = '';
@@ -3345,6 +3314,32 @@ class Component extends DCLogic {
       else { this._io.observe(el); }
     });
     try { this.initCounters(reduce); } catch (e) {}
+    try { this.initSa(reduce); } catch (e) {}
+  }
+
+  initSa(reduce) {
+    if (!this._root) return;
+    const els = this._root.querySelectorAll('[data-sa]');
+    if (this._saIo) this._saIo.disconnect();
+    if (reduce || typeof IntersectionObserver === 'undefined') { els.forEach(el => el.classList.add('is-in')); this.saProgress(); return; }
+    this._saIo = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); this._saIo.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    els.forEach(el => { if (!el.classList.contains('is-in')) this._saIo.observe(el); });
+    clearTimeout(this._saFallback);
+    this._saFallback = setTimeout(() => { els.forEach(el => { if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('is-in'); }); }, 1200);
+    this.saProgress();
+  }
+
+  saProgress() {
+    if (!this._root) return;
+    const vh = window.innerHeight || 800;
+    this._root.querySelectorAll('[data-progress]').forEach(tl => {
+      const r = tl.getBoundingClientRect();
+      const p = Math.max(0, Math.min(1, (vh * 0.6 - r.top) / (r.height || 1)));
+      tl.style.setProperty('--p', p.toFixed(3));
+      tl.querySelectorAll('.sa-st').forEach(st => { const on = st.getBoundingClientRect().top < vh * 0.6; if (on !== st.classList.contains('on')) st.classList.toggle('on', on); });
+    });
   }
 
   enhanceInteractions() {
@@ -3977,8 +3972,8 @@ class Component extends DCLogic {
       'walmart-seller-management': {
         ...shared, name:'Walmart',
         key:'walmart', accent:'#0071DC', accentDeep:'#005EA6', accent2:'#FFC220', accentSoft:'rgba(0,113,220,.1)', accentGlow:'rgba(0,113,220,.45)', logoKey:'walmart',
-        badge:'Walmart partner program · Dallas, Texas',
-        heroTitle1:'Your Walmart store, run for you.', heroTitle2:'Profit split 50/50.',
+        badge:'Walmart partner program, ShopIn Ecom Inc., Dallas, Texas',
+        heroTitle1:'We run your Walmart store.', heroTitle2:'You keep half the profit.', whyTitle:'Why store owners choose us for Walmart.',
         heroSub:'ShopIn Ecom builds, runs and grows a wholesale Walmart store for your LLC. You fund the inventory, Walmart Fulfillment Services ships the orders, and we only earn once your store is in profit.',
         heroStats:[{v:'$3,000',l:'initial investment, spent on your first inventory'},{v:'$10,000',l:'minimum capital available'},{v:'18-25%',l:'typical profit margin, before profit share'},{v:'9-12.5%',l:'your estimated take-home, share of sales'},{v:'50%',l:'profit share, only on profit'}],
         marginRange:'18 to 25%', takeRange:'9 to 12.5%',
@@ -3992,7 +3987,7 @@ class Component extends DCLogic {
           {ic:'shield',t:'Losses are carried, never billed',d:'A payout that ends at a loss carries into the next one. Our share is only charged on real, net profit.'},
           {ic:'eye',t:'Full transparency',d:'Your portal shows inventory, orders, invoices and profit sheets, with every cost line visible.'}
         ],
-        ribbon:[{k:'You',t:'Fund the inventory',ic:'money'},{k:'Our team',t:'Hunt, source, list and sell',ic:'team'},{k:'Together',t:'Split the profit 50/50',ic:'check'}],
+        ribbon:[{t:'You fund the inventory',d:'You start with $3,000 and keep at least $10,000 available. The Walmart seller account belongs to your LLC, and so does every unit you fund.'},{t:'Our team runs the store',d:'Product hunting, sourcing, listing, pricing, customer support and accounting. Walmart Fulfillment Services picks, packs and ships the orders.'},{t:'We split the profit 50/50',d:'An accountant reviews the profit sheet for every Walmart payout. We invoice our 50% only once your store is in profit, and a loss is carried forward, never billed.'}],
         phases:[
           {t:'Getting started', steps:[
             {t:'Onboarding call',d:'We explain the model and confirm you qualify: an LLC at least six months old and at least $10,000 available.'},
@@ -4103,8 +4098,8 @@ class Component extends DCLogic {
       'ebay-store-management': {
         ...shared, name:'eBay',
         key:'ebay', accent:'#0064D2', accentDeep:'#0052AD', accent2:'#F5AF02', accentSoft:'rgba(0,100,210,.1)', accentGlow:'rgba(229,50,56,.35)', logoKey:'ebay',
-        badge:'eBay partner program · Dallas, Texas',
-        heroTitle1:'A wholesale eBay store, run for you.', heroTitle2:'Start with $3,000.',
+        badge:'eBay partner program, ShopIn Ecom Inc., Dallas, Texas',
+        heroTitle1:'We run your eBay store.', heroTitle2:'You keep half the profit.', whyTitle:'Why store owners choose us for eBay.',
         heroSub:'ShopIn Ecom builds, runs and grows a wholesale eBay store in your name. You fund the inventory, our US warehouse ships every order, and we only earn once your store is in profit. No LLC needed to start.',
         heroStats:[{v:'$3,000',l:'initial investment to start'},{v:'15-20%',l:'typical profit margin, before profit share'},{v:'7.5-10%',l:'your estimated take-home, share of sales'},{v:'50%',l:'profit share, only once you are in profit'}],
         marginRange:'15 to 20%', takeRange:'7.5 to 10%',
@@ -4118,7 +4113,7 @@ class Component extends DCLogic {
           {ic:'shield',t:'Account health watched for you',d:'Our Account Health team tracks feedback, defects and buyer cases to protect your seller standing.'},
           {ic:'eye',t:'Full transparency',d:'Your portal shows inventory, orders, invoices and profit sheets, with every cost line visible.'}
         ],
-        ribbon:[{k:'You',t:'Fund the inventory',ic:'money'},{k:'Our team',t:'Hunt, source, list and ship',ic:'team'},{k:'Together',t:'Split the profit 50/50',ic:'check'}],
+        ribbon:[{t:'You fund the inventory',d:'You start with $3,000. A personal eBay account is fine to start. The account is yours, and so is every unit of inventory you fund.'},{t:'Our team runs the store',d:'Product hunting, sourcing, listing, pricing, customer support and accounting. Our US warehouse ships every order with tracking.'},{t:'We split the profit 50/50',d:'An accountant reviews each month\u2019s profit sheet. We invoice our 50% only once your store is in profit.'}],
         phases:[
           {t:'Getting started', steps:[
             {t:'Onboarding call',d:'We explain the model, answer your questions and agree on your starting budget.'},
@@ -4349,35 +4344,41 @@ class Component extends DCLogic {
       ebay:['M3 7h18l-2 13H5z','M8 7V5a4 4 0 0 1 8 0v2']
     });
     const saIc = (ic, sz) => React.createElement('svg', { width: sz || 20, height: sz || 20, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.9, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true' }, (SA_IC[ic] || SA_IC.box).map((d, i) => React.createElement('path', { key: i, d })));
-    const money = (a) => (a < 0 ? '−$' : '+$') + Math.abs(a).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const money = (a) => (a < 0 ? '−$' : '$') + Math.abs(a).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const CHIP = { g:['rgba(31,138,91,.12)','#15724A','#36C281'], a:['#FFF3DD','#A35F00','#F5A623'], p:['rgba(90,86,165,.12)','#4A4690','#8B88C9'], r:['rgba(220,53,69,.1)','#B42335','#E5484D'] };
     const auto = autoRaw ? (() => {
       const A = autoRaw;
       const sales = A.result.sales;
+      const pad = (i) => (i < 9 ? '0' : '') + (i + 1);
       const pIdx = Math.min(this.state.portalTab || 0, A.portal.length - 1);
       const pt = A.portal[pIdx];
-      const barsH = pt.ic === 'wallet' ? [46,52,58,64,70,78,88] : [38,55,47,68,60,82,74,95];
+      const TONE = { g:'#0F7B4D', a:'#A35F00', p:'#4A4690', r:'#B42335' };
+      const KPIS = pt.ic === 'wallet'
+        ? [{l:'This month',v:'$3,000'},{l:'Next month',v:'$3,500'},{l:'From reinvested profit',v:'$1,200'}]
+        : [{l:'Units in stock',v:'418'},{l:'Sales this month',v:'$9,840'},{l:'Net profit this month',v:'$2,110'}];
+      const barsH = pt.ic === 'wallet' ? [40,46,52,58,64,70,78,86] : [34,52,44,63,57,76,69,90];
+      const ACTION = { report:'Download CSV', pnl:'Pay online', listing:'Print', wallet:'Edit budget' };
       let pos = 0;
       return {
         ...A,
         vars: '--ac:' + A.accent + ';--acd:' + A.accentDeep + ';--ac2:' + A.accent2 + ';--acs:' + A.accentSoft,
-        sheetIco: saIc('report', 18), hubIco: saIc('user', 26),
-        sheetRows: A.result.lines.filter(l => Math.abs(l.a) > sales * 0.07).slice(0, 4).map((l, i) => ({ l: l.l.replace(/ \(.*\)$/, ''), v: money(l.a), color: l.a >= 0 ? '#fff' : '#FF9EA6', delay: (0.5 + i * 0.18) + 's' })),
-        heroStats: A.heroStats,
+        termCount: A.heroStats.length,
+        sheetRows: A.result.lines.slice().sort((x, y) => Math.abs(y.a) - Math.abs(x.a)).slice(0, 5)
+          .sort((x, y) => A.result.lines.indexOf(x) - A.result.lines.indexOf(y))
+          .map(l => ({ l: l.l, v: money(l.a), cls: l.a >= 0 ? '' : 'sa-neg' })),
         company: A.company.map(c => c.txt ? { ...c, n: '' } : c),
-        whyList: A.why.map(w => ({ ...w, ico: saIc(w.ic, 21) })),
-        ribbon: A.ribbon.map((r, i) => ({ ...r, ico: saIc(r.ic, 21), bg: ['linear-gradient(140deg,var(--ac),var(--acd))','linear-gradient(140deg,#8B88C9,#4B47A6)','linear-gradient(140deg,#5BE3A1,#15724A)'][i], shadow: ['var(--ac)','#4B47A6','#15724A'][i], col: ['var(--acd)','#4A4690','#15724A'][i] })),
-        phases: A.phases.map((ph, pi) => { const st = ph.steps.map(s => { pos++; return { ...s, n: pos }; }); return { ...ph, steps: st, range: st[0].n + ' to ' + st[st.length - 1].n }; }),
-        ledger: A.result.lines.map((l, i) => ({ ...l, v: money(l.a), color: l.a >= 0 ? '#7CF0B6' : '#FF9EA6', w: Math.max(1.5, Math.abs(l.a) / sales * 100).toFixed(1) + '%', barBg: i === 0 ? 'linear-gradient(90deg,#36C281,#7CF0B6)' : (l.a >= 0 ? '#7CF0B6' : 'linear-gradient(90deg,#E5484D,#FF9EA6)'), delay: (0.15 + i * 0.12).toFixed(2) + 's' })),
-        glance: A.glance.map(g => ({ ...g, ico: saIc(g.ic, 19) })),
-        cross: { ...A.cross, ico: saIc(A.cross.ic, 21) },
-        teamList: A.team.map((t, i) => ({ ...t, ico: saIc(t.ic, 20), n: (i + 1 < 10 ? '0' : '') + (i + 1) })),
+        ribbon: A.ribbon.map((r, i) => ({ ...r, n: pad(i) })),
+        whyList: A.why.map((w, i) => ({ ...w, n: pad(i) })),
+        phases: A.phases.map(ph => ({ ...ph, steps: ph.steps.map(st => { pos++; return { ...st, n: (pos < 10 ? '0' : '') + pos }; }) })),
+        ledger: A.result.lines.map((l, i) => ({ ...l, v: money(l.a), cls: l.a >= 0 ? 'sa-pos' : 'sa-neg', w: Math.max(1, Math.abs(l.a) / sales * 100).toFixed(1) + '%', bar: l.a >= 0 ? 'rgba(111,224,168,.85)' : 'rgba(255,143,154,.75)', delay: (0.1 + i * 0.08).toFixed(2) + 's' })),
+        teamList: A.team.map((t, i) => ({ ...t, n: pad(i) })),
         portalTabs: A.portal.map((p, i) => ({ t: p.t, ico: saIc(p.ic, 16), sel: i === pIdx ? 'true' : 'false', cls: i === pIdx ? 'on' : '', pick: this.pickPortal(i) })),
-        portal: { ...pt, ico: saIc(pt.ic, 19), isBars: pt.kind === 'bars', isRows: pt.kind === 'rows', mockTitle: pt.mock,
-          bars: barsH.map((h, i) => ({ h: h + '%', d: (i * 0.07).toFixed(2) + 's' })),
-          rows: (pt.rows || []).map((r, i) => { const c = CHIP[r[2]] || CHIP.p; return { a: r[0], b: r[1], chipBg: c[0], chipCol: c[1], dot: c[2], d: (0.1 + i * 0.1).toFixed(2) + 's' }; }) },
-        erpList: A.erp.map(e => ({ ...e, ico: saIc(e.ic, 18) })),
-        faqList: A.faqs.map((f, i) => { const open = this.state.openFaq === i; return { ...f, open, exp: open ? 'true' : 'false', rot: open ? '45deg' : '0deg', plusBg: open ? 'var(--ac)' : 'var(--mist)', plusCol: open ? '#fff' : 'var(--ink)', border: open ? 'var(--ac)' : 'var(--line)', toggle: this.toggleFaq(i) }; }),
+        portal: { ...pt, isBars: pt.kind === 'bars', isRows: pt.kind === 'rows', mockTitle: pt.mock, action: ACTION[pt.ic] || '', kpis: KPIS,
+          bars: barsH.map((h, i) => ({ h: h + '%', d: (i * 0.05).toFixed(2) + 's' })),
+          rows: (pt.rows || []).map((r, i) => ({ a: r[0], b: r[1], col: TONE[r[2]] || TONE.p, d: (i * 0.06).toFixed(2) + 's' })) },
+        erpList: A.erp,
+        rhythm: A.rhythm.map((r, i) => ({ ...r, n: pad(i) })),
+        faqList: A.faqs.map((f, i) => { const open = this.state.openFaq === i; return { ...f, open, exp: open ? 'true' : 'false', rot: open ? '45deg' : '0deg', toggle: this.toggleFaq(i) }; }),
         proofImgs: (A.proofImgs || []).map(p => ({ ...p, ratio: A.proofRatio || '1600/801' })),
         hasProof: !!(A.proofImgs && A.proofImgs.length),
         proofVideoList: (A.proofVideos || (A.proofVideo ? [A.proofVideo] : [])).map(v => ({ src: v })),
