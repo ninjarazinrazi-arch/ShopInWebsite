@@ -2110,19 +2110,6 @@
         </div>
       </section>
 
-      <!-- ██ AGENCY COMPARISON ██ -->
-      <section class="oh-sec oh-light" style="background:var(--mist)">
-        <div class="oh-wrap">
-          <div class="oh-head" data-reveal><span class="oh-eye">How we compare</span><h2 class="oh-h2 oh-ink">Us vs. a typical agency.</h2></div>
-          <div class="oh-vs" data-sa>
-            <div class="oh-vs-h"><span></span><b class="oh-vs-us">Shopinecom</b><b class="oh-vs-them">Typical agency</b></div>
-            <sc-for list="{{ ohVs }}" as="v" hint-placeholder-count="5">
-              <div class="oh-vs-row" style="--d:{{ v.d }}"><span class="oh-vs-a">{{ v.a }}</span><span class="oh-vs-us"><i class="oh-ok"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>{{ v.us }}</span><span class="oh-vs-them"><i class="oh-no"><svg width="10" height="10" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></i>{{ v.them }}</span></div>
-            </sc-for>
-          </div>
-        </div>
-      </section>
-
       <!-- ██ WRITTEN TESTIMONIALS ██ -->
       <section class="oh-sec oh-dark" style="overflow:hidden">
         <div class="oh-wrap">
@@ -2140,16 +2127,14 @@
         <div class="oh-wrap"><p class="oh-fine">Verified brand owners who worked directly with our team. First names used with permission.</p></div>
       </section>
 
-      <!-- ██ FAQ ██ -->
-      <section class="oh-sec oh-light oh-faq">
+      <!-- ██ AGENCY COMPARISON ██ -->
+      <section class="oh-sec oh-light" style="background:var(--mist)">
         <div class="oh-wrap">
-          <div class="oh-head" data-reveal><span class="oh-eye" style="color:var(--purple)">FAQ</span><h2 class="oh-h2 oh-ink">Common questions.</h2></div>
-          <div class="oh-faq-l" data-reveal>
-            <sc-for list="{{ contactFaqs }}" as="f" hint-placeholder-count="4">
-              <div class="oh-faq-i">
-                <button type="button" onClick="{{ f.toggle }}" aria-expanded="{{ f.open }}" class="oh-faq-q"><span>{{ f.q }}</span><i style="transform:rotate({{ f.rot }})"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></i></button>
-                <sc-if value="{{ f.open }}"><div class="oh-faq-a se-accordion-body">{{ f.a }}</div></sc-if>
-              </div>
+          <div class="oh-head" data-reveal><span class="oh-eye">How we compare</span><h2 class="oh-h2 oh-ink">Us vs. a typical agency.</h2></div>
+          <div class="oh-vs" data-sa>
+            <div class="oh-vs-h"><span></span><b class="oh-vs-us">Shopinecom</b><b class="oh-vs-them">Typical agency</b></div>
+            <sc-for list="{{ ohVs }}" as="v" hint-placeholder-count="5">
+              <div class="oh-vs-row" style="--d:{{ v.d }}"><span class="oh-vs-a">{{ v.a }}</span><span class="oh-vs-us"><i class="oh-ok"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>{{ v.us }}</span><span class="oh-vs-them"><i class="oh-no"><svg width="10" height="10" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></i>{{ v.them }}</span></div>
             </sc-for>
           </div>
         </div>
