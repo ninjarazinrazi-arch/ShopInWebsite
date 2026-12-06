@@ -1340,6 +1340,26 @@
   .oh-cb-bars i:nth-child(1){transition-delay:calc(var(--d)*.08s + 0.30s)}.oh-cb-bars i:nth-child(2){transition-delay:calc(var(--d)*.08s + 0.35s)}.oh-cb-bars i:nth-child(3){transition-delay:calc(var(--d)*.08s + 0.40s)}.oh-cb-bars i:nth-child(4){transition-delay:calc(var(--d)*.08s + 0.45s)}.oh-cb-bars i:nth-child(5){transition-delay:calc(var(--d)*.08s + 0.50s)}.oh-cb-bars i:nth-child(6){transition-delay:calc(var(--d)*.08s + 0.55s)}.oh-cb-bars i:nth-child(7){transition-delay:calc(var(--d)*.08s + 0.60s)}.oh-cb-bars i:nth-child(8){transition-delay:calc(var(--d)*.08s + 0.65s)}
   @media (max-width:640px){.oh-cb-c{padding:18px}.oh-cb-bars,.oh-cb-n{display:none}.oh-cb-top{margin-bottom:12px}.oh-cb-i{width:40px;height:40px;border-radius:12px}.oh-cb-c h3{font-size:1.05rem}.oh-cb-c p{font-size:13.5px;margin-bottom:0}}
   @media (prefers-reduced-motion: reduce){.oh-cb-c{opacity:1!important;translate:none!important;transition:none!important}.oh-cb-bars i{transform:none!important;transition:none!important}}
+  .cl-band{position:relative;background:#0B1A3D;padding:26px 0 30px;overflow:hidden}
+  .cl-band::before{content:'';position:absolute;top:0;left:50%;width:min(1120px,calc(100% - 48px));height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(180,176,245,.5) 50%,transparent)}
+  .cl-label{margin:0 0 18px;padding:0 20px;text-align:center;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.58)}
+  .cl-label>span{color:#B4B0F5}
+  .cl-marquee{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+  .cl-track{display:flex;align-items:center;width:max-content;animation:clScroll 60s linear infinite}
+  @keyframes clScroll{to{transform:translateX(-50%)}}
+  .cl-i{flex:none;display:flex;align-items:center;justify-content:center;height:52px;padding:0 32px;color:#CFCCEA;transition:color .3s}
+  .cl-i:hover{color:#fff}
+  .cl-m{display:block;width:var(--w);height:var(--h);background:currentColor;-webkit-mask:var(--src) center/contain no-repeat;mask:var(--src) center/contain no-repeat;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+  .cl-w{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+  .cl-i:hover .cl-m,.cl-i:hover .cl-w{transform:scale(1.06)}
+  .cl-w svg{display:block;width:19px;height:19px;flex:none}
+  .cl-wellvora{font:600 20px/1 'Cabinet Grotesk',sans-serif;letter-spacing:-.01em}
+  .cl-wellvora svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .cl-nova svg{width:16px;height:16px;fill:currentColor}
+  .cl-nova>span{font:300 14px/1 'Cabinet Grotesk',sans-serif;letter-spacing:.24em}
+  .cl-nova b{font-weight:800;margin-left:.3em}
+  @media (max-width:640px){.cl-band{padding:22px 0 24px}.cl-label{font-size:11px;margin-bottom:12px}.cl-i{height:44px;padding:0 22px}.cl-m{width:calc(var(--w)*.8);height:calc(var(--h)*.8)}.cl-wellvora{font-size:17px}.cl-nova>span{font-size:12px}}
+  @media (prefers-reduced-motion: reduce){.cl-track{animation:none}.cl-marquee{overflow-x:auto}.cl-i[aria-hidden="true"]{display:none}}
   .oh-fine{margin:28px auto 0;text-align:center;font-size:12.5px;color:rgba(255,255,255,.5)}
   .oh-link{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:3px}
   .oh-link:hover{border-color:#fff}.oh-link svg{transition:transform .25s}.oh-link:hover svg{transform:translateX(4px)}
@@ -1959,16 +1979,34 @@
       </section>
 
       <!-- ██ CLIENT LOGOS ██ -->
-      <section style="background:#fff;border-bottom:1px solid var(--line);padding:26px 0;overflow:hidden">
-        <div style="max-width:1120px;margin:0 auto;padding:0 clamp(20px,5vw,60px);margin-bottom:16px;text-align:center;font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:600">Brands that trust us with their growth</div>
-        <div style="position:relative;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)">
-          <div class="se-marquee" style="display:flex;gap:10px;width:max-content;animation:seMarquee 36s linear infinite">
-            <sc-for list="{{ clientLogoImgs }}" as="c" hint-placeholder-count="10">
-              <span style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;height:58px;width:154px;background:transparent;border:0;padding:0 18px"><img src="{{ c }}" alt="" loading="lazy" width="118" height="34" style="max-width:118px;max-height:34px;object-fit:contain;display:block"/></span>
-            </sc-for>
-            <sc-for list="{{ clientLogoImgs }}" as="c" hint-placeholder-count="10">
-              <span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;height:58px;width:154px;background:transparent;border:0;padding:0 18px"><img src="{{ c }}" alt="" loading="lazy" width="118" height="34" style="max-width:118px;max-height:34px;object-fit:contain;display:block"/></span>
-            </sc-for>
+      <section class="cl-band" aria-label="Brands we’ve helped grow">
+        <p class="cl-label">Brands we’ve <span>helped grow</span></p>
+        <div class="cl-marquee" data-audit-skip>
+          <div class="cl-track">
+              <span class="cl-i" role="img" aria-label="AFM Corporation"><span class="cl-m" style="--src:url(/assets/logos/mono/afm.webp);--w:73px;--h:36px"></span></span>
+              <span class="cl-i" role="img" aria-label="Zor"><span class="cl-m" style="--src:url(/assets/logos/mono/zor.webp);--w:35px;--h:36px"></span></span>
+              <span class="cl-i" role="img" aria-label="Benz Hawk"><span class="cl-m" style="--src:url(/assets/logos/mono/benz-hawk.webp);--w:59px;--h:36px"></span></span>
+              <span class="cl-i" role="img" aria-label="Canarie Shirts"><span class="cl-m" style="--src:url(/assets/logos/mono/canarie-shirts.webp);--w:150px;--h:26px"></span></span>
+              <span class="cl-i" role="img" aria-label="Wellvora"><span class="cl-w cl-wellvora"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-5-3-8-7-8-11.5C4 6 6.5 4 9 4c1.4 0 2.4.6 3 1.5C12.6 4.6 13.6 4 15 4c2.5 0 5 2 5 5.5C20 14 17 18 12 21z"/><path d="M12 9v8M12 13l3-3"/></svg>wellvora</span></span>
+              <span class="cl-i" role="img" aria-label="DOT"><span class="cl-m" style="--src:url(/assets/logos/mono/dot.webp);--w:37px;--h:36px"></span></span>
+              <span class="cl-i" role="img" aria-label="Alam Al-Marah"><span class="cl-m" style="--src:url(/assets/logos/mono/alam-al-marah.webp);--w:108px;--h:36px"></span></span>
+              <span class="cl-i" role="img" aria-label="Ecom Hot Sauce"><span class="cl-m" style="--src:url(/assets/logos/mono/ecom-hot-sauce.webp);--w:70px;--h:36px"></span></span>
+              <span class="cl-i" role="img" aria-label="VietGlow"><span class="cl-m" style="--src:url(/assets/logos/mono/vietglow.webp);--w:43px;--h:36px"></span></span>
+              <span class="cl-i" role="img" aria-label="My Protect Kit"><span class="cl-m" style="--src:url(/assets/logos/mono/my-protect-kit.webp);--w:88px;--h:36px"></span></span>
+              <span class="cl-i" role="img" aria-label="Nova Bliss"><span class="cl-w cl-nova"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.8 8.2L22 12l-8.2 1.8L12 22l-1.8-8.2L2 12l8.2-1.8z"/></svg><span>NOVA<b>BLISS</b></span></span></span>
+              <span class="cl-i" role="img" aria-label="Orry’s Vital"><span class="cl-m" style="--src:url(/assets/logos/mono/orrys-vital.webp);--w:92px;--h:36px"></span></span>
+              <span class="cl-i" aria-hidden="true"><span class="cl-m" style="--src:url(/assets/logos/mono/afm.webp);--w:73px;--h:36px"></span></span>
+              <span class="cl-i" aria-hidden="true"><span class="cl-m" style="--src:url(/assets/logos/mono/zor.webp);--w:35px;--h:36px"></span></span>
+              <span class="cl-i" aria-hidden="true"><span class="cl-m" style="--src:url(/assets/logos/mono/benz-hawk.webp);--w:59px;--h:36px"></span></span>
+              <span class="cl-i" aria-hidden="true"><span class="cl-m" style="--src:url(/assets/logos/mono/canarie-shirts.webp);--w:150px;--h:26px"></span></span>
+              <span class="cl-i" aria-hidden="true"><span class="cl-w cl-wellvora"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-5-3-8-7-8-11.5C4 6 6.5 4 9 4c1.4 0 2.4.6 3 1.5C12.6 4.6 13.6 4 15 4c2.5 0 5 2 5 5.5C20 14 17 18 12 21z"/><path d="M12 9v8M12 13l3-3"/></svg>wellvora</span></span>
+              <span class="cl-i" aria-hidden="true"><span class="cl-m" style="--src:url(/assets/logos/mono/dot.webp);--w:37px;--h:36px"></span></span>
+              <span class="cl-i" aria-hidden="true"><span class="cl-m" style="--src:url(/assets/logos/mono/alam-al-marah.webp);--w:108px;--h:36px"></span></span>
+              <span class="cl-i" aria-hidden="true"><span class="cl-m" style="--src:url(/assets/logos/mono/ecom-hot-sauce.webp);--w:70px;--h:36px"></span></span>
+              <span class="cl-i" aria-hidden="true"><span class="cl-m" style="--src:url(/assets/logos/mono/vietglow.webp);--w:43px;--h:36px"></span></span>
+              <span class="cl-i" aria-hidden="true"><span class="cl-m" style="--src:url(/assets/logos/mono/my-protect-kit.webp);--w:88px;--h:36px"></span></span>
+              <span class="cl-i" aria-hidden="true"><span class="cl-w cl-nova"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.8 8.2L22 12l-8.2 1.8L12 22l-1.8-8.2L2 12l8.2-1.8z"/></svg><span>NOVA<b>BLISS</b></span></span></span>
+              <span class="cl-i" aria-hidden="true"><span class="cl-m" style="--src:url(/assets/logos/mono/orrys-vital.webp);--w:92px;--h:36px"></span></span>
           </div>
         </div>
       </section>
@@ -5351,7 +5389,6 @@ class Component extends DCLogic {
       testimonials: this.renderTestimonials(),
       proofShots: this.proofShotsData(),
       svcProofShots: this.proofShotsData().filter(p => (r.name === 'service' && r.slug === 'tiktok-shop-management') ? p.platform === 'tiktok' : p.platform === 'amazon'),
-      clientLogoImgs: ['ecom-hot-sauce','benz-hawk','byld-commerce','afm','orrys-vital','my-protect-kit','canarie-shirts','dot'].map(n => '/assets/logos/'+n+'.webp')
     };
   }
 }
